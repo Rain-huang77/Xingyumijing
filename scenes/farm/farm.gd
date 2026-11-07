@@ -36,21 +36,41 @@ var _sleeping := false ## 区分"上床睡觉"与"2:00 昏迷"两种跨日
 func _ready() -> void:
 	SceneRouter.current_id = "farm"
 	GameState.set_region("farm")
+	_trace("region ok")
 	_setup_camera()
+	_trace("camera ok")
 	_setup_selector()
+	_trace("selector ok")
 	_build_field_pad()
+	_trace("field pad ok")
 	_mount_p0_props()
+	_trace("p0 props ok")
 	_build_plots()
+	_trace("plots ok")
 	if hud.has_method("set_tool_index"):
 		hud.set_tool_index(current_tool)
 	elif hud.has_method("set_tool"):
 		hud.set_tool(TOOL_NAMES[current_tool])
 	hud.toast("农场 · 锄→浇→种 · E交互 · 路尽进镇")
+	_trace("hud ok")
 	GameClock.new_day.connect(_on_new_day)
 	add_to_group("save_providers")
 	var sd: Variant = SaveSystem.take_scene_data(name)
 	if typeof(sd) == TYPE_DICTIONARY:
 		apply_save_data(sd)
+	_trace("ready done")
+
+
+## 诊断探针：设环境变量 XINGYU_TRACE=1 时把 _ready 各阶段写入 user://boot_flow_trace.log
+## （排查进场景问题用，正常运行零开销）
+func _trace(msg: String) -> void:
+	if not OS.has_environment("XINGYU_TRACE"):
+		return
+	var f := FileAccess.open("user://boot_flow_trace.log", FileAccess.READ_WRITE if FileAccess.file_exists("user://boot_flow_trace.log") else FileAccess.WRITE)
+	if f != null:
+		f.seek_end()
+		f.store_line("%6.2fs  farm: %s" % [Time.get_ticks_msec() / 1000.0, msg])
+		f.close()
 
 
 func _setup_camera() -> void:
