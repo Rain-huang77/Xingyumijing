@@ -9,6 +9,11 @@ const PLOT_VISUAL_SCALE := 0.88
 const FIELD_ORIGIN := Vector3(0.0, 0.0, 0.0) ## 田区西南外包角
 const FIELD_SIZE := Vector2(6.0, 3.0) ## X×Z 外包（米）
 
+## 相机模式：fixed = 固定全景机位（不跟随，覆盖全农场）；follow = 跟随玩家
+const CAM_MODE := "fixed"
+const FARM_CENTER := Vector3(3.2, 0.0, 2.0) ## 全景构图中心（屋/田/塘/镇口四地标重心）
+const CAM_SIZE_FIXED := 26.0 ## 对角跨度约 30.4m ÷ sin(50°) ≈ 23.3，留边至 26
+
 ## state: bare | cleared | tilled | wet | sprout
 var plots: Array[Dictionary] = []
 var current_tool := 1
@@ -75,10 +80,24 @@ func _trace(msg: String) -> void:
 
 func _setup_camera() -> void:
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size = Hd2d.CAM_SIZE
 	camera.near = Hd2d.CAM_NEAR
 	camera.far = Hd2d.CAM_FAR
-	camera.rotation_degrees = Vector3(Hd2d.CAM_PITCH_DEG, Hd2d.CAM_YAW_DEG, 0.0)
+	if CAM_MODE == "fixed":
+		## 固定全景：一次性架好机位，此后不再移动
+		camera.size = CAM_SIZE_FIXED
+		var yaw := deg_to_rad(Hd2d.CAM_YAW_DEG)
+		var pitch := deg_to_rad(Hd2d.CAM_PITCH_DEG)
+		var dist := 30.0
+		var offset := Vector3(
+			sin(yaw) * cos(pitch) * dist,
+			-sin(pitch) * dist,
+			cos(yaw) * cos(pitch) * dist
+		)
+		camera.global_position = FARM_CENTER + offset
+		camera.look_at(FARM_CENTER, Vector3.UP)
+	else:
+		camera.size = Hd2d.CAM_SIZE
+		camera.rotation_degrees = Vector3(Hd2d.CAM_PITCH_DEG, Hd2d.CAM_YAW_DEG, 0.0)
 
 
 func _setup_selector() -> void:
@@ -565,6 +584,8 @@ func _update_target() -> void:
 
 
 func _update_camera(delta: float) -> void:
+	if CAM_MODE != "follow":
+		return
 	if player == null: return
 	var yaw := deg_to_rad(Hd2d.CAM_YAW_DEG)
 	var pitch := deg_to_rad(Hd2d.CAM_PITCH_DEG)

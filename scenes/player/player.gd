@@ -101,14 +101,16 @@ func _physics_process(delta: float) -> void:
 		_tick_work(delta)
 		return
 
-	velocity.x = input.x * SPEED
-	velocity.z = input.y * SPEED
+	## 相机相对移动：W 恒为"屏幕上方"（世界坐标里可能是斜向，但视觉直觉正确）
+	var dir := _screen_dir_to_ground(input)
+	velocity.x = dir.x * SPEED
+	velocity.z = dir.z * SPEED
 	velocity.y -= GRAVITY * delta
 	move_and_slide()
 
 	var moving := input.length() > 0.1
 	if moving:
-		## 主轴决定朝向
+		## 主轴决定朝向（input 即屏幕方向，与相机对齐）
 		if absf(input.x) >= absf(input.y):
 			_facing = Vector2(signf(input.x), 0.0)
 		else:
@@ -124,6 +126,24 @@ func _physics_process(delta: float) -> void:
 	else:
 		_walk_t = 0.0
 		_apply_idle()
+
+
+## 屏幕方向 → 地面世界方向：把相机右向量和前向量投影到 XZ 平面再组合。
+## 斜俯视（yaw45°）下 W 会得到世界对角方向——屏幕上却是笔直向上。
+func _screen_dir_to_ground(input: Vector2) -> Vector3:
+	if input.length_squared() < 0.001:
+		return Vector3.ZERO
+	var cam := get_viewport().get_camera_3d() as Camera3D
+	if cam == null:
+		return Vector3(input.x, 0, input.y)
+	var fwd := -cam.global_transform.basis.z
+	fwd.y = 0.0
+	var right := cam.global_transform.basis.x
+	right.y = 0.0
+	if fwd.length_squared() < 0.001 or right.length_squared() < 0.001:
+		return Vector3(input.x, 0, input.y)
+	var dir := right.normalized() * input.x + fwd.normalized() * -input.y
+	return dir.normalized() if dir.length() > 0.001 else Vector3.ZERO
 
 
 func _tick_work(delta: float) -> void:
