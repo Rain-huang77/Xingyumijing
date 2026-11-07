@@ -36,10 +36,13 @@ func _run() -> void:
 	quit(0 if err == OK else 1)
 
 
-## 递归设置 owner（Pack 只收录 owner 指向场景根的节点）；跳过 Player / HUD 实例子树
+## 递归设置 owner（Pack 只收录 owner 指向场景根的节点）；跳过 Player / HUD 实例子树。
+## 实例化场景（GLB）只记实例节点本身，不递归内部——否则内部节点会被显式烘焙进 tscn，
+## 加载时与 GLB 自动实例化的节点重名冲突（geometry_0 冲突弹窗的根源）。
 func _own(n: Node, scene_root: Node) -> void:
 	for c in n.get_children():
 		if c.name == "Player" or c.name == "HUD":
 			continue
 		c.owner = scene_root
-		_own(c, scene_root)
+		if c.scene_file_path == "":
+			_own(c, scene_root)
