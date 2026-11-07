@@ -23,6 +23,7 @@ func goto(path_or_id: String) -> void:
 		path = SCENES[path_or_id]
 	else:
 		id = _id_for_path(path_or_id)
+	print("[SceneRouter] %s → %s" % [current_id, id])
 	var from := current_id
 	scene_changing.emit(from, id)
 	GameState.set_region(id)

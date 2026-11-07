@@ -6,6 +6,7 @@ extends Control
 
 
 func _ready() -> void:
+	print("[boot] 标题就绪（有存档=%s）" % str(SaveSystem.has_save()))
 	SceneRouter.current_id = "boot"
 	GameState.set_region("boot")
 	var has := SaveSystem.has_save()
@@ -14,6 +15,7 @@ func _ready() -> void:
 
 
 func _on_start_pressed() -> void:
+	print("[boot] 点击了开始游戏 → farm")
 	SceneRouter.goto("farm")
 
 

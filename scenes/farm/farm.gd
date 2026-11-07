@@ -39,6 +39,7 @@ var _sleeping := false ## 区分"上床睡觉"与"2:00 昏迷"两种跨日
 
 
 func _ready() -> void:
+	print("[farm] _ready 开始")
 	SceneRouter.current_id = "farm"
 	GameState.set_region("farm")
 	_trace("region ok")
@@ -64,6 +65,7 @@ func _ready() -> void:
 	if typeof(sd) == TYPE_DICTIONARY:
 		apply_save_data(sd)
 	_trace("ready done")
+	print("[farm] _ready 完成")
 
 
 ## 诊断探针：设环境变量 XINGYU_TRACE=1 时把 _ready 各阶段写入 user://boot_flow_trace.log
