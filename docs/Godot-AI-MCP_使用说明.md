@@ -58,3 +58,13 @@
 3. 从 `project.godot` 删除 `_mcp_game_helper` autoload 与 `[editor_plugins]` 里的 godot_ai 项；
 4. 删除 `~\.dsh\profiles\desktop\cordis.patch.yml` 里的 `mcp-godot-ai` insert 行（保留其它用户配置）；
 5. 可选：删除 `C:\godot-ai-mcp`、`%LOCALAPPDATA%\Programs\uv`。
+
+---
+
+> ⚠️ **2026-11-07 状态：插件已停用**
+>
+> 原因：插件的 `_mcp_game_helper` autoload 在编辑器调试器（F5）下握手后会卡死游戏主循环的输入处理——画面正常渲染但按钮点击无效，导致"开始游戏"无法开局。且插件每次启用会自动把该 autoload 写回 project.godot（`_ensure_game_helper_autoload()`），仅删 autoload 行无效，必须停用插件本身（`项目设置 → 插件` 取消勾选）。
+>
+> 无调试器的独立运行不受影响（这就是问题长期"我这边测是好的、用户那边是坏的"的原因）。
+>
+> 恢复方法：先将插件更新到 v4.4.1 以上（当前安装 v4.3.1），配置好 MCP 客户端后再启用插件；若 F5 输入冻结复现，再次停用。
