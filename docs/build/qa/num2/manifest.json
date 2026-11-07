@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "backend": "native",
+  "rasterEngine": "pdfium",
+  "source": "saved",
+  "inputPath": "E:\\godot\\星屿秘境\\docs\\build\\星屿秘境_数值附录_v3.1.pdf",
+  "sourceSha256": "5e0508c1996c31dd4d54a879570a3889030416af94067109212c7d556c86350b",
+  "dpi": 144,
+  "pageCount": 30,
+  "images": [
+    {
+      "index": 1,
+      "page": 4,
+      "path": "E:\\godot\\星屿秘境\\docs\\build\\qa\\num2\\page-0001.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 173685
+    },
+    {
+      "index": 2,
+      "page": 5,
+      "path": "E:\\godot\\星屿秘境\\docs\\build\\qa\\num2\\page-0002.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 216969
+    },
+    {
+      "index": 3,
+      "page": 22,
+      "path": "E:\\godot\\星屿秘境\\docs\\build\\qa\\num2\\page-0003.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 166487
+    },
+    {
+      "index": 4,
+      "page": 26,
+      "path": "E:\\godot\\星屿秘境\\docs\\build\\qa\\num2\\page-0004.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 180504
+    }
+  ],
+  "missingFonts": []
+}

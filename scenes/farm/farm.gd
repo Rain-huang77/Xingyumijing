@@ -1,0 +1,544 @@
+extends Node3D
+## 开局农场 — 尺寸终表 v1 + P0 GLB（assets/art/hd2d/farm）
+## 布局：18 格 6×3；路朝 +Z 镇口；正交相机 pitch-50 / yaw45 / size12
+## 可读性：田格视觉缩缝 + 田台/描边/强选中框；屋塘拉开三角；不改 1格=1m
+
+const TOOL_NAMES := {1: "锄头", 2: "喷壶", 3: "种子"}
+## 田格视觉边长相对 CELL 的比例（格心仍按 1m；沟缝只做可读性）
+const PLOT_VISUAL_SCALE := 0.88
+const FIELD_ORIGIN := Vector3(0.0, 0.0, 0.0) ## 田区西南外包角
+const FIELD_SIZE := Vector2(6.0, 3.0) ## X×Z 外包（米）
+
+## state: bare | cleared | tilled | wet | sprout
+var plots: Array[Dictionary] = []
+var current_tool := 1
+var _target := -1
+
+@onready var camera: Camera3D = $Camera3D
+@onready var sun: DirectionalLight3D = $Sun
+@onready var env: Environment = $WorldEnvironment.environment
+@onready var player: CharacterBody3D = $Player
+@onready var hud = $HUD
+@onready var selector: MeshInstance3D = $PlotSelector
+@onready var plots_root: Node3D = $Plots
+@onready var ground_root: Node3D = $Ground
+@onready var road_root: Node3D = $PathToTown
+@onready var cabin: Node3D = $Cabin
+@onready var pond: Node3D = $Pond
+@onready var decor: Node3D = $Decor
+@onready var socket_bed: Marker3D = $Cabin/farm_socket_cabin_bed
+@onready var socket_door: Marker3D = $Cabin/farm_socket_cabin_door
+@onready var socket_water: Marker3D = $Pond/farm_socket_pond_water
+@onready var socket_gate: Node3D = $farm_socket_gate_town
+
+
+func _ready() -> void:
+	SceneRouter.current_id = "farm"
+	GameState.set_region("farm")
+	_setup_camera()
+	_setup_selector()
+	_build_field_pad()
+	_mount_p0_props()
+	_build_plots()
+	if hud.has_method("set_tool_index"):
+		hud.set_tool_index(current_tool)
+	elif hud.has_method("set_tool"):
+		hud.set_tool(TOOL_NAMES[current_tool])
+	hud.toast("农场 · 锄→浇→种 · E交互 · 路尽进镇")
+	GameClock.new_day.connect(_on_new_day)
+
+
+func _setup_camera() -> void:
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = Hd2d.CAM_SIZE
+	camera.near = Hd2d.CAM_NEAR
+	camera.far = Hd2d.CAM_FAR
+	camera.rotation_degrees = Vector3(Hd2d.CAM_PITCH_DEG, Hd2d.CAM_YAW_DEG, 0.0)
+
+
+func _setup_selector() -> void:
+	## 强对比选中框：底板 + 亮边框（不改玩法格心）
+	var root_mat := StandardMaterial3D.new()
+	root_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	root_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	root_mat.albedo_color = Color(0.35, 1.0, 0.45, 0.28)
+	root_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var pad := PlaneMesh.new()
+	pad.size = Vector2(Hd2d.CELL * 0.98, Hd2d.CELL * 0.98)
+	pad.material = root_mat
+	selector.mesh = pad
+	selector.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	## 清掉旧边框子节点后重建
+	for c in selector.get_children():
+		selector.remove_child(c)
+		c.free()
+
+	var edge_mat := StandardMaterial3D.new()
+	edge_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	edge_mat.albedo_color = Color(0.95, 1.0, 0.35, 1.0)
+	edge_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var thick := 0.045
+	var len_ := Hd2d.CELL * 0.98
+	for info in [
+		{"n": "N", "size": Vector3(len_, 0.03, thick), "pos": Vector3(0, 0.02, -len_ * 0.5 + thick * 0.5)},
+		{"n": "S", "size": Vector3(len_, 0.03, thick), "pos": Vector3(0, 0.02, len_ * 0.5 - thick * 0.5)},
+		{"n": "W", "size": Vector3(thick, 0.03, len_), "pos": Vector3(-len_ * 0.5 + thick * 0.5, 0.02, 0)},
+		{"n": "E", "size": Vector3(thick, 0.03, len_), "pos": Vector3(len_ * 0.5 - thick * 0.5, 0.02, 0)},
+	]:
+		var mi := MeshInstance3D.new()
+		mi.name = "Edge%s" % info["n"]
+		var box := BoxMesh.new()
+		box.size = info["size"]
+		box.material = edge_mat
+		mi.mesh = box
+		mi.position = info["pos"]
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		selector.add_child(mi)
+
+
+func _build_field_pad() -> void:
+	## 田台：略抬高、深土色，和草地坪拉开对比；外包描边框住干净 6×3
+	var existing := get_node_or_null("FieldPad")
+	if existing:
+		remove_child(existing)
+		existing.free()
+
+	var pad_root := Node3D.new()
+	pad_root.name = "FieldPad"
+	pad_root.position = Vector3(FIELD_SIZE.x * 0.5, 0.0, FIELD_SIZE.y * 0.5)
+	add_child(pad_root)
+	move_child(pad_root, plots_root.get_index())
+
+	var soil_mat := StandardMaterial3D.new()
+	soil_mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+	soil_mat.albedo_color = Color(0.28, 0.18, 0.10)
+	soil_mat.roughness = 0.92
+
+	var bed := MeshInstance3D.new()
+	bed.name = "Bed"
+	var bed_mesh := BoxMesh.new()
+	bed_mesh.size = Vector3(FIELD_SIZE.x + 0.24, 0.08, FIELD_SIZE.y + 0.24)
+	bed_mesh.material = soil_mat
+	bed.mesh = bed_mesh
+	bed.position = Vector3(0, 0.02, 0)
+	pad_root.add_child(bed)
+
+	var rim_mat := StandardMaterial3D.new()
+	rim_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rim_mat.albedo_color = Color(0.62, 0.48, 0.28)
+	var rim_t := 0.08
+	var fx := FIELD_SIZE.x + 0.24
+	var fz := FIELD_SIZE.y + 0.24
+	for info in [
+		{"n": "RimN", "size": Vector3(fx + rim_t, 0.06, rim_t), "pos": Vector3(0, 0.07, -fz * 0.5)},
+		{"n": "RimS", "size": Vector3(fx + rim_t, 0.06, rim_t), "pos": Vector3(0, 0.07, fz * 0.5)},
+		{"n": "RimW", "size": Vector3(rim_t, 0.06, fz), "pos": Vector3(-fx * 0.5, 0.07, 0)},
+		{"n": "RimE", "size": Vector3(rim_t, 0.06, fz), "pos": Vector3(fx * 0.5, 0.07, 0)},
+	]:
+		var rim := MeshInstance3D.new()
+		rim.name = info["n"]
+		var bm := BoxMesh.new()
+		bm.size = info["size"]
+		bm.material = rim_mat
+		rim.mesh = bm
+		rim.position = info["pos"]
+		pad_root.add_child(rim)
+
+	## 垄沟线：沿格线画浅槽，斜俯一眼读出 6×3
+	var groove_mat := StandardMaterial3D.new()
+	groove_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	groove_mat.albedo_color = Color(0.16, 0.10, 0.06)
+	var g := 0.04
+	for col in range(7):
+		var gx := -FIELD_SIZE.x * 0.5 + float(col)
+		var line := MeshInstance3D.new()
+		line.name = "GrooveV%d" % col
+		var lm := BoxMesh.new()
+		lm.size = Vector3(g, 0.025, FIELD_SIZE.y)
+		lm.material = groove_mat
+		line.mesh = lm
+		line.position = Vector3(gx, 0.065, 0)
+		pad_root.add_child(line)
+	for row in range(4):
+		var gz := -FIELD_SIZE.y * 0.5 + float(row)
+		var line2 := MeshInstance3D.new()
+		line2.name = "GrooveH%d" % row
+		var lm2 := BoxMesh.new()
+		lm2.size = Vector3(FIELD_SIZE.x, 0.025, g)
+		lm2.material = groove_mat
+		line2.mesh = lm2
+		line2.position = Vector3(0, 0.065, gz)
+		pad_root.add_child(line2)
+
+
+func _process(delta: float) -> void:
+	_update_camera(delta)
+	_update_sun()
+	_update_target()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("use_tool"):
+		_interact(); return
+	if event is InputEventKey and event.pressed and not event.echo:
+		var k := event as InputEventKey
+		if k.keycode == KEY_T:
+			SceneRouter.goto("town"); return
+		if k.keycode == KEY_U:
+			SceneRouter.goto("suburb"); return
+		if k.keycode == KEY_I:
+			SceneRouter.goto("dungeon"); return
+		var idx := k.keycode - KEY_1 + 1
+		if idx >= 1 and idx <= 3:
+			current_tool = idx
+			if hud.has_method("set_tool_index"):
+				hud.set_tool_index(idx)
+			elif hud.has_method("set_tool"):
+				hud.set_tool(TOOL_NAMES[idx])
+
+
+func _interact() -> void:
+	if _near(socket_bed, Hd2d.REACH_PROP) or _near(socket_door, Hd2d.REACH_PROP):
+		_sleep(); return
+	if _near(socket_water, Hd2d.REACH_PROP):
+		PlayerData.has_water = true
+		hud.toast("打满了一壶水"); return
+	if _near(socket_gate, Hd2d.REACH_PROP):
+		SceneRouter.goto("town"); return
+	if _target < 0:
+		hud.toast("附近没有可交互对象"); return
+	match current_tool:
+		1: _hoe(plots[_target])
+		2: _water(plots[_target])
+		3: _seed(plots[_target])
+
+
+func _near(n: Node3D, dist: float) -> bool:
+	if n == null or player == null:
+		return false
+	var a := Vector2(n.global_position.x, n.global_position.z)
+	var p := Vector2(player.global_position.x, player.global_position.z)
+	return a.distance_to(p) <= dist
+
+
+func _hoe(plot: Dictionary) -> void:
+	match plot["state"]:
+		"bare":
+			if not _spend(1.0): return
+			plot["state"] = "cleared"; _refresh_plot(plot); hud.toast("清出了地块")
+			if player.has_method("play_farmwork"):
+				player.play_farmwork("hoe")
+		"cleared":
+			if not _spend(1.0): return
+			plot["state"] = "tilled"; _refresh_plot(plot); hud.toast("翻好了土")
+			if player.has_method("play_farmwork"):
+				player.play_farmwork("hoe")
+		_:
+			hud.toast("这里不用锄了")
+
+
+func _water(plot: Dictionary) -> void:
+	if plot["state"] != "tilled":
+		hud.toast("先翻土再浇"); return
+	if not PlayerData.has_water:
+		hud.toast("壶是空的，先去水塘取水"); return
+	if not _spend(1.0): return
+	PlayerData.has_water = false
+	plot["state"] = "wet"; _refresh_plot(plot); hud.toast("浇好了（壶空了）")
+	if player.has_method("play_farmwork"):
+		player.play_farmwork("water")
+
+
+func _seed(plot: Dictionary) -> void:
+	if plot["state"] != "wet":
+		hud.toast("要在湿土上播种"); return
+	if PlayerData.count_item("veg_seed") <= 0:
+		hud.toast("没有种子了"); return
+	if not _spend(1.0): return
+	PlayerData.add_item("veg_seed", -1)
+	plot["state"] = "sprout"; _refresh_plot(plot); hud.toast("播下种子")
+	if player.has_method("play_farmwork"):
+		player.play_farmwork("sow")
+
+
+func _spend(amount: float) -> bool:
+	if not PlayerData.use_stamina(amount):
+		hud.toast("体力不足"); return false
+	return true
+
+
+func _sleep() -> void:
+	hud.toast("回屋睡觉…（存档占位）")
+	PlayerData.restore_stamina()
+	PlayerData.has_water = false
+	SaveSystem.save_game()
+	GameClock.go_to_next_day()
+	hud.toast("新的一天 · 体力已恢复")
+
+
+func _on_new_day(_d: int, _s: int) -> void:
+	pass
+
+
+## ---------- P0 GLB 挂载 ----------
+
+func _mount_p0_props() -> void:
+	_clear_children(ground_root)
+	_instance_glb(ground_root, Hd2d.MESH_GROUND)
+
+	_clear_children(road_root)
+	## 路 mesh 本地 z=0..8；放在 z=2 使尽头贴近 gate z=10
+	_instance_glb(road_root, Hd2d.MESH_ROAD)
+
+	_fill_mesh_slot(cabin, Hd2d.MESH_CABIN)
+	_ensure_box_col(cabin, "farm_col_cabin", Vector3(4.2, 3.5, 5.5), Vector3(0, 1.75, 0))
+
+	_fill_mesh_slot(pond, Hd2d.MESH_POND)
+	_ensure_box_col(pond, "farm_col_pond", Vector3(3.4, 0.6, 4.2), Vector3(0, 0.2, 0))
+
+	_fill_mesh_slot(socket_gate, Hd2d.MESH_GATE)
+
+	_clear_children(decor)
+	## 树避开新屋塘三角：屋约 (-3,-5)、塘约 (10,3.5)、田 (0..6,0..3)
+	_place_tree(Hd2d.MESH_TREE_A, Vector3(-6.5, 0, -1.5), "TreeA")
+	_place_tree(Hd2d.MESH_TREE_B, Vector3(6.8, 0, 7.0), "TreeB")
+	_place_tree(Hd2d.MESH_TREE_C, Vector3(-5.5, 0, 6.5), "TreeC")
+	_place_tree(Hd2d.MESH_TREE_A, Vector3(12.5, 0, -1.5), "TreeD")
+	_place_tree(Hd2d.MESH_TREE_B, Vector3(-1.0, 0, 9.0), "TreeE")
+	_place_tree(Hd2d.MESH_TREE_C, Vector3(11.5, 0, 8.0), "TreeF")
+	var stump := Node3D.new()
+	stump.name = "Stump"
+	stump.position = Vector3(-4.5, 0, 0.8)
+	decor.add_child(stump)
+	_instance_glb(stump, Hd2d.MESH_STUMP)
+
+
+func _place_tree(path: String, pos: Vector3, name_: String) -> void:
+	var n := Node3D.new()
+	n.name = name_
+	n.position = pos
+	decor.add_child(n)
+	_instance_glb(n, path)
+	_ensure_box_col(n, "farm_col_" + name_.to_lower(), Vector3(0.8, 3.5, 0.8), Vector3(0, 1.75, 0))
+
+
+func _build_plots() -> void:
+	## 终表：西南角格心 (0.5,0,0.5)；index = row*6+col；row0 靠木屋(-Z)
+	for c in plots_root.get_children():
+		plots_root.remove_child(c)
+		c.free()
+	plots.clear()
+	var i := 0
+	for row in range(3):
+		for col in range(6):
+			var pos := Vector3(0.5 + col * Hd2d.CELL, 0.0, 0.5 + row * Hd2d.CELL)
+			var body := Node3D.new()
+			body.name = "farm_socket_plot_%02d" % i
+			body.position = pos
+			var marker := Marker3D.new()
+			marker.name = "Marker"
+			body.add_child(marker)
+			var visual := Node3D.new()
+			visual.name = "Visual"
+			## 略抬到田台之上，避免 z-fight；视觉缩缝露出垄沟
+			visual.position = Vector3(0, 0.06, 0)
+			visual.scale = Vector3.ONE ## Pad 自身 0.90 格宽，露垄沟
+			body.add_child(visual)
+			var debris := Node3D.new()
+			debris.name = "Debris"
+			debris.position = Vector3(0, 0.06, 0)
+			body.add_child(debris)
+			plots_root.add_child(body)
+			var st := "bare" if i < 6 else "cleared"
+			var plot := {
+				"node": body,
+				"visual": visual,
+				"debris": debris,
+				"state": st,
+				"pos": pos,
+				"index": i,
+			}
+			plots.append(plot)
+			_refresh_plot(plot)
+			i += 1
+
+
+func _refresh_plot(plot: Dictionary) -> void:
+	## 可读 6×3 垫块 + 五态贴图。XZ UV / Nearest / 无 mip。
+	## sprout 贴图已含苗，只贴平面，不再实例 MESH_PLOT.sprout 的 3D 苗。
+	var visual: Node3D = plot["visual"]
+	var debris: Node3D = plot["debris"]
+	_clear_children(visual)
+	_clear_children(debris)
+	var state: String = plot["state"]
+	var pad := Hd2d.CELL * 0.90
+	var mi := MeshInstance3D.new()
+	mi.name = "Pad"
+	var box := BoxMesh.new()
+	box.size = Vector3(pad, 0.045, pad)
+	box.material = _make_plot_material(state, pad)
+	mi.mesh = box
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	visual.add_child(mi)
+
+
+func _make_plot_material(state: String, pad: float) -> Material:
+	var tex: Texture2D = _plot_texture(state)
+	if tex != null:
+		var shader: Shader = load("res://shaders/plot_xz.gdshader") as Shader
+		var sh_mat := ShaderMaterial.new()
+		sh_mat.shader = shader
+		sh_mat.set_shader_parameter("albedo_tex", tex)
+		sh_mat.set_shader_parameter("plot_size", Vector2(pad, pad))
+		sh_mat.set_shader_parameter("albedo_tint", Color.WHITE)
+		return sh_mat
+	## 缺贴图时的色块回退，同样走三平面 + Nearest
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+	mat.albedo_color = _plot_color(state)
+	mat.roughness = 0.95
+	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	mat.uv1_triplanar = true
+	mat.uv1_world_triplanar = false
+	mat.uv1_triplanar_sharpness = 16.0
+	return mat
+
+
+func _plot_texture(state: String) -> Texture2D:
+	if not Hd2d.TEX_PLOT.has(state):
+		return null
+	var path: String = str(Hd2d.TEX_PLOT[state])
+	return load(path) as Texture2D
+
+
+func _plot_color(state: String) -> Color:
+	match state:
+		"bare":
+			return Color(0.45, 0.36, 0.26)
+		"cleared":
+			return Color(0.34, 0.24, 0.14)
+		"tilled":
+			return Color(0.28, 0.18, 0.10)
+		"wet":
+			return Color(0.20, 0.14, 0.09)
+		"sprout":
+			return Color(0.26, 0.34, 0.16)
+		_:
+			return Color(0.34, 0.24, 0.14)
+
+
+func _spawn_plot_debris(parent: Node3D, index: int) -> void:
+	## 荒格只放 1 件缩小 debris，避免斜俯看成碎块堆
+	var path: String = Hd2d.MESH_DEBRIS[index % Hd2d.MESH_DEBRIS.size()]
+	var holder := Node3D.new()
+	holder.name = "d0"
+	var ang := float(index * 37)
+	holder.position = Vector3(sin(deg_to_rad(ang)) * 0.10, 0.0, cos(deg_to_rad(ang)) * 0.10)
+	holder.rotation_degrees.y = float((index * 17) % 360)
+	holder.scale = Vector3(0.55, 0.55, 0.55)
+	parent.add_child(holder)
+	_instance_glb(holder, path)
+
+
+func _fill_mesh_slot(parent: Node3D, path: String) -> void:
+	var slot := parent.get_node_or_null("Mesh") as Node3D
+	if slot == null:
+		slot = Node3D.new()
+		slot.name = "Mesh"
+		parent.add_child(slot)
+	else:
+		_clear_children(slot)
+	_instance_glb(slot, path)
+
+
+func _instance_glb(parent: Node3D, path: String) -> Node3D:
+	if parent == null:
+		return null
+	var packed: PackedScene = load(path) as PackedScene
+	if packed == null:
+		push_warning("GLB missing: %s" % path)
+		return null
+	var inst := packed.instantiate() as Node3D
+	if inst == null:
+		push_warning("GLB root not Node3D: %s" % path)
+		return null
+	inst.name = "glb"
+	parent.add_child(inst)
+	return inst
+
+
+func _clear_children(node: Node) -> void:
+	if node == null:
+		return
+	for c in node.get_children():
+		node.remove_child(c)
+		c.free()
+
+
+func _ensure_box_col(parent: Node3D, name_: String, size: Vector3, offset: Vector3) -> void:
+	if parent.has_node(name_):
+		return
+	var body := StaticBody3D.new()
+	body.name = name_
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	shape.shape = box
+	shape.position = offset
+	body.add_child(shape)
+	parent.add_child(body)
+
+
+func _update_target() -> void:
+	_target = -1
+	if player == null:
+		selector.visible = false; return
+	var pp := Vector2(player.global_position.x, player.global_position.z)
+	var best := Hd2d.REACH_PLOT
+	for i in plots.size():
+		var d := Vector2(plots[i]["pos"].x, plots[i]["pos"].z).distance_to(pp)
+		if d < best:
+			best = d; _target = i
+	if _target >= 0:
+		selector.visible = true
+		var p: Vector3 = plots[_target]["pos"]
+		selector.global_position = Vector3(p.x, 0.12, p.z)
+	else:
+		selector.visible = false
+
+
+func _update_camera(delta: float) -> void:
+	if player == null: return
+	var yaw := deg_to_rad(Hd2d.CAM_YAW_DEG)
+	var pitch := deg_to_rad(Hd2d.CAM_PITCH_DEG)
+	var dist := 16.0
+	var offset := Vector3(
+		sin(yaw) * cos(pitch) * dist,
+		-sin(pitch) * dist,
+		cos(yaw) * cos(pitch) * dist
+	)
+	var look := player.global_position + Vector3(0, 0.8, 0)
+	var target := look + offset
+	camera.global_position = camera.global_position.lerp(target, clampf(delta * 4.0, 0.0, 1.0))
+	camera.look_at(look, Vector3.UP)
+
+
+func _update_sun() -> void:
+	var h := GameClock.hour()
+	var elev := 45.0
+	var energy := 1.35
+	var color := Color(1.0, 0.92, 0.78)
+	if h < 7.0:
+		var t := clampf(h - 6.0, 0.0, 1.0)
+		elev = lerpf(12.0, 45.0, t); energy = lerpf(0.7, 1.35, t)
+	elif h >= 19.5:
+		elev = 20.0; energy = 0.14; color = Color(0.45, 0.55, 0.95)
+	elif h >= 16.0:
+		var t2 := (h - 16.0) / 3.5
+		elev = lerpf(45.0, 10.0, t2); energy = lerpf(1.35, 0.35, t2)
+		color = Color(1.0, 0.55, 0.4)
+	sun.rotation_degrees = Vector3(-elev, -28.0, 0.0)
+	sun.light_energy = energy
+	sun.light_color = color
+	env.ambient_light_energy = clampf(energy * 0.7, 0.15, 1.0)

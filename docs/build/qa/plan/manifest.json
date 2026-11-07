@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "backend": "native",
+  "rasterEngine": "pdfium",
+  "source": "saved",
+  "inputPath": "E:\\godot\\星屿秘境\\docs\\build\\星屿秘境_策划案_v3.1.pdf",
+  "sourceSha256": "1e6b1f21ab05509d39bb280d1def70b4c7bad6f589e6b2a8430259baf2a89d7b",
+  "dpi": 144,
+  "pageCount": 30,
+  "images": [
+    {
+      "index": 1,
+      "page": 1,
+      "path": "E:\\godot\\星屿秘境\\docs\\build\\qa\\plan\\page-0001.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 60834
+    },
+    {
+      "index": 2,
+      "page": 2,
+      "path": "E:\\godot\\星屿秘境\\docs\\build\\qa\\plan\\page-0002.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 218980
+    },
+    {
+      "index": 3,
+      "page": 3,
+      "path": "E:\\godot\\星屿秘境\\docs\\build\\qa\\plan\\page-0003.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 222270
+    },
+    {
+      "index": 4,
+      "page": 5,
+      "path": "E:\\godot\\星屿秘境\\docs\\build\\qa\\plan\\page-0004.png",
+      "width": 1191,
+      "height": 1684,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 793.7333333333333,
+        "height": 1122.5333333333333
+      },
+      "byteLength": 249805
+    }
+  ],
+  "missingFonts": []
+}

@@ -1,0 +1,105 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/hud/hud.gd" id="1"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="TopLeft" type="VBoxContainer" parent="."]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 360.0
+offset_bottom = 140.0
+theme_override_constants/separation = 6
+
+[node name="CoinRow" type="HBoxContainer" parent="TopLeft"]
+theme_override_constants/separation = 6
+
+[node name="CoinIcon" type="TextureRect" parent="TopLeft/CoinRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GoldLabel" type="Label" parent="TopLeft/CoinRow"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 20
+text = "500"
+vertical_alignment = 1
+
+[node name="StaminaRow" type="HBoxContainer" parent="TopLeft"]
+theme_override_constants/separation = 6
+
+[node name="LeafIcon" type="TextureRect" parent="TopLeft/StaminaRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StaminaBar" type="TextureProgressBar" parent="TopLeft/StaminaRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 20)
+size_flags_vertical = 4
+max_value = 100.0
+value = 100.0
+nine_patch_stretch = true
+
+[node name="DebugRow" type="HBoxContainer" parent="TopLeft"]
+theme_override_constants/separation = 10
+
+[node name="DayLabel" type="Label" parent="TopLeft/DebugRow"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.98, 0.96, 0.9, 0.98)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.04, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 13
+text = "春 · 第 1 日"
+
+[node name="ClockLabel" type="Label" parent="TopLeft/DebugRow"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.98, 0.96, 0.9, 0.98)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.04, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 13
+text = "06:00"
+
+[node name="ToolDebug" type="Label" parent="TopLeft"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.98, 0.96, 0.9, 0.98)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.04, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "工具：锄 (#1)"
+
+[node name="Hotbar" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -92.0
+offset_right = 210.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="ToastLabel" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -130.0
+offset_right = 260.0
+offset_bottom = -100.0
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+modulate = Color(1, 1, 1, 0)

@@ -1,0 +1,513 @@
+{
+  "generated": "2026-11-05 Asia/Shanghai",
+  "style": "HD-2D Octopath-like readable blocks + vertex color (hand-paint friendly)",
+  "unit": "meters",
+  "tool": "trimesh procedural (no Blender)",
+  "count": 24,
+  "assets": [
+    {
+      "name": "farm_mesh_cabin_lod0_a.glb",
+      "file": "farm_mesh_cabin_lod0_a.glb",
+      "tris": 312,
+      "verts": 208,
+      "bounds_min": [
+        -2.211014702879927,
+        0.0,
+        -2.75
+      ],
+      "bounds_max": [
+        2.211014702879927,
+        4.37,
+        3.075
+      ],
+      "size": [
+        4.422029405759854,
+        4.37,
+        5.825
+      ]
+    },
+    {
+      "name": "farm_mesh_ground_lod0_a.glb",
+      "file": "farm_mesh_ground_lod0_a.glb",
+      "tris": 108,
+      "verts": 72,
+      "bounds_min": [
+        -8.2,
+        -0.1,
+        -7.2
+      ],
+      "bounds_max": [
+        8.2,
+        0.04,
+        7.2
+      ],
+      "size": [
+        16.4,
+        0.14,
+        14.4
+      ]
+    },
+    {
+      "name": "farm_mesh_road_to_town_lod0_a.glb",
+      "file": "farm_mesh_road_to_town_lod0_a.glb",
+      "tris": 132,
+      "verts": 88,
+      "bounds_min": [
+        -1.175,
+        -0.004999999999999999,
+        0.0
+      ],
+      "bounds_max": [
+        1.175,
+        0.09,
+        8.0
+      ],
+      "size": [
+        2.35,
+        0.095,
+        8.0
+      ]
+    },
+    {
+      "name": "farm_mesh_pond_lod0_a.glb",
+      "file": "farm_mesh_pond_lod0_a.glb",
+      "tris": 228,
+      "verts": 152,
+      "bounds_min": [
+        -1.75,
+        0.0,
+        -2.25
+      ],
+      "bounds_max": [
+        1.8749965849513688,
+        0.4185483255473186,
+        2.25
+      ],
+      "size": [
+        3.6249965849513686,
+        0.4185483255473186,
+        4.5
+      ]
+    },
+    {
+      "name": "farm_mesh_stump_lod0_a.glb",
+      "file": "farm_mesh_stump_lod0_a.glb",
+      "tris": 60,
+      "verts": 40,
+      "bounds_min": [
+        -0.35000000000000014,
+        0.0,
+        -0.35712812921102033
+      ],
+      "bounds_max": [
+        0.51,
+        0.43000000000000005,
+        0.3571281292110204
+      ],
+      "size": [
+        0.8600000000000001,
+        0.43000000000000005,
+        0.7142562584220407
+      ]
+    },
+    {
+      "name": "farm_mesh_gate_town_lod0_a.glb",
+      "file": "farm_mesh_gate_town_lod0_a.glb",
+      "tris": 60,
+      "verts": 40,
+      "bounds_min": [
+        -1.25,
+        0.0,
+        -0.175
+      ],
+      "bounds_max": [
+        1.25,
+        2.95,
+        0.175
+      ],
+      "size": [
+        2.5,
+        2.95,
+        0.35
+      ]
+    },
+    {
+      "name": "farm_mesh_plot_lod0_bare.glb",
+      "file": "farm_mesh_plot_lod0_bare.glb",
+      "tris": 48,
+      "verts": 32,
+      "bounds_min": [
+        -0.49,
+        0.0,
+        -0.49
+      ],
+      "bounds_max": [
+        0.49,
+        0.135,
+        0.49
+      ],
+      "size": [
+        0.98,
+        0.135,
+        0.98
+      ]
+    },
+    {
+      "name": "farm_mesh_plot_lod0_cleared.glb",
+      "file": "farm_mesh_plot_lod0_cleared.glb",
+      "tris": 24,
+      "verts": 16,
+      "bounds_min": [
+        -0.49,
+        0.0,
+        -0.49
+      ],
+      "bounds_max": [
+        0.49,
+        0.06,
+        0.49
+      ],
+      "size": [
+        0.98,
+        0.06,
+        0.98
+      ]
+    },
+    {
+      "name": "farm_mesh_plot_lod0_tilled.glb",
+      "file": "farm_mesh_plot_lod0_tilled.glb",
+      "tris": 84,
+      "verts": 56,
+      "bounds_min": [
+        -0.49,
+        0.0,
+        -0.49
+      ],
+      "bounds_max": [
+        0.49,
+        0.0925,
+        0.49
+      ],
+      "size": [
+        0.98,
+        0.0925,
+        0.98
+      ]
+    },
+    {
+      "name": "farm_mesh_plot_lod0_wet.glb",
+      "file": "farm_mesh_plot_lod0_wet.glb",
+      "tris": 84,
+      "verts": 56,
+      "bounds_min": [
+        -0.49,
+        0.0,
+        -0.49
+      ],
+      "bounds_max": [
+        0.49,
+        0.0925,
+        0.49
+      ],
+      "size": [
+        0.98,
+        0.0925,
+        0.98
+      ]
+    },
+    {
+      "name": "farm_mesh_plot_lod0_sprout.glb",
+      "file": "farm_mesh_plot_lod0_sprout.glb",
+      "tris": 180,
+      "verts": 120,
+      "bounds_min": [
+        -0.49,
+        0.0,
+        -0.49
+      ],
+      "bounds_max": [
+        0.49,
+        0.2575,
+        0.49
+      ],
+      "size": [
+        0.98,
+        0.2575,
+        0.98
+      ]
+    },
+    {
+      "name": "farm_mesh_tree_lod0_a.glb",
+      "file": "farm_mesh_tree_lod0_a.glb",
+      "tris": 132,
+      "verts": 88,
+      "bounds_min": [
+        -1.0683853880418717,
+        0.0,
+        -1.2764958753141404
+      ],
+      "bounds_max": [
+        1.2372752663748119,
+        4.442929908304655,
+        1.0586481547152498
+      ],
+      "size": [
+        2.3056606544166836,
+        4.442929908304655,
+        2.33514403002939
+      ]
+    },
+    {
+      "name": "farm_mesh_tree_lod1_a.glb",
+      "file": "farm_mesh_tree_lod1_a.glb",
+      "tris": 84,
+      "verts": 56,
+      "bounds_min": [
+        -1.0838334920574697,
+        0.0,
+        -0.7828554112830517
+      ],
+      "bounds_max": [
+        0.6490569055754651,
+        4.1932171901093165,
+        0.9247077012452053
+      ],
+      "size": [
+        1.7328903976329348,
+        4.1932171901093165,
+        1.7075631125282569
+      ]
+    },
+    {
+      "name": "farm_mesh_tree_lod0_b.glb",
+      "file": "farm_mesh_tree_lod0_b.glb",
+      "tris": 132,
+      "verts": 88,
+      "bounds_min": [
+        -1.1539837990943451,
+        0.0,
+        -1.2030973285111672
+      ],
+      "bounds_max": [
+        1.2911477850582538,
+        3.796673353532269,
+        1.1190762206137663
+      ],
+      "size": [
+        2.445131584152599,
+        3.796673353532269,
+        2.3221735491249333
+      ]
+    },
+    {
+      "name": "farm_mesh_tree_lod1_b.glb",
+      "file": "farm_mesh_tree_lod1_b.glb",
+      "tris": 84,
+      "verts": 56,
+      "bounds_min": [
+        -0.9929731716829826,
+        0.0,
+        -1.1281870668689744
+      ],
+      "bounds_max": [
+        0.8736203950499409,
+        4.1762754744670385,
+        0.9234199691894476
+      ],
+      "size": [
+        1.8665935667329236,
+        4.1762754744670385,
+        2.0516070360584218
+      ]
+    },
+    {
+      "name": "farm_mesh_tree_lod0_c.glb",
+      "file": "farm_mesh_tree_lod0_c.glb",
+      "tris": 132,
+      "verts": 88,
+      "bounds_min": [
+        -1.1635919150887108,
+        0.0,
+        -1.067886583119216
+      ],
+      "bounds_max": [
+        0.947404030715464,
+        3.87297660394414,
+        1.1265439060589744
+      ],
+      "size": [
+        2.110995945804175,
+        3.87297660394414,
+        2.19443048917819
+      ]
+    },
+    {
+      "name": "farm_mesh_tree_lod1_c.glb",
+      "file": "farm_mesh_tree_lod1_c.glb",
+      "tris": 84,
+      "verts": 56,
+      "bounds_min": [
+        -0.8530625544371258,
+        0.0,
+        -1.0654717773994062
+      ],
+      "bounds_max": [
+        1.08584420247879,
+        4.3193187086197025,
+        0.9645324698027892
+      ],
+      "size": [
+        1.9389067569159157,
+        4.3193187086197025,
+        2.0300042472021955
+      ]
+    },
+    {
+      "name": "farm_mesh_debris_weed_lod0_a.glb",
+      "file": "farm_mesh_debris_weed_lod0_a.glb",
+      "tris": 60,
+      "verts": 40,
+      "bounds_min": [
+        -0.3060055164640171,
+        0.0,
+        -0.257565812057761
+      ],
+      "bounds_max": [
+        0.3371155401062144,
+        0.29429375186664575,
+        0.09909463968894279
+      ],
+      "size": [
+        0.6431210565702314,
+        0.29429375186664575,
+        0.3566604517467038
+      ]
+    },
+    {
+      "name": "farm_mesh_debris_weed_lod0_b.glb",
+      "file": "farm_mesh_debris_weed_lod0_b.glb",
+      "tris": 72,
+      "verts": 48,
+      "bounds_min": [
+        -0.2283921553618243,
+        0.0,
+        -0.3104872996777446
+      ],
+      "bounds_max": [
+        0.28481807603014275,
+        0.3661557651434504,
+        0.23073164608254415
+      ],
+      "size": [
+        0.5132102313919671,
+        0.3661557651434504,
+        0.5412189457602887
+      ]
+    },
+    {
+      "name": "farm_mesh_debris_weed_lod0_c.glb",
+      "file": "farm_mesh_debris_weed_lod0_c.glb",
+      "tris": 84,
+      "verts": 56,
+      "bounds_min": [
+        -0.21615390489268538,
+        0.0,
+        -0.29826435662297945
+      ],
+      "bounds_max": [
+        0.35128719344994846,
+        0.34237865388233535,
+        0.2966083300462145
+      ],
+      "size": [
+        0.5674410983426339,
+        0.34237865388233535,
+        0.594872686669194
+      ]
+    },
+    {
+      "name": "farm_mesh_debris_stone_lod0_a.glb",
+      "file": "farm_mesh_debris_stone_lod0_a.glb",
+      "tris": 36,
+      "verts": 24,
+      "bounds_min": [
+        -0.31190492383870694,
+        -0.001503005829935733,
+        -0.022854900340323975
+      ],
+      "bounds_max": [
+        0.20322409777905642,
+        0.1938877520617084,
+        0.3295237183684425
+      ],
+      "size": [
+        0.5151290216177633,
+        0.19539075789164415,
+        0.3523786187087665
+      ]
+    },
+    {
+      "name": "farm_mesh_debris_branch_lod0_a.glb",
+      "file": "farm_mesh_debris_branch_lod0_a.glb",
+      "tris": 24,
+      "verts": 16,
+      "bounds_min": [
+        -0.3924514554364131,
+        0.0125,
+        -0.12946161573065817
+      ],
+      "bounds_max": [
+        0.368270690601733,
+        0.0675,
+        0.09218152610028504
+      ],
+      "size": [
+        0.7607221460381461,
+        0.05500000000000001,
+        0.22164314183094322
+      ]
+    },
+    {
+      "name": "farm_mesh_debris_stone_lod0_b.glb",
+      "file": "farm_mesh_debris_stone_lod0_b.glb",
+      "tris": 48,
+      "verts": 32,
+      "bounds_min": [
+        -0.2633235327013454,
+        -0.0015664112628660243,
+        -0.3574255736059818
+      ],
+      "bounds_max": [
+        0.325121787905124,
+        0.20206705290971627,
+        0.3618069735415712
+      ],
+      "size": [
+        0.5884453206064695,
+        0.2036334641725823,
+        0.719232547147553
+      ]
+    },
+    {
+      "name": "farm_mesh_debris_branch_lod0_b.glb",
+      "file": "farm_mesh_debris_branch_lod0_b.glb",
+      "tris": 36,
+      "verts": 24,
+      "bounds_min": [
+        -0.21086980998495705,
+        0.0125,
+        -0.31687949906096186
+      ],
+      "bounds_max": [
+        0.39760190842567245,
+        0.0675,
+        0.33390199038784946
+      ],
+      "size": [
+        0.6084717184106295,
+        0.05500000000000001,
+        0.6507814894488113
+      ]
+    }
+  ]
+}

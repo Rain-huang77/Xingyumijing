@@ -1,0 +1,517 @@
+extends Node3D
+## 入门图灰盒：外围/中环/核心色块、15 分钟倒计时、常开撤离点、搜刮箱。
+## 不改农场 P0。
+
+const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
+
+const EXTRACT_POS := Vector3(0.0, 0.0, 18.0)
+const CRATE_POS := Vector3(8.0, 0.0, 6.0)
+const SPAWN_POS := Vector3(0.0, 0.0, 16.0)
+const INTERACT_R := 2.2
+
+var player: CharacterBody3D
+var cam: Camera3D
+var container_ui: CanvasLayer
+var timer_label: Label
+var zone_label: Label
+var hint_label: Label
+var toast_label: Label
+var timer_fill_clip: Control
+var settle_layer: CanvasLayer
+var settle_title: Label
+var settle_body: Label
+var _cam_locked: bool = false
+var _settled: bool = false
+
+
+func _ready() -> void:
+	SceneRouter.current_id = "extraction"
+	GameState.set_region("extraction")
+	_build_world()
+	_build_hud()
+	_build_settle()
+	_spawn_player()
+	container_ui = CanvasLayer.new()
+	container_ui.set_script(load("res://scenes/extraction/container_ui.gd"))
+	add_child(container_ui)
+	if container_ui.has_signal("closed") and not container_ui.is_connected("closed", _on_container_closed):
+		container_ui.connect("closed", _on_container_closed)
+	if not RaidSession.active:
+		if not RaidSession.begin_run():
+			RaidSession.force_begin()
+	if not RaidSession.raid_ended.is_connected(_on_raid_ended):
+		RaidSession.raid_ended.connect(_on_raid_ended)
+	if not RaidSession.time_changed.is_connected(_on_time):
+		RaidSession.time_changed.connect(_on_time)
+	if not EventBus.toast.is_connected(_toast):
+		EventBus.toast.connect(_toast)
+	_on_time(RaidSession.remaining)
+	_update_camera()
+	_toast("入门图 · 走近箱子/撤离点按 E · 倒计时 %s" % RaidSession.format_remaining())
+
+
+func _process(_delta: float) -> void:
+	if not _cam_locked:
+		_update_camera()
+	if _settled:
+		return
+	_update_prompt()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	var k: InputEventKey = event
+	if _settled:
+		if k.keycode == KEY_R or k.keycode == KEY_ENTER:
+			_return_farm()
+		return
+	if container_ui != null and container_ui.visible:
+		return
+	if k.keycode == KEY_E:
+		_try_interact()
+		get_viewport().set_input_as_handled()
+	elif k.keycode == KEY_F8:
+		RaidSession.set_remaining(10.0)
+		_toast("调试：剩余 10 秒")
+		get_viewport().set_input_as_handled()
+	elif k.keycode == KEY_F9:
+		RaidSession.finish("death")
+		get_viewport().set_input_as_handled()
+	elif k.keycode == KEY_F10:
+		RaidSession.finish("timeout")
+		get_viewport().set_input_as_handled()
+	elif k.keycode == KEY_R:
+		_toast("请前往撤离点按 E，或 F9 死亡 / F10 超时结算")
+
+
+func debug_overview_cam() -> void:
+	_cam_locked = true
+	_aim_cam(Vector3(0.0, 0.3, 4.0), 45.0, -50.0, 28.0, 32.0)
+
+
+func debug_look_extract() -> void:
+	_cam_locked = true
+	_aim_cam(EXTRACT_POS + Vector3(0.0, 0.6, 0.0), 45.0, -36.0, 12.0, 8.0)
+
+
+func debug_look_crate() -> void:
+	_cam_locked = true
+	_aim_cam(CRATE_POS + Vector3(0.0, 0.5, 0.0), 40.0, -32.0, 10.0, 7.0)
+
+
+func debug_open_container() -> void:
+	_open_container()
+
+
+func debug_identify(idx: int) -> void:
+	if container_ui != null and container_ui.has_method("debug_identify_index"):
+		container_ui.call("debug_identify_index", idx)
+
+
+func debug_reveal_all() -> void:
+	if container_ui != null and container_ui.has_method("debug_reveal_all"):
+		container_ui.call("debug_reveal_all")
+
+
+func debug_settle(kind: String) -> void:
+	if RaidSession.result == "":
+		RaidSession.finish(kind)
+
+
+func _spawn_player() -> void:
+	player = PLAYER_SCENE.instantiate() as CharacterBody3D
+	player.position = SPAWN_POS
+	add_child(player)
+	cam = Camera3D.new()
+	cam.name = "Camera3D"
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.size = 20.0
+	cam.current = true
+	add_child(cam)
+
+
+func _update_camera() -> void:
+	if player == null or cam == null:
+		return
+	_aim_cam(player.global_position + Vector3(0.0, 0.8, 0.0), 45.0, -50.0, 18.0, 20.0)
+
+
+func _aim_cam(look: Vector3, yaw_deg: float, pitch_deg: float, dist: float, size: float) -> void:
+	if cam == null:
+		return
+	var pitch: float = deg_to_rad(pitch_deg)
+	var yaw: float = deg_to_rad(yaw_deg)
+	var offset := Vector3(
+		dist * sin(yaw) * cos(pitch),
+		dist * -sin(pitch),
+		dist * cos(yaw) * cos(pitch)
+	)
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.size = size
+	cam.near = 0.05
+	cam.far = 200.0
+	cam.global_position = look + offset
+	cam.look_at(look, Vector3.UP)
+	cam.current = true
+
+
+func _build_world() -> void:
+	var env := WorldEnvironment.new()
+	var we := Environment.new()
+	we.background_mode = Environment.BG_COLOR
+	we.background_color = Color(0.10, 0.12, 0.14)
+	we.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	we.ambient_light_color = Color(0.55, 0.56, 0.58)
+	we.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.environment = we
+	add_child(env)
+
+	var sun := DirectionalLight3D.new()
+	sun.light_color = Color(1.0, 0.94, 0.84)
+	sun.light_energy = 1.15
+	sun.shadow_enabled = false
+	sun.rotation_degrees = Vector3(-48.0, 35.0, 0.0)
+	add_child(sun)
+
+	var floor_body := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(56.0, 0.4, 56.0)
+	cs.shape = box
+	cs.position = Vector3(0.0, -0.2, 0.0)
+	floor_body.add_child(cs)
+	add_child(floor_body)
+
+	_add_pad(48.0, -0.03, Color(0.46, 0.64, 0.42), "ZoneOuter")
+	_add_pad(24.0, 0.02, Color(0.82, 0.56, 0.30), "ZoneMid")
+	_add_pad(10.0, 0.05, Color(0.74, 0.30, 0.28), "ZoneCore")
+	_add_label3d(Vector3(0.0, 0.7, 22.0), "外围")
+	_add_label3d(Vector3(0.0, 0.75, 11.0), "中环")
+	_add_label3d(Vector3(0.0, 0.9, 0.0), "核心")
+
+	var evac := MeshInstance3D.new()
+	var evac_mesh := BoxMesh.new()
+	evac_mesh.size = Vector3(3.2, 0.08, 3.2)
+	var evac_mat := StandardMaterial3D.new()
+	evac_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	evac_mat.albedo_color = Color(0.22, 0.78, 0.48)
+	evac_mesh.material = evac_mat
+	evac.mesh = evac_mesh
+	evac.position = EXTRACT_POS + Vector3(0.0, 0.08, 0.0)
+	evac.name = "ExtractPad"
+	add_child(evac)
+
+	var pin := Sprite3D.new()
+	pin.texture = ExtractUi.tex(ExtractUi.EVAC_PIN)
+	pin.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	pin.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	pin.pixel_size = 0.05
+	pin.centered = true
+	pin.alpha_cut = Sprite3D.ALPHA_CUT_OPAQUE_PREPASS
+	pin.position = EXTRACT_POS + Vector3(0.0, 1.55, 0.0)
+	pin.name = "EvacPin"
+	add_child(pin)
+	_add_label3d(EXTRACT_POS + Vector3(0.0, 2.35, 0.0), "撤离点（常开）")
+
+	var crate := MeshInstance3D.new()
+	var crate_mesh := BoxMesh.new()
+	crate_mesh.size = Vector3(1.05, 0.9, 1.05)
+	var crate_mat := StandardMaterial3D.new()
+	crate_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	crate_mat.albedo_color = Color(0.42, 0.28, 0.16)
+	crate_mesh.material = crate_mat
+	crate.mesh = crate_mesh
+	crate.position = CRATE_POS + Vector3(0.0, 0.45, 0.0)
+	crate.name = "LootCrate"
+	add_child(crate)
+	var crate_body := StaticBody3D.new()
+	var crate_cs := CollisionShape3D.new()
+	var crate_box := BoxShape3D.new()
+	crate_box.size = Vector3(1.05, 0.9, 1.05)
+	crate_cs.shape = crate_box
+	crate_body.position = CRATE_POS + Vector3(0.0, 0.45, 0.0)
+	crate_body.add_child(crate_cs)
+	add_child(crate_body)
+	_add_label3d(CRATE_POS + Vector3(0.0, 1.45, 0.0), "搜刮箱")
+
+
+func _add_pad(size_xz: float, y: float, color: Color, nname: String) -> void:
+	var mi := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(size_xz, 0.05, size_xz)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = color
+	mesh.material = mat
+	mi.mesh = mesh
+	mi.position = Vector3(0.0, y, 0.0)
+	mi.name = nname
+	add_child(mi)
+
+
+func _add_label3d(pos: Vector3, text: String) -> void:
+	var lb := Label3D.new()
+	lb.text = text
+	lb.font_size = 42
+	lb.outline_size = 8
+	lb.modulate = Color(0.98, 0.96, 0.90)
+	lb.position = pos
+	lb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(lb)
+
+
+func _build_hud() -> void:
+	var hud := CanvasLayer.new()
+	hud.layer = 5
+	hud.name = "RaidHUD"
+	add_child(hud)
+
+	var top := VBoxContainer.new()
+	top.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	top.offset_left = -280.0
+	top.offset_right = 280.0
+	top.offset_top = 16.0
+	top.offset_bottom = 130.0
+	top.add_theme_constant_override("separation", 4)
+	hud.add_child(top)
+
+	var bar_wrap := Control.new()
+	bar_wrap.custom_minimum_size = Vector2(512, 32)
+	bar_wrap.size = Vector2(512, 32)
+	top.add_child(bar_wrap)
+	var bg: TextureRect = ExtractUi.nearest_rect(ExtractUi.tex(ExtractUi.TIMER_BG), Vector2(512, 32))
+	bar_wrap.add_child(bg)
+	timer_fill_clip = Control.new()
+	timer_fill_clip.clip_contents = true
+	timer_fill_clip.position = Vector2(0, 6)
+	timer_fill_clip.size = Vector2(512, 20)
+	bar_wrap.add_child(timer_fill_clip)
+	var fill: TextureRect = ExtractUi.nearest_rect(ExtractUi.tex(ExtractUi.TIMER_FILL), Vector2(512, 20))
+	fill.position = Vector2.ZERO
+	timer_fill_clip.add_child(fill)
+
+	timer_label = Label.new()
+	timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_style_label(timer_label, 22)
+	top.add_child(timer_label)
+
+	zone_label = Label.new()
+	zone_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_style_label(zone_label, 16)
+	top.add_child(zone_label)
+
+	hint_label = Label.new()
+	hint_label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	hint_label.offset_left = -420.0
+	hint_label.offset_right = 420.0
+	hint_label.offset_top = -64.0
+	hint_label.offset_bottom = -28.0
+	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint_label.text = "WASD 移动 · E 开箱/撤离 · F8 剩余10秒 · F9 死亡 · F10 超时"
+	_style_label(hint_label, 15)
+	hud.add_child(hint_label)
+
+	toast_label = Label.new()
+	toast_label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	toast_label.offset_left = -400.0
+	toast_label.offset_right = 400.0
+	toast_label.offset_top = -100.0
+	toast_label.offset_bottom = -70.0
+	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_style_label(toast_label, 16)
+	hud.add_child(toast_label)
+
+
+func _build_settle() -> void:
+	settle_layer = CanvasLayer.new()
+	settle_layer.layer = 20
+	settle_layer.visible = false
+	settle_layer.name = "SettleLayer"
+	add_child(settle_layer)
+	var dim := ColorRect.new()
+	dim.color = Color(0.04, 0.03, 0.05, 0.72)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	settle_layer.add_child(dim)
+	var box := PanelContainer.new()
+	box.set_anchors_preset(Control.PRESET_CENTER)
+	box.offset_left = -320.0
+	box.offset_right = 320.0
+	box.offset_top = -210.0
+	box.offset_bottom = 210.0
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.10, 0.08, 0.07, 0.92)
+	sb.border_color = Color(0.82, 0.64, 0.28, 0.95)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(6)
+	sb.content_margin_left = 22
+	sb.content_margin_right = 22
+	sb.content_margin_top = 18
+	sb.content_margin_bottom = 18
+	box.add_theme_stylebox_override("panel", sb)
+	settle_layer.add_child(box)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	box.add_child(v)
+	settle_title = Label.new()
+	settle_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_style_label(settle_title, 26)
+	v.add_child(settle_title)
+	settle_body = Label.new()
+	settle_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_style_label(settle_body, 16)
+	v.add_child(settle_body)
+	var btn := Button.new()
+	btn.text = "回农场（R / Enter）"
+	btn.custom_minimum_size = Vector2(0, 40)
+	btn.pressed.connect(_return_farm)
+	v.add_child(btn)
+
+
+func _style_label(lb: Label, size: int) -> void:
+	lb.add_theme_font_size_override("font_size", size)
+	lb.add_theme_color_override("font_color", Color(0.98, 0.96, 0.90))
+	lb.add_theme_color_override("font_outline_color", Color(0.06, 0.05, 0.04, 0.92))
+	lb.add_theme_constant_override("outline_size", 6)
+
+
+func _on_time(remaining: float) -> void:
+	if timer_label != null:
+		timer_label.text = "局内剩余  %s" % RaidSession.format_remaining()
+	if timer_fill_clip != null:
+		var ratio: float = 0.0
+		if RaidSession.RAID_SECONDS > 0.001:
+			ratio = clampf(remaining / RaidSession.RAID_SECONDS, 0.0, 1.0)
+		timer_fill_clip.size = Vector2(512.0 * ratio, 20.0)
+
+
+func _update_prompt() -> void:
+	if player == null or zone_label == null:
+		return
+	var p: Vector3 = player.global_position
+	zone_label.text = "入门图 · %s" % _zone_name(p)
+	if hint_label == null:
+		return
+	if _near(EXTRACT_POS):
+		hint_label.text = "E 撤离（常开）· 成功将带回背包+装备+保险箱"
+	elif _near(CRATE_POS):
+		hint_label.text = "E 打开搜刮箱（先遮罩，鉴定后显现）"
+	else:
+		hint_label.text = "WASD 移动 · E 开箱/撤离 · F8 剩余10秒 · F9 死亡 · F10 超时"
+
+
+func _zone_name(p: Vector3) -> String:
+	var ax: float = absf(p.x)
+	var az: float = absf(p.z)
+	if ax <= 5.0 and az <= 5.0:
+		return "核心"
+	if ax <= 12.0 and az <= 12.0:
+		return "中环"
+	return "外围"
+
+
+func _near(pos: Vector3) -> bool:
+	if player == null:
+		return false
+	var d: Vector3 = player.global_position - pos
+	d.y = 0.0
+	return d.length() <= INTERACT_R
+
+
+func _try_interact() -> void:
+	if _near(EXTRACT_POS):
+		RaidSession.finish("extract")
+		return
+	if _near(CRATE_POS):
+		_open_container()
+		return
+	_toast("靠近搜刮箱或撤离点再按 E")
+
+
+func _open_container() -> void:
+	if container_ui == null:
+		return
+	if player != null:
+		player.process_mode = Node.PROCESS_MODE_DISABLED
+	if container_ui.has_method("open_ui"):
+		container_ui.call("open_ui")
+
+
+func _on_container_closed() -> void:
+	if player != null:
+		player.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func _on_raid_ended(kind: String) -> void:
+	if container_ui != null and container_ui.has_method("close_ui"):
+		if container_ui.get("visible") == true:
+			container_ui.visible = false
+	if player != null:
+		player.process_mode = Node.PROCESS_MODE_DISABLED
+	_show_settle(kind)
+
+
+func _show_settle(kind: String) -> void:
+	_settled = true
+	settle_layer.visible = true
+	if toast_label != null:
+		toast_label.text = ""
+	var title: String = "结算"
+	var rule: String = ""
+	match kind:
+		"extract":
+			title = "成功撤离"
+			rule = "背包 + 装备 + 保险箱全部保留。现世时间从入场瞬间继续（局内已暂停时钟）。"
+		"death":
+			title = "死亡"
+			rule = "仅保留保险箱。现世已跨至次日 06:00。"
+		"timeout":
+			title = "超时"
+			rule = "仅保留保险箱。现世不跨日。"
+		_:
+			title = "结算"
+			rule = kind
+	settle_title.text = title
+	var kept: Array = []
+	var lost: Array = []
+	if kind == "extract":
+		kept = RaidSession.equipment.duplicate()
+		kept.append_array(RaidSession.backpack.duplicate())
+		kept.append_array(RaidSession.safe.duplicate())
+	else:
+		kept = RaidSession.safe.duplicate()
+		lost = RaidSession.equipment.duplicate()
+		lost.append_array(RaidSession.backpack.duplicate())
+	var lines: PackedStringArray = PackedStringArray()
+	lines.append(rule)
+	lines.append("现世：%s  %s" % [GameClock.day_text(), GameClock.clock_text()])
+	lines.append("体力：%d" % int(PlayerData.stamina))
+	lines.append("带回：%s" % _item_list(kept))
+	if not lost.is_empty():
+		lines.append("丢失：%s" % _item_list(lost))
+	settle_body.text = "\n".join(lines)
+
+
+func _item_list(items: Array) -> String:
+	if items.is_empty():
+		return "（无）"
+	var parts: PackedStringArray = PackedStringArray()
+	for entry in items:
+		if typeof(entry) != TYPE_DICTIONARY:
+			continue
+		var item: Dictionary = entry
+		parts.append("%s（%s）" % [str(item.get("name", "?")), RaidSession.quality_name(int(item.get("quality", 0)))])
+	if parts.is_empty():
+		return "（无）"
+	return "、".join(parts)
+
+
+func _return_farm() -> void:
+	SceneRouter.goto("farm")
+
+
+func _toast(text: String) -> void:
+	if toast_label == null:
+		return
+	toast_label.text = text
+	toast_label.modulate.a = 1.0

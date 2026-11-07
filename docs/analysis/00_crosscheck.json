@@ -1,0 +1,118 @@
+{
+ "secret_realm_gph": {
+  "浅层 1-10": {
+   "mid_G_per_h": 7200.0,
+   "lo_G_per_h": 4800.0,
+   "hi_G_per_h": 9600.0,
+   "lucky_G_per_h": 15000.0
+  },
+  "中层 11-20": {
+   "mid_G_per_h": 10000.0,
+   "lo_G_per_h": 6666.7,
+   "hi_G_per_h": 13333.3,
+   "lucky_G_per_h": 20000.0
+  },
+  "深层 21-30": {
+   "mid_G_per_h": 13000.0,
+   "lo_G_per_h": 8000.0,
+   "hi_G_per_h": 18000.0,
+   "lucky_G_per_h": 40000.0
+  }
+ },
+ "life_line_gph": 7142.9,
+ "claimed_ratio": 1.214,
+ "mixed_weighted_G_per_min": 4500.0,
+ "mixed_weighted_G_per_h": 270000.0,
+ "mixed_ratio_vs_life": 37.8,
+ "real_minutes_for_active_20h": 12.5,
+ "dungeon_days": {
+  "浅层 1-10": 0.67,
+  "中层 11-20": 1.2,
+  "深层 21-30": 2.0
+ },
+ "attack_ratio_class_share": 21.3,
+ "attack_with_final_dmg_1_09": 138.4,
+ "class_share_with_1_09": 21.3,
+ "class_share_excl_base": 23.1,
+ "hp_class": 90,
+ "hp_armor_legendary": [
+  90,
+  130
+ ],
+ "hp_class_share_low": 32.1,
+ "hp_class_share_high": 28.1,
+ "stamina_caps": {
+  "初始": 100,
+  "房屋满": 128,
+  "房屋满+1职业满": 146,
+  "封顶": 200,
+  "四职业满+房屋满": 200
+ },
+ "dungeon_stamina": {
+  "浅层": 70,
+  "中层": 140,
+  "深层": 220
+ },
+ "mid_run_pct_of_initial_cap": 140.0,
+ "deep_run_pct_of_cap": 110.0,
+ "stamina_gold_cost_per_point": {
+  "面包": 2.0,
+  "体力药水": 3.0,
+  "小药": 2.67,
+  "大药": 3.33
+ },
+ "deep_run_stamina_gold_cost": 440.0,
+ "deep_run_net_after_stamina": 6060.0,
+ "deep_run_gph_after_stamina": 12120.0,
+ "stamina_per_min_mid": 7.78,
+ "stamina_per_min_deep": 7.33,
+ "monster_curve": {
+  "L5_hp": 37.9,
+  "L5_boss_hp": 833.2,
+  "L10_hp": 50.7,
+  "L20_hp": 90.8,
+  "L30_hp": 162.6,
+  "L30_boss_hp": 3576.1,
+  "L30_elite_hp": 975.3,
+  "L30_atk": 24.9,
+  "L30_boss_atk": 39.9
+ },
+ "hp_growth_1to30": 5.42,
+ "weapon_growth_common_to_legend": 18.0,
+ "boss5_hits_with_atk_13": 65,
+ "boss30_hits_with_atk_127": 29,
+ "boss30_hits_with_atk_138": 26,
+ "days_to_max": {
+  "农夫": 53.7,
+  "渔夫": 61.8,
+  "矿工": 49.1,
+  "勇士": 38.0
+ },
+ "all_four_classes_total_exp": 46000,
+ "all_four_days_solo": 215.0,
+ "favor_per_week": 300,
+ "weeks_to_max": 8.33,
+ "weeks_to_max_with_commission_1": 6.25,
+ "all_npc_10_heart_days": 58.0,
+ "small_monster_ev": 6.47,
+ "shallow_material_value_6只/层": 388.2,
+ "shallow_material_value_8只/层": 517.6,
+ "shallow_material_value_10只/层": 647.0,
+ "boss_drop_ev_rare": 147.6,
+ "boss_drop_ev_deep": 195.6,
+ "build_total_for_greenhouse_chain": 60000,
+ "days_to_afford": {
+  "房屋1": 3.0,
+  "房屋2": 11.0,
+  "温室": 20.0,
+  "畜舍": 6.0,
+  "鸡舍": 2.0,
+  "工坊": 2.0,
+  "仓库": 1.0,
+  "自动农具站": 8.0
+ },
+ "early_life_g_per_day_assumed": 1786.0,
+ "two_deep_runs_stamina": 440,
+ "bread_needed_for_two_deep": 8,
+ "bread_cost_for_two_deep": 480
+}

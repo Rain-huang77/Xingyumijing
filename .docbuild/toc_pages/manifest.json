@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "backend": "native",
+  "rasterEngine": "pdfium",
+  "source": "saved",
+  "inputPath": "E:\\godot\\星屿秘境\\.docbuild\\toc_test.pdf",
+  "sourceSha256": "8fd4ca75b9b66d08c2857301a9b4ff2283bc970587e94249148acc11fffecf01",
+  "dpi": 144,
+  "pageCount": 7,
+  "images": [
+    {
+      "index": 1,
+      "page": 1,
+      "path": "E:\\godot\\星屿秘境\\.docbuild\\toc_pages\\page-0001.png",
+      "width": 1224,
+      "height": 1584,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 816,
+        "height": 1056
+      },
+      "byteLength": 16014
+    }
+  ],
+  "missingFonts": []
+}

@@ -1,0 +1,11 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Python 工具脚本缓存
+__pycache__/
+*.pyc
+
+# 系统垃圾
+Thumbs.db
+desktop.ini

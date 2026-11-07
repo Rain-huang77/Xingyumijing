@@ -1,0 +1,65 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/town/town.gd" id="1"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.05, 0.06, 0.11, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.52, 0.62, 1)
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="GMat"]
+albedo_color = Color(0.36, 0.38, 0.42, 1)
+
+[sub_resource type="BoxMesh" id="GMesh"]
+material = SubResource("GMat")
+size = Vector3(20, 0.35, 20)
+
+[node name="Town" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 4, 10, 4)
+light_color = Color(1, 0.92, 0.78, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.766, 0.643, 0, -0.643, 0.766, 0, 9, 11)
+fov = 50.0
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.175, 0)
+mesh = SubResource("GMesh")
+
+[node name="Title" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+text = "城镇（占位）"
+font_size = 56
+outline_size = 8
+
+[node name="Subtitle" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+text = "R 回农场 · 六店/NPC 待美术"
+font_size = 26
+outline_size = 4
+modulate = Color(0.75, 0.8, 0.9, 1)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Toast" type="Label" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -72.0
+offset_right = 260.0
+offset_bottom = -36.0
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
