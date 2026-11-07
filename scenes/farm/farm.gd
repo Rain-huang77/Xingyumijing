@@ -13,6 +13,7 @@ const FIELD_SIZE := Vector2(6.0, 3.0) ## X×Z 外包（米）
 var plots: Array[Dictionary] = []
 var current_tool := 1
 var _target := -1
+var _sleeping := false ## 区分"上床睡觉"与"2:00 昏迷"两种跨日
 
 @onready var camera: Camera3D = $Camera3D
 @onready var sun: DirectionalLight3D = $Sun
@@ -46,6 +47,10 @@ func _ready() -> void:
 		hud.set_tool(TOOL_NAMES[current_tool])
 	hud.toast("农场 · 锄→浇→种 · E交互 · 路尽进镇")
 	GameClock.new_day.connect(_on_new_day)
+	add_to_group("save_providers")
+	var sd: Variant = SaveSystem.take_scene_data(name)
+	if typeof(sd) == TYPE_DICTIONARY:
+		apply_save_data(sd)
 
 
 func _setup_camera() -> void:
@@ -269,16 +274,47 @@ func _spend(amount: float) -> bool:
 
 
 func _sleep() -> void:
-	hud.toast("回屋睡觉…（存档占位）")
+	hud.toast("回屋睡觉……")
+	PlayerData.restore_stamina()
+	PlayerData.has_water = false
+	_sleeping = true
+	GameClock.go_to_next_day()
+	_sleeping = false
+	var ok := SaveSystem.save_game()
+	hud.toast("新的一天 · 体力已恢复" + (" · 已存档" if ok else " · 存档失败！"))
+
+
+## 凌晨 2:00 昏迷线：不算睡觉但同样跨日 + 落盘，杜绝"读档回退当日"。
+## 惩罚结算（扣金币 10% / 野外材料 30%）为后续 TODO。
+func _on_new_day(_d: int, _s: int) -> void:
+	if _sleeping:
+		return
+	hud.toast("在野外昏倒了……")
 	PlayerData.restore_stamina()
 	PlayerData.has_water = false
 	SaveSystem.save_game()
-	GameClock.go_to_next_day()
-	hud.toast("新的一天 · 体力已恢复")
 
 
-func _on_new_day(_d: int, _s: int) -> void:
-	pass
+# ---------- 存档（save_providers 协议） ----------
+
+func get_save_data() -> Dictionary:
+	var states: Array = []
+	for p in plots:
+		states.append(p["state"])
+	return {"plots": states}
+
+
+func apply_save_data(data: Dictionary) -> void:
+	var states: Variant = data.get("plots", [])
+	if typeof(states) != TYPE_ARRAY or states.size() != plots.size():
+		push_warning("farm: 存档田块数量不匹配，忽略")
+		return
+	for i in plots.size():
+		var st := String(states[i])
+		if st in ["bare", "cleared", "tilled", "wet", "sprout"]:
+			plots[i]["state"] = st
+			_refresh_plot(plots[i])
+	hud.toast("读档完成 · %s" % GameClock.day_text())
 
 
 ## ---------- P0 GLB 挂载 ----------

@@ -42,3 +42,30 @@ func add_item(id: String, n: int) -> void:
 func add_gold(n: int) -> void:
 	gold = maxi(0, gold + n)
 	gold_changed.emit(gold)
+
+
+# ---------- 存档（SaveSystem 协议） ----------
+
+func get_save_data() -> Dictionary:
+	return {
+		"stamina": stamina,
+		"gold": gold,
+		"inventory": inventory.duplicate(),
+		"has_water": has_water,
+	}
+
+
+func apply_save_data(d: Dictionary) -> void:
+	if d.is_empty():
+		return
+	stamina = float(d.get("stamina", stamina))
+	gold = int(d.get("gold", gold))
+	var inv: Variant = d.get("inventory", {})
+	if typeof(inv) == TYPE_DICTIONARY:
+		inventory = {}
+		for k in inv:
+			inventory[String(k)] = int(inv[k]) # JSON 数字会是 float，统一转 int
+	has_water = bool(d.get("has_water", false))
+	stamina_changed.emit(stamina)
+	gold_changed.emit(gold)
+	inventory_changed.emit()

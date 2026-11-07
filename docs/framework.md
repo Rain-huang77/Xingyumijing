@@ -36,7 +36,7 @@ GameClock · PlayerData · GameState · SaveSystem · SceneRouter · EventBus ·
 选格 → 锄(tilled) → 浇(wet，需先取水) → 种(sprout)；体力各 1 点打桩。
 
 ## 已知占位
-真存档、城镇 NPC/店、郊区三点、秘境局内、作物过夜、Navigation 烘焙。
+城镇 NPC/店、郊区三点、秘境局内、作物过夜、Navigation 烘焙。（真存档已于 2026-11-07 实现：SaveSystem JSON 落盘 + save_providers 场景协议，睡觉/昏迷均存档。）
 
 ## P0 GLB（已接入）
 - 路径：`assets/art/hd2d/farm/`（mesh/*.glb + tex/）

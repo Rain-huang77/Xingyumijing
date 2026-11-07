@@ -42,3 +42,17 @@ func clock_text() -> String:
 
 func day_text() -> String:
 	return "%s · 第 %d 日" % [SEASON_NAMES[season], day]
+
+
+# ---------- 存档（SaveSystem 协议） ----------
+
+func get_save_data() -> Dictionary:
+	return {"day": day, "season": season, "minute": minute}
+
+
+func apply_save_data(d: Dictionary) -> void:
+	if d.is_empty():
+		return
+	day = int(d.get("day", day))
+	season = int(d.get("season", season))
+	minute = float(d.get("minute", minute))
