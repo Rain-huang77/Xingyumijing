@@ -1,6 +1,8 @@
+@tool
 extends CharacterBody3D
 ## HD-2D 玩家：碰撞胶囊 r=0.3 / h=1.6；billboard 高 1.6 m（尺寸终表 §5）
 ## 四向走帧 walk_{up,down,left,right}；农活 hoe/water/sow 工具动作。
+## @tool：编辑器里也构建精灵面片，方便在工作台审查/微调位置（物理只在运行时跑）。
 
 const SPEED := 4.0
 const GRAVITY := 16.0
@@ -92,6 +94,8 @@ func play_farmwork(kind: String) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return # 编辑器里只做静态预览
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if _busy:
 		velocity.x = 0.0

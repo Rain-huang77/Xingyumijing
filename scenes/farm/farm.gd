@@ -143,10 +143,9 @@ func _setup_selector() -> void:
 
 func _build_field_pad() -> void:
 	## 田台：略抬高、深土色，和草地坪拉开对比；外包描边框住干净 6×3
-	var existing := get_node_or_null("FieldPad")
-	if existing:
-		remove_child(existing)
-		existing.free()
+	## 已烘焙进 tscn 时跳过（编辑器微调以场景文件为准）
+	if get_node_or_null("FieldPad") != null:
+		return
 
 	var pad_root := Node3D.new()
 	pad_root.name = "FieldPad"
@@ -359,6 +358,9 @@ func apply_save_data(data: Dictionary) -> void:
 ## ---------- P0 GLB 挂载 ----------
 
 func _mount_p0_props() -> void:
+	## P0 GLB 挂载；已烘焙（Ground 下有内容）时跳过，保留编辑器里的手动微调
+	if ground_root.get_child_count() > 0:
+		return
 	_clear_children(ground_root)
 	_instance_glb(ground_root, Hd2d.MESH_GROUND)
 
@@ -399,6 +401,10 @@ func _place_tree(path: String, pos: Vector3, name_: String) -> void:
 
 
 func _build_plots() -> void:
+	## 已烘焙（Plots 下有子节点）时：收集场景里现成的田块，位置以节点实际位置为准
+	if plots_root.get_child_count() > 0:
+		_collect_baked_plots()
+		return
 	## 终表：西南角格心 (0.5,0,0.5)；index = row*6+col；row0 靠木屋(-Z)
 	for c in plots_root.get_children():
 		plots_root.remove_child(c)
@@ -411,6 +417,7 @@ func _build_plots() -> void:
 			var body := Node3D.new()
 			body.name = "farm_socket_plot_%02d" % i
 			body.position = pos
+			body.set_meta("plot_state", "bare" if i < 6 else "cleared") # 烘焙到 tscn
 			var marker := Marker3D.new()
 			marker.name = "Marker"
 			body.add_child(marker)
@@ -425,7 +432,7 @@ func _build_plots() -> void:
 			debris.position = Vector3(0, 0.06, 0)
 			body.add_child(debris)
 			plots_root.add_child(body)
-			var st := "bare" if i < 6 else "cleared"
+			var st: String = body.get_meta("plot_state")
 			var plot := {
 				"node": body,
 				"visual": visual,
@@ -437,6 +444,33 @@ func _build_plots() -> void:
 			plots.append(plot)
 			_refresh_plot(plot)
 			i += 1
+
+
+## 收集烘焙进 tscn 的田块（编辑器摆放即数据）
+func _collect_baked_plots() -> void:
+	plots.clear()
+	for body in plots_root.get_children():
+		var st := "bare"
+		if body.has_meta("plot_state"):
+			st = String(body.get_meta("plot_state"))
+		# 防御：缺容器子节点就补上
+		for required in ["Marker", "Visual", "Debris"]:
+			if body.get_node_or_null(required) == null:
+				var n := Node3D.new()
+				n.name = required
+				if required != "Marker":
+					n.position = Vector3(0, 0.06, 0)
+				body.add_child(n)
+		var plot := {
+			"node": body,
+			"visual": body.get_node("Visual"),
+			"debris": body.get_node("Debris"),
+			"state": st,
+			"pos": body.global_position, # 用户在编辑器挪过就以实际为准
+			"index": plots.size(),
+		}
+		plots.append(plot)
+		_refresh_plot(plot)
 
 
 func _refresh_plot(plot: Dictionary) -> void:
