@@ -63,3 +63,14 @@
 - 中途不能按 R 弃局回农场（需撤离或 F9/F10）
 - 结算屏为程序拼的面板（美术包无结算切片）
 - 装备占位：铁锄（绿）、布衣（白）
+
+## 复验记录 · 2026-11-09
+
+庭胥离线基建（真存档 / 农场烘焙进 farm.tscn / 固定全景相机 / 停用 godot_ai）之后复跑：
+
+- boot.tscn：StartButton / ContinueButton 的 pressed → _on_start_pressed / _on_continue_pressed **仍在**（工作区曾出现编码损坏把中文与 Start 文案弄坏，已 git checkout 回 HEAD 干净版）。
+- 脚本冒烟：	ools/capture_boot_flow.gd → boot→farm OK；	ools/capture_extraction_greybox.gd → 开箱/鉴定/结算分镜 OK；	ools/smoke_extraction_chain.gd → **boot→farm→dungeon→extraction→开箱→撤离结算** OK，无 SCRIPT ERROR。
+- 操作仍：农场 **I** → 入口 **E** 进图（扣体力 10）；调试 F8/F9/F10 不变。
+- 截图：种田\xingyu_runtime_shots\extraction_greybox\（含 extraction_smoke_chain_1109.png）；工程副本 docs/build/qa/extraction_greybox/。
+
+已知缺口同上节，未新增阻塞。
