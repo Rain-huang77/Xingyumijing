@@ -11,7 +11,7 @@ func _ready() -> void:
 	GameState.set_region("boot")
 	var has := SaveSystem.has_save()
 	continue_btn.disabled = not has
-	hint.text = "开始后：WASD 移动 · 1锄 2壶 3种 · E 交互 · T 进镇 · I 进秘境入口"
+	hint.text = "开始后：WASD 移动 · 1锄 2壶 3种 · E 交互 · Shift 切视角 · ESC 暂停 · T 进镇 · I 进秘境入口"
 	# 保险：tscn 信号 from 路径若漏写 Center/，场景连接会静默失效；运行时补连兜底
 	var start_btn := $Center/StartButton as Button
 	if start_btn and not start_btn.pressed.is_connected(_on_start_pressed):

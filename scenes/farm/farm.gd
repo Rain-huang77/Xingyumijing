@@ -36,6 +36,7 @@ var _sleeping := false ## 区分"上床睡觉"与"2:00 昏迷"两种跨日
 @onready var socket_door: Marker3D = $Cabin/farm_socket_cabin_door
 @onready var socket_water: Marker3D = $Pond/farm_socket_pond_water
 @onready var socket_gate: Node3D = $farm_socket_gate_town
+@onready var pause_menu = $PauseMenu
 
 
 func _ready() -> void:
@@ -70,6 +71,8 @@ func _ready() -> void:
 	_trace("hud ok")
 	GameClock.new_day.connect(_on_new_day)
 	add_to_group("save_providers")
+	pause_menu.resumed.connect(_on_pause_resumed)
+	pause_menu.title_requested.connect(_on_pause_title)
 	var sd: Variant = SaveSystem.take_scene_data(name)
 	if typeof(sd) == TYPE_DICTIONARY:
 		apply_save_data(sd)
@@ -233,6 +236,10 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause_menu"):
+		get_viewport().set_input_as_handled() ## 防止同一事件传给菜单又立刻关闭
+		pause_menu.open()
+		return
 	if event.is_action_pressed("shift_view"):
 		_toggle_view(); return
 	if event.is_action_pressed("use_tool"):
@@ -270,6 +277,24 @@ func _toggle_view() -> void:
 		hud.toast("第一人称 · 鼠标转向 · WASD 移动 · Shift 切回上帝视角")
 	else:
 		hud.toast("上帝视角 · Shift 切入第一人称")
+
+
+## ---------- 暂停菜单回调 ----------
+
+func _on_pause_resumed() -> void:
+	## 恢复游戏：若此前在第一人称，重新捕获鼠标
+	if is_fp_view:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _on_pause_title() -> void:
+	## 返回标题：复位视角状态，避免下次进农场残留第一人称
+	is_fp_view = false
+	camera.current = true
+	if player != null and player.has_method("set_fp_mode"):
+		player.set_fp_mode(false)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	SceneRouter.goto("boot")
 
 
 func _interact() -> void:
