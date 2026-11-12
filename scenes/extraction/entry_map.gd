@@ -80,12 +80,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var k: InputEventKey = event
 	if _settled:
-		if k.keycode == KEY_R or k.keycode == KEY_ENTER:
+		if k.keycode == KEY_F or k.keycode == KEY_ENTER:
 			_return_farm()
 		return
 	if container_ui != null and container_ui.visible:
 		return
-	if k.keycode == KEY_E:
+	if k.keycode == KEY_F:
 		_try_interact()
 		get_viewport().set_input_as_handled()
 	elif k.keycode == KEY_SPACE or k.keycode == KEY_J:
@@ -101,8 +101,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif k.keycode == KEY_F10:
 		RaidSession.finish("timeout")
 		get_viewport().set_input_as_handled()
-	elif k.keycode == KEY_R:
-		_toast("请前往撤离点按 E，或 F9 死亡 / F10 超时结算")
 
 
 func debug_overview_cam() -> void:
@@ -614,11 +612,11 @@ func _update_prompt() -> void:
 		if toast_label != null:
 			toast_label.visible = true
 	if _near(EXTRACT_POS):
-		hint_label.text = "E 撤离（常开）· 成功将带回背包+装备+保险箱"
+		hint_label.text = "F 撤离（常开）· 成功将带回背包+装备+保险箱"
 	elif _near(CRATE_POS):
-		hint_label.text = "E 打开搜刮箱（先遮罩，鉴定后显现）"
+		hint_label.text = "F 打开搜刮箱（先遮罩，鉴定后显现）"
 	else:
-		hint_label.text = "WASD 移动 · J/空格 挥击 · E 开箱/撤离 · F8 剩余10秒 · F9 死亡 · F10 超时"
+		hint_label.text = "WASD 移动 · J/空格 挥击 · F 开箱/撤离 · Shift 切视角 · ESC 暂停"
 
 
 func _zone_name(p: Vector3) -> String:
@@ -646,7 +644,7 @@ func _try_interact() -> void:
 	if _near(CRATE_POS):
 		_open_container()
 		return
-	_toast("靠近搜刮箱或撤离点再按 E")
+	_toast("靠近搜刮箱或撤离点再按 F")
 
 
 func _open_container() -> void:

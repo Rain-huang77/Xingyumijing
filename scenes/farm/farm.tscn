@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bce4lbb1gmbg8" path="res://scenes/farm/farm.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/hud/hud.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="14_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_panel.tscn" id="15_inv"]
 [ext_resource type="PackedScene" uid="uid://3fih384tii4e" path="res://assets/art/hd2d/farm/mesh/farm_mesh_ground_lod0_a.glb" id="2_3vjjn"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3"]
 [ext_resource type="PackedScene" uid="uid://dgnpdexpbbar7" path="res://assets/art/hd2d/farm/mesh/farm_mesh_road_to_town_lod0_a.glb" id="3_22iac"]
@@ -913,3 +914,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 4)
 [node name="HUD" parent="." unique_id=2060106182 instance=ExtResource("2")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("14_pause")]
+
+[node name="InventoryPanel" parent="." instance=ExtResource("15_inv")]

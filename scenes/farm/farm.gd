@@ -37,6 +37,7 @@ var _sleeping := false ## 区分"上床睡觉"与"2:00 昏迷"两种跨日
 @onready var socket_water: Marker3D = $Pond/farm_socket_pond_water
 @onready var socket_gate: Node3D = $farm_socket_gate_town
 @onready var pause_menu = $PauseMenu
+@onready var inventory_panel = $InventoryPanel
 
 
 func _ready() -> void:
@@ -65,14 +66,15 @@ func _ready() -> void:
 	elif hud.has_method("set_tool"):
 		hud.set_tool(TOOL_NAMES[current_tool])
 	if LootSell.inventory_has_loot():
-		hud.toast("战利品可到铁匠铺回收 · 路尽进镇（或按 T）")
+		hud.toast("战利品可到铁匠铺回收 · 走到镇门按 F 进镇")
 	else:
-		hud.toast("农场 · 锄→浇→种 · E交互 · 路尽进镇")
+		hud.toast("农场 · E 用工具 · F 交互 · B 背包 · Shift 切视角")
 	_trace("hud ok")
 	GameClock.new_day.connect(_on_new_day)
 	add_to_group("save_providers")
 	pause_menu.resumed.connect(_on_pause_resumed)
 	pause_menu.title_requested.connect(_on_pause_title)
+	inventory_panel.closed.connect(_on_inventory_closed)
 	var sd: Variant = SaveSystem.take_scene_data(name)
 	if typeof(sd) == TYPE_DICTIONARY:
 		apply_save_data(sd)
@@ -242,16 +244,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("shift_view"):
 		_toggle_view(); return
-	if event.is_action_pressed("use_tool"):
+	if event.is_action_pressed("open_inventory"):
+		if not inventory_panel.visible:
+			inventory_panel.open()
+			if is_fp_view:
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		return
+	if event.is_action_pressed("interact"):
 		_interact(); return
+	if event.is_action_pressed("use_tool"):
+		_use_tool(); return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var k := event as InputEventKey
-		if k.keycode == KEY_T:
-			SceneRouter.goto("town"); return
-		if k.keycode == KEY_U:
-			SceneRouter.goto("suburb"); return
-		if k.keycode == KEY_I:
-			SceneRouter.goto("dungeon"); return
 		var idx := k.keycode - KEY_1 + 1
 		if idx >= 1 and idx <= 3:
 			current_tool = idx
@@ -287,6 +291,12 @@ func _on_pause_resumed() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
+func _on_inventory_closed() -> void:
+	## 背包关闭：FP 下重新捕获鼠标
+	if is_fp_view:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
 func _on_pause_title() -> void:
 	## 返回标题：复位视角状态，避免下次进农场残留第一人称
 	is_fp_view = false
@@ -297,6 +307,7 @@ func _on_pause_title() -> void:
 	SceneRouter.goto("boot")
 
 
+## F 交互：场景物件（床/门/水塘/镇门/未来的地图入口）。田块耕作走 E。
 func _interact() -> void:
 	if _near(socket_bed, Hd2d.REACH_PROP) or _near(socket_door, Hd2d.REACH_PROP):
 		_sleep(); return
@@ -305,8 +316,13 @@ func _interact() -> void:
 		hud.toast("打满了一壶水"); return
 	if _near(socket_gate, Hd2d.REACH_PROP):
 		SceneRouter.goto("town"); return
+	hud.toast("附近没有可交互的对象（床 / 水塘 / 镇门）")
+
+
+## E 使用：当前工具作用于选中的田块
+func _use_tool() -> void:
 	if _target < 0:
-		hud.toast("附近没有可交互对象"); return
+		hud.toast("附近没有可耕作的田块"); return
 	match current_tool:
 		1: _hoe(plots[_target])
 		2: _water(plots[_target])

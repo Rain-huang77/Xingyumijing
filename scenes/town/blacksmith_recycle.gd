@@ -218,7 +218,7 @@ func _build() -> void:
 		_set_status("调试：金币恢复 500", Color(0.82, 0.86, 0.92))
 	))
 
-	vbox.add_child(_make_label("R 回农场 · 路尽进镇 / 农场按 T 可到此处", 13, Color(0.6, 0.64, 0.7), true))
+	vbox.add_child(_make_label("F 回农场 · 在农场镇门口按 F 进镇", 13, Color(0.6, 0.64, 0.7), true))
 
 
 func _rebuild_list() -> void:

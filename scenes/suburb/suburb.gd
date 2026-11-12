@@ -7,14 +7,12 @@ extends Node3D
 func _ready() -> void:
 	SceneRouter.current_id = "suburb"
 	GameState.set_region("suburb")
-	_toast("「郊区」占位 · R 回农场")
+	_toast("「郊区」占位 · F 回农场")
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
-		var k := event as InputEventKey
-		if k.keycode == KEY_R:
-			SceneRouter.goto("farm")
+	if event.is_action_pressed("interact"):
+		SceneRouter.goto("farm")
 
 
 func _toast(text: String) -> void:

@@ -42,9 +42,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_F1:
 			set_debug_controls_visible(not _debug_visible)
 			get_viewport().set_input_as_handled()
-		KEY_R:
-			SceneRouter.goto("farm")
-		KEY_E:
+		KEY_F:
 			_on_enter_pressed()
 		KEY_ESCAPE:
 			_on_cancel_pressed()
@@ -93,9 +91,10 @@ func _on_enter_pressed() -> void:
 
 
 func _on_cancel_pressed() -> void:
-	_toast(CANCEL_TOAST)
+	## Esc 取消并返回农场（原 R 回农场已删，取消即离场，避免面板成为死胡同）
 	_log_state("cancel")
-	print("[EntryThreshold] cancel stay gold=%d" % PlayerData.gold)
+	print("[EntryThreshold] cancel return farm gold=%d" % PlayerData.gold)
+	SceneRouter.goto("farm")
 
 
 func _on_pay_pressed() -> void:
@@ -159,9 +158,9 @@ func _refresh() -> void:
 	var sub := get_node_or_null("Subtitle") as Label3D
 	if sub != null:
 		if need > 0:
-			sub.text = "装备价值 %d / 门槛 %d · 差 %d · E 补交或进入 · R 回农场" % [value, limit, need]
+			sub.text = "装备价值 %d / 门槛 %d · 差 %d · F 补交或进入 · Esc 回农场" % [value, limit, need]
 		else:
-			sub.text = "装备价值 %d / 门槛 %d · 已达标 · E 进入（-10 体力）· R 回农场" % [value, limit]
+			sub.text = "装备价值 %d / 门槛 %d · 已达标 · F 进入（-10 体力）· Esc 回农场" % [value, limit]
 	if _value_label != null:
 		_value_label.text = "当前装备价值  %d  /  本图门槛  %d" % [value, limit]
 	if _loadout_label != null:
@@ -314,7 +313,7 @@ func _build_panel() -> void:
 		PlayerData.set_gold(500)
 		_toast("调试：金币恢复 500")
 	))
-	vbox.add_child(_make_label("E 补交或进入 · Esc 取消留下 · R 回农场", 13, Color(0.6, 0.64, 0.7), true))
+	vbox.add_child(_make_label("F 补交或进入 · Esc 取消回农场", 13, Color(0.6, 0.64, 0.7), true))
 
 
 func _make_label(text: String, size: int, color: Color, center: bool) -> Label:
