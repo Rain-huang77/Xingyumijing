@@ -233,6 +233,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("shift_view"):
+		_toggle_view(); return
 	if event.is_action_pressed("use_tool"):
 		_interact(); return
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -250,6 +252,24 @@ func _unhandled_input(event: InputEvent) -> void:
 				hud.set_tool_index(idx)
 			elif hud.has_method("set_tool"):
 				hud.set_tool(TOOL_NAMES[idx])
+
+
+## ---------- GDO2026 shift 玩法：上帝视角 / 第一人称切换 ----------
+
+var is_fp_view := false
+
+func _toggle_view() -> void:
+	is_fp_view = not is_fp_view
+	var pl := get_node_or_null("Player")
+	if pl == null or not pl.has_method("set_fp_mode"):
+		is_fp_view = false
+		return
+	pl.set_fp_mode(is_fp_view)
+	camera.current = not is_fp_view
+	if is_fp_view:
+		hud.toast("第一人称 · 鼠标转向 · WASD 移动 · Shift 切回上帝视角")
+	else:
+		hud.toast("上帝视角 · Shift 切入第一人称")
 
 
 func _interact() -> void:
