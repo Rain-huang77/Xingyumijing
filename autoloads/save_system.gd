@@ -41,6 +41,15 @@ func save_game(slot: int = DEFAULT_SLOT) -> bool:
 	return ok
 
 
+## 会话内场景状态快照：离开场景前由 SceneRouter 调用，重进场景时 take_scene_data 取回。
+## 仅内存缓存，不写盘——持久化仍只发生在睡觉 / 2:00 昏迷（策划案 2.2 语义不变）。
+## 键 = 提供者节点名（如 "FarmOpening"）；同名重复快照覆盖为最新。
+func capture_session() -> void:
+	for provider in get_tree().get_nodes_in_group("save_providers"):
+		if provider.has_method("get_save_data"):
+			_pending_scenes[String(provider.name)] = provider.get_save_data()
+
+
 func load_game(slot: int = DEFAULT_SLOT) -> bool:
 	load_requested.emit(slot)
 	var data := _read_slot(slot)

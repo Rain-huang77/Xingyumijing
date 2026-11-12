@@ -27,6 +27,7 @@ func goto(path_or_id: String) -> void:
 	var from := current_id
 	scene_changing.emit(from, id)
 	GameState.set_region(id)
+	SaveSystem.capture_session() ## 离场快照：场景即将销毁，把 save_providers 状态缓存进内存供重进恢复
 	var err := get_tree().change_scene_to_file(path)
 	if err != OK:
 		push_error("SceneRouter.goto failed: %s (%s)" % [path, error_string(err)])
