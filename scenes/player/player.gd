@@ -28,10 +28,8 @@ func _ready() -> void:
 func set_fp_mode(v: bool) -> void:
 	is_fp = v
 	fp_camera.current = v
+	body.visible = not v ## FP 时隐藏自身占位体，避免镜头看到胶囊内壁
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if v else Input.MOUSE_MODE_VISIBLE
-	if v:
-		## 进入 FP：身体 yaw 归到 head 正前，视觉连续
-		rotation.y = head.global_rotation.y
 	view_changed.emit(v)
 
 
@@ -55,12 +53,12 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	var moving := input.length() > 0.1
-	if moving and dir.length_squared() > 0.001:
+	if moving and dir.length_squared() > 0.001 and not is_fp:
+		## 仅上帝模式：身体平滑转向移动方向。
+		## FP 模式身体 yaw 由鼠标独占控制（head 是身体的子节点，转身体会连相机一起转，
+		## 若再朝移动方向转身体会形成每帧 90° 追转 → 原地转圈 bug），A/D 严格平移。
 		var target_yaw := atan2(-dir.x, -dir.z) ## -Z 为正面
-		if is_fp:
-			rotation.y = target_yaw ## FP：身体严格跟视线
-		else:
-			rotation.y = lerp_angle(rotation.y, target_yaw, clampf(delta * TURN_SPEED, 0.0, 1.0))
+		rotation.y = lerp_angle(rotation.y, target_yaw, clampf(delta * TURN_SPEED, 0.0, 1.0))
 
 	_bob += delta
 	body.position.y = 0.8 + (absf(sin(_bob * 11.0)) * 0.05 if moving else 0.0)
