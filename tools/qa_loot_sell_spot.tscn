@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://qa_loot_sell_spot_v1"]
+
+[ext_resource type="Script" path="res://tools/qa_loot_sell_spot.gd" id="1_qa"]
+
+[node name="QaLootSellSpot" type="Node"]
+script = ExtResource("1_qa")

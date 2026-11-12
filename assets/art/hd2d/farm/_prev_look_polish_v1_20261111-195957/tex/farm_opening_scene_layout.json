@@ -1,0 +1,1812 @@
+{
+  "unit": "m",
+  "y_up": true,
+  "instances": [
+    {
+      "name": "ground_backdrop",
+      "pos": [
+        3.0,
+        0.0,
+        1.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "ground",
+      "pos": [
+        3.0,
+        0.0,
+        1.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "road_to_town",
+      "pos": [
+        3.0,
+        0.0,
+        3.0
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "path_cabin",
+      "pos": [
+        -6.2,
+        0.0,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_00_tilled",
+      "pos": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_01_sprout",
+      "pos": [
+        1.5,
+        0.0,
+        0.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_02_tilled",
+      "pos": [
+        2.5,
+        0.0,
+        0.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_03_sprout",
+      "pos": [
+        3.5,
+        0.0,
+        0.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_04_tilled",
+      "pos": [
+        4.5,
+        0.0,
+        0.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_05_cleared",
+      "pos": [
+        5.5,
+        0.0,
+        0.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_06_sprout",
+      "pos": [
+        0.5,
+        0.0,
+        1.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_07_tilled",
+      "pos": [
+        1.5,
+        0.0,
+        1.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_08_wet",
+      "pos": [
+        2.5,
+        0.0,
+        1.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_09_sprout",
+      "pos": [
+        3.5,
+        0.0,
+        1.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_10_tilled",
+      "pos": [
+        4.5,
+        0.0,
+        1.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_11_sprout",
+      "pos": [
+        5.5,
+        0.0,
+        1.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_12_bare",
+      "pos": [
+        0.5,
+        0.0,
+        2.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "debris_plot_12_weed",
+      "pos": [
+        0.65,
+        0.05,
+        2.4
+      ],
+      "yaw_deg": 25.0,
+      "scale": 1.0
+    },
+    {
+      "name": "debris_plot_12_stone",
+      "pos": [
+        0.32,
+        0.05,
+        2.62
+      ],
+      "yaw_deg": -15.0,
+      "scale": 0.9
+    },
+    {
+      "name": "debris_plot_12_branch",
+      "pos": [
+        0.55,
+        0.05,
+        2.68
+      ],
+      "yaw_deg": 40.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_13_cleared",
+      "pos": [
+        1.5,
+        0.0,
+        2.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_14_tilled",
+      "pos": [
+        2.5,
+        0.0,
+        2.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_15_sprout",
+      "pos": [
+        3.5,
+        0.0,
+        2.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_16_cleared",
+      "pos": [
+        4.5,
+        0.0,
+        2.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "plot_17_bare",
+      "pos": [
+        5.5,
+        0.0,
+        2.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "debris_plot_17_weed",
+      "pos": [
+        5.65,
+        0.05,
+        2.4
+      ],
+      "yaw_deg": 25.0,
+      "scale": 1.0
+    },
+    {
+      "name": "debris_plot_17_stone",
+      "pos": [
+        5.32,
+        0.05,
+        2.62
+      ],
+      "yaw_deg": -15.0,
+      "scale": 0.9
+    },
+    {
+      "name": "debris_plot_17_branch",
+      "pos": [
+        5.55,
+        0.05,
+        2.68
+      ],
+      "yaw_deg": 40.0,
+      "scale": 1.0
+    },
+    {
+      "name": "cabin",
+      "pos": [
+        -1.0,
+        0.0,
+        -4.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "pond",
+      "pos": [
+        9.5,
+        0.0,
+        1.5
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "gate_town",
+      "pos": [
+        3.0,
+        0.0,
+        10.0
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "fence_cabin_west_0",
+      "pos": [
+        -3.65,
+        0.0,
+        -7.5
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_cabin_west_1",
+      "pos": [
+        -3.65,
+        0.0,
+        -6.0
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_cabin_west_2",
+      "pos": [
+        -3.65,
+        0.0,
+        -4.5
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_cabin_west_3",
+      "pos": [
+        -3.65,
+        0.0,
+        -3.0
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_cabin_south_0",
+      "pos": [
+        -3.65,
+        0.0,
+        -7.5
+      ],
+      "yaw_deg": -0.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_cabin_south_1",
+      "pos": [
+        -2.15,
+        0.0,
+        -7.5
+      ],
+      "yaw_deg": -0.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_cabin_south_2",
+      "pos": [
+        -0.65,
+        0.0,
+        -7.5
+      ],
+      "yaw_deg": -0.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_cabin_south_3",
+      "pos": [
+        0.85,
+        0.0,
+        -7.5
+      ],
+      "yaw_deg": -0.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_b.glb"
+    },
+    {
+      "name": "fence_cabin_east_0",
+      "pos": [
+        1.85,
+        0.0,
+        -7.5
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_cabin_east_1",
+      "pos": [
+        1.85,
+        0.0,
+        -6.0
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_cabin_east_2",
+      "pos": [
+        1.85,
+        0.0,
+        -4.5
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_cabin_east_3",
+      "pos": [
+        1.85,
+        0.0,
+        -3.0
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_cabin_front_l_0",
+      "pos": [
+        -3.65,
+        0.0,
+        -1.5
+      ],
+      "yaw_deg": -0.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_b.glb"
+    },
+    {
+      "name": "fence_cabin_front_r_0",
+      "pos": [
+        0.85,
+        0.0,
+        -1.5
+      ],
+      "yaw_deg": -0.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_b.glb"
+    },
+    {
+      "name": "fence_road_west_0",
+      "pos": [
+        1.7,
+        0.0,
+        3.4
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_road_west_1",
+      "pos": [
+        1.7,
+        0.0,
+        4.9
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_road_west_2",
+      "pos": [
+        1.7,
+        0.0,
+        6.4
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_road_west_3",
+      "pos": [
+        1.7,
+        0.0,
+        7.9
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_road_east_0",
+      "pos": [
+        4.3,
+        0.0,
+        3.4
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_road_east_1",
+      "pos": [
+        4.3,
+        0.0,
+        4.9
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_road_east_2",
+      "pos": [
+        4.3,
+        0.0,
+        6.4
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_road_east_3",
+      "pos": [
+        4.3,
+        0.0,
+        7.9
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_plot_north_w_0",
+      "pos": [
+        0.2,
+        0.0,
+        3.4
+      ],
+      "yaw_deg": -0.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_plot_north_e_0",
+      "pos": [
+        4.3,
+        0.0,
+        3.4
+      ],
+      "yaw_deg": -0.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_plot_east_0",
+      "pos": [
+        6.25,
+        0.0,
+        0.15
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "fence_plot_east_1",
+      "pos": [
+        6.25,
+        0.0,
+        1.65
+      ],
+      "yaw_deg": -90.0,
+      "scale": 1.0,
+      "mesh": "farm_mesh_fence_segment_lod0_a.glb"
+    },
+    {
+      "name": "lantern",
+      "pos": [
+        -1.85,
+        1.72,
+        -1.96
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "planter_l",
+      "pos": [
+        -2.15,
+        0.0,
+        -1.7
+      ],
+      "yaw_deg": 10.0,
+      "scale": 1.0
+    },
+    {
+      "name": "planter_r",
+      "pos": [
+        0.18,
+        0.0,
+        -1.68
+      ],
+      "yaw_deg": -8.0,
+      "scale": 1.0
+    },
+    {
+      "name": "barrel_porch",
+      "pos": [
+        0.85,
+        0.0,
+        -1.55
+      ],
+      "yaw_deg": 20.0,
+      "scale": 1.0
+    },
+    {
+      "name": "tree_0_a",
+      "pos": [
+        -6.0,
+        0.0,
+        -5.0
+      ],
+      "yaw_deg": 15.0,
+      "scale": 1.05
+    },
+    {
+      "name": "tree_1_b",
+      "pos": [
+        -6.2,
+        0.0,
+        -1.0
+      ],
+      "yaw_deg": 40.0,
+      "scale": 0.92
+    },
+    {
+      "name": "tree_2_c",
+      "pos": [
+        -5.5,
+        0.0,
+        4.5
+      ],
+      "yaw_deg": -20.0,
+      "scale": 1.12
+    },
+    {
+      "name": "tree_3_a",
+      "pos": [
+        -3.6,
+        0.0,
+        8.0
+      ],
+      "yaw_deg": 70.0,
+      "scale": 0.95
+    },
+    {
+      "name": "tree_4_b",
+      "pos": [
+        7.6,
+        0.0,
+        8.3
+      ],
+      "yaw_deg": 10.0,
+      "scale": 1.08
+    },
+    {
+      "name": "tree_5_c",
+      "pos": [
+        12.1,
+        0.0,
+        3.6
+      ],
+      "yaw_deg": -50.0,
+      "scale": 1.0
+    },
+    {
+      "name": "tree_6_a",
+      "pos": [
+        12.0,
+        0.0,
+        -2.6
+      ],
+      "yaw_deg": 25.0,
+      "scale": 0.9
+    },
+    {
+      "name": "tree_7_b",
+      "pos": [
+        1.4,
+        0.0,
+        -7.9
+      ],
+      "yaw_deg": -15.0,
+      "scale": 1.15
+    },
+    {
+      "name": "stump",
+      "pos": [
+        10.5,
+        0.0,
+        -5.0
+      ],
+      "yaw_deg": 30.0,
+      "scale": 1.0
+    },
+    {
+      "name": "lilypad_0",
+      "pos": [
+        8.95,
+        0.08,
+        2.0
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "name": "lilypad_1",
+      "pos": [
+        10.15,
+        0.08,
+        1.15
+      ],
+      "yaw_deg": 25.0,
+      "scale": 1.0
+    },
+    {
+      "name": "lilypad_2",
+      "pos": [
+        9.65,
+        0.08,
+        2.4
+      ],
+      "yaw_deg": 50.0,
+      "scale": 1.0
+    },
+    {
+      "name": "lilypad_3",
+      "pos": [
+        8.8,
+        0.08,
+        0.8
+      ],
+      "yaw_deg": 75.0,
+      "scale": 1.0
+    },
+    {
+      "name": "lilypad_4",
+      "pos": [
+        9.9,
+        0.08,
+        1.65
+      ],
+      "yaw_deg": 100.0,
+      "scale": 1.0
+    },
+    {
+      "name": "lilypad_5",
+      "pos": [
+        9.3,
+        0.08,
+        1.3
+      ],
+      "yaw_deg": 125.0,
+      "scale": 1.0
+    },
+    {
+      "name": "rock_cabin_0",
+      "pos": [
+        -3.2,
+        0.0,
+        -2.2
+      ],
+      "yaw_deg": 10.0,
+      "scale": 0.85
+    },
+    {
+      "name": "rock_cabin_1",
+      "pos": [
+        -3.4,
+        0.0,
+        -3.8
+      ],
+      "yaw_deg": 40.0,
+      "scale": 0.9299999999999999
+    },
+    {
+      "name": "rock_cabin_2",
+      "pos": [
+        -3.1,
+        0.0,
+        -5.6
+      ],
+      "yaw_deg": -20.0,
+      "scale": 1.01
+    },
+    {
+      "name": "rock_cabin_3",
+      "pos": [
+        1.15,
+        0.0,
+        -2.0
+      ],
+      "yaw_deg": 15.0,
+      "scale": 0.85
+    },
+    {
+      "name": "rock_cabin_4",
+      "pos": [
+        1.35,
+        0.0,
+        -3.6
+      ],
+      "yaw_deg": 55.0,
+      "scale": 0.9299999999999999
+    },
+    {
+      "name": "rock_cabin_5",
+      "pos": [
+        1.2,
+        0.0,
+        -6.2
+      ],
+      "yaw_deg": -30.0,
+      "scale": 1.01
+    },
+    {
+      "name": "rock_cabin_6",
+      "pos": [
+        -2.6,
+        0.0,
+        -6.9
+      ],
+      "yaw_deg": 5.0,
+      "scale": 0.85
+    },
+    {
+      "name": "rock_cabin_7",
+      "pos": [
+        0.2,
+        0.0,
+        -7.0
+      ],
+      "yaw_deg": 70.0,
+      "scale": 0.9299999999999999
+    },
+    {
+      "name": "rock_pond_0",
+      "pos": [
+        7.4,
+        0.0,
+        -0.6
+      ],
+      "yaw_deg": 20.0,
+      "scale": 0.85
+    },
+    {
+      "name": "rock_pond_1",
+      "pos": [
+        7.35,
+        0.0,
+        3.2
+      ],
+      "yaw_deg": -15.0,
+      "scale": 0.85
+    },
+    {
+      "name": "rock_pond_2",
+      "pos": [
+        11.5,
+        0.0,
+        -0.8
+      ],
+      "yaw_deg": 40.0,
+      "scale": 0.85
+    },
+    {
+      "name": "rock_pond_3",
+      "pos": [
+        11.55,
+        0.0,
+        3.4
+      ],
+      "yaw_deg": 5.0,
+      "scale": 0.85
+    },
+    {
+      "name": "shrub_0",
+      "pos": [
+        -1.031,
+        0.0,
+        8.132
+      ],
+      "yaw_deg": 77.7,
+      "scale": 1.0946942368408334
+    },
+    {
+      "name": "shrub_1",
+      "pos": [
+        10.239,
+        0.0,
+        -1.755
+      ],
+      "yaw_deg": 64.51,
+      "scale": 1.048935505406466
+    },
+    {
+      "name": "shrub_2",
+      "pos": [
+        12.274,
+        0.0,
+        -4.226
+      ],
+      "yaw_deg": 216.94,
+      "scale": 1.1881928993767321
+    },
+    {
+      "name": "shrub_3",
+      "pos": [
+        5.979,
+        0.0,
+        -2.058
+      ],
+      "yaw_deg": 164.95,
+      "scale": 1.121084558915173
+    },
+    {
+      "name": "shrub_4",
+      "pos": [
+        3.149,
+        0.0,
+        -1.634
+      ],
+      "yaw_deg": 12.56,
+      "scale": 1.0756123165385882
+    },
+    {
+      "name": "shrub_5",
+      "pos": [
+        -5.718,
+        0.0,
+        -3.768
+      ],
+      "yaw_deg": 352.91,
+      "scale": 0.8665839782261786
+    },
+    {
+      "name": "shrub_6",
+      "pos": [
+        9.683,
+        0.0,
+        6.281
+      ],
+      "yaw_deg": 326.75,
+      "scale": 0.90452242768079
+    },
+    {
+      "name": "shrub_7",
+      "pos": [
+        12.209,
+        0.0,
+        6.673
+      ],
+      "yaw_deg": 243.09,
+      "scale": 0.8588472724373
+    },
+    {
+      "name": "shrub_8",
+      "pos": [
+        -1.997,
+        0.0,
+        1.846
+      ],
+      "yaw_deg": 22.13,
+      "scale": 0.8971438296661008
+    },
+    {
+      "name": "shrub_9",
+      "pos": [
+        -4.975,
+        0.0,
+        -6.584
+      ],
+      "yaw_deg": 324.48,
+      "scale": 1.1240111285495278
+    },
+    {
+      "name": "flower_0",
+      "pos": [
+        6.074,
+        0.0,
+        3.56
+      ],
+      "yaw_deg": 31.74,
+      "scale": 0.8691707731297174
+    },
+    {
+      "name": "flower_1",
+      "pos": [
+        -0.919,
+        0.0,
+        1.4
+      ],
+      "yaw_deg": 133.52,
+      "scale": 1.1756855035666471
+    },
+    {
+      "name": "flower_2",
+      "pos": [
+        0.314,
+        0.0,
+        8.473
+      ],
+      "yaw_deg": 81.6,
+      "scale": 1.1521165336653383
+    },
+    {
+      "name": "flower_3",
+      "pos": [
+        9.695,
+        0.0,
+        9.656
+      ],
+      "yaw_deg": 29.65,
+      "scale": 1.1778341860334134
+    },
+    {
+      "name": "flower_4",
+      "pos": [
+        -2.186,
+        0.0,
+        7.493
+      ],
+      "yaw_deg": 257.4,
+      "scale": 0.8397212509485551
+    },
+    {
+      "name": "flower_5",
+      "pos": [
+        3.794,
+        0.0,
+        -6.365
+      ],
+      "yaw_deg": 15.26,
+      "scale": 0.9131602093232055
+    },
+    {
+      "name": "flower_6",
+      "pos": [
+        -4.499,
+        0.0,
+        5.155
+      ],
+      "yaw_deg": 64.52,
+      "scale": 1.0913165138821384
+    },
+    {
+      "name": "flower_7",
+      "pos": [
+        -4.345,
+        0.0,
+        -1.214
+      ],
+      "yaw_deg": 169.57,
+      "scale": 1.0578764879196463
+    },
+    {
+      "name": "flower_8",
+      "pos": [
+        -5.266,
+        0.0,
+        3.076
+      ],
+      "yaw_deg": 102.67,
+      "scale": 1.240265439701242
+    },
+    {
+      "name": "flower_9",
+      "pos": [
+        12.369,
+        0.0,
+        2.759
+      ],
+      "yaw_deg": 36.76,
+      "scale": 1.0983221839307324
+    },
+    {
+      "name": "flower_10",
+      "pos": [
+        4.661,
+        0.0,
+        5.901
+      ],
+      "yaw_deg": 191.35,
+      "scale": 1.2454437647012528
+    },
+    {
+      "name": "flower_11",
+      "pos": [
+        5.036,
+        0.0,
+        -0.794
+      ],
+      "yaw_deg": 343.75,
+      "scale": 1.0158312377144136
+    },
+    {
+      "name": "flower_12",
+      "pos": [
+        10.637,
+        0.0,
+        -1.328
+      ],
+      "yaw_deg": 161.28,
+      "scale": 0.9604987704268056
+    },
+    {
+      "name": "flower_13",
+      "pos": [
+        7.091,
+        0.0,
+        2.472
+      ],
+      "yaw_deg": 61.86,
+      "scale": 1.1068294065734419
+    },
+    {
+      "name": "flower_14",
+      "pos": [
+        1.863,
+        0.0,
+        -1.976
+      ],
+      "yaw_deg": 319.26,
+      "scale": 1.014289011294705
+    },
+    {
+      "name": "flower_15",
+      "pos": [
+        -5.893,
+        0.0,
+        3.652
+      ],
+      "yaw_deg": 330.34,
+      "scale": 0.9103160998139241
+    },
+    {
+      "name": "flower_16",
+      "pos": [
+        -4.61,
+        0.0,
+        -3.821
+      ],
+      "yaw_deg": 96.15,
+      "scale": 1.229812610777139
+    },
+    {
+      "name": "flower_17",
+      "pos": [
+        11.719,
+        0.0,
+        -1.31
+      ],
+      "yaw_deg": 331.0,
+      "scale": 1.030572980756555
+    },
+    {
+      "name": "flower_18",
+      "pos": [
+        0.387,
+        0.0,
+        4.28
+      ],
+      "yaw_deg": 198.28,
+      "scale": 0.9589436697227357
+    },
+    {
+      "name": "flower_19",
+      "pos": [
+        -0.658,
+        0.0,
+        4.377
+      ],
+      "yaw_deg": 10.27,
+      "scale": 0.9686728691259281
+    },
+    {
+      "name": "flower_20",
+      "pos": [
+        -5.032,
+        0.0,
+        -1.22
+      ],
+      "yaw_deg": 354.63,
+      "scale": 1.0286764162702005
+    },
+    {
+      "name": "flower_21",
+      "pos": [
+        2.528,
+        0.0,
+        -2.852
+      ],
+      "yaw_deg": 290.58,
+      "scale": 0.8724023194889675
+    },
+    {
+      "name": "flower_22",
+      "pos": [
+        -6.069,
+        0.0,
+        8.189
+      ],
+      "yaw_deg": 264.3,
+      "scale": 1.0656321071937922
+    },
+    {
+      "name": "flower_23",
+      "pos": [
+        10.995,
+        0.0,
+        9.418
+      ],
+      "yaw_deg": 355.2,
+      "scale": 0.9403343264133854
+    },
+    {
+      "name": "flower_24",
+      "pos": [
+        -1.009,
+        0.0,
+        6.745
+      ],
+      "yaw_deg": 167.95,
+      "scale": 0.9222088123799235
+    },
+    {
+      "name": "flower_25",
+      "pos": [
+        4.57,
+        0.0,
+        -2.719
+      ],
+      "yaw_deg": 265.46,
+      "scale": 0.8308397129601897
+    },
+    {
+      "name": "flower_26",
+      "pos": [
+        6.243,
+        0.0,
+        5.698
+      ],
+      "yaw_deg": 263.27,
+      "scale": 1.17548695347196
+    },
+    {
+      "name": "flower_27",
+      "pos": [
+        -4.529,
+        0.0,
+        8.534
+      ],
+      "yaw_deg": 89.33,
+      "scale": 0.9613613312180379
+    },
+    {
+      "name": "flower_28",
+      "pos": [
+        7.809,
+        0.0,
+        6.327
+      ],
+      "yaw_deg": 124.38,
+      "scale": 1.1943916080512778
+    },
+    {
+      "name": "flower_29",
+      "pos": [
+        -0.296,
+        0.0,
+        6.912
+      ],
+      "yaw_deg": 56.11,
+      "scale": 1.2114402047115982
+    },
+    {
+      "name": "flower_30",
+      "pos": [
+        9.151,
+        0.0,
+        -3.828
+      ],
+      "yaw_deg": 33.34,
+      "scale": 0.8166862015635531
+    },
+    {
+      "name": "flower_31",
+      "pos": [
+        -3.557,
+        0.0,
+        0.82
+      ],
+      "yaw_deg": 292.24,
+      "scale": 0.829409637902928
+    },
+    {
+      "name": "flower_32",
+      "pos": [
+        2.335,
+        0.0,
+        -3.964
+      ],
+      "yaw_deg": 204.54,
+      "scale": 1.0330291361264534
+    },
+    {
+      "name": "flower_33",
+      "pos": [
+        6.874,
+        0.0,
+        9.302
+      ],
+      "yaw_deg": 318.89,
+      "scale": 1.1034619320999646
+    },
+    {
+      "name": "flower_34",
+      "pos": [
+        5.06,
+        0.0,
+        -3.771
+      ],
+      "yaw_deg": 353.56,
+      "scale": 1.1066900169728704
+    },
+    {
+      "name": "flower_35",
+      "pos": [
+        8.929,
+        0.0,
+        -1.506
+      ],
+      "yaw_deg": 120.34,
+      "scale": 1.2218392553102801
+    },
+    {
+      "name": "tuft_0",
+      "pos": [
+        -4.522,
+        0.0,
+        -4.855
+      ],
+      "yaw_deg": 228.38,
+      "scale": 1.0252887254369836
+    },
+    {
+      "name": "tuft_1",
+      "pos": [
+        -5.571,
+        0.0,
+        -0.757
+      ],
+      "yaw_deg": 338.49,
+      "scale": 1.0782255397440377
+    },
+    {
+      "name": "tuft_2",
+      "pos": [
+        3.71,
+        0.0,
+        -3.051
+      ],
+      "yaw_deg": 146.26,
+      "scale": 0.8993275774123224
+    },
+    {
+      "name": "tuft_3",
+      "pos": [
+        -5.884,
+        0.0,
+        9.217
+      ],
+      "yaw_deg": 120.14,
+      "scale": 1.205796645051697
+    },
+    {
+      "name": "tuft_4",
+      "pos": [
+        10.305,
+        0.0,
+        -7.703
+      ],
+      "yaw_deg": 58.15,
+      "scale": 1.031443036102355
+    },
+    {
+      "name": "tuft_5",
+      "pos": [
+        -4.565,
+        0.0,
+        -7.76
+      ],
+      "yaw_deg": 231.4,
+      "scale": 1.0220798184464748
+    },
+    {
+      "name": "tuft_6",
+      "pos": [
+        -6.013,
+        0.0,
+        -8.052
+      ],
+      "yaw_deg": 143.62,
+      "scale": 0.818513274054628
+    },
+    {
+      "name": "tuft_7",
+      "pos": [
+        5.084,
+        0.0,
+        4.888
+      ],
+      "yaw_deg": 293.66,
+      "scale": 0.8369764155507868
+    },
+    {
+      "name": "tuft_8",
+      "pos": [
+        7.909,
+        0.0,
+        9.781
+      ],
+      "yaw_deg": 155.79,
+      "scale": 0.8421496084823958
+    },
+    {
+      "name": "tuft_9",
+      "pos": [
+        -5.523,
+        0.0,
+        -5.933
+      ],
+      "yaw_deg": 113.07,
+      "scale": 1.1904288229963145
+    },
+    {
+      "name": "tuft_10",
+      "pos": [
+        5.639,
+        0.0,
+        -6.842
+      ],
+      "yaw_deg": 333.02,
+      "scale": 0.8200809477660871
+    },
+    {
+      "name": "tuft_11",
+      "pos": [
+        3.815,
+        0.0,
+        -1.525
+      ],
+      "yaw_deg": 108.42,
+      "scale": 1.1443021918853906
+    },
+    {
+      "name": "tuft_12",
+      "pos": [
+        7.205,
+        0.0,
+        5.729
+      ],
+      "yaw_deg": 133.86,
+      "scale": 1.2935976506232305
+    },
+    {
+      "name": "tuft_13",
+      "pos": [
+        6.694,
+        0.0,
+        -5.712
+      ],
+      "yaw_deg": 51.16,
+      "scale": 0.8689417240781875
+    },
+    {
+      "name": "tuft_14",
+      "pos": [
+        5.2,
+        0.0,
+        -1.908
+      ],
+      "yaw_deg": 262.11,
+      "scale": 1.147119165422882
+    },
+    {
+      "name": "tuft_15",
+      "pos": [
+        6.849,
+        0.0,
+        3.403
+      ],
+      "yaw_deg": 337.26,
+      "scale": 0.8371149958032101
+    },
+    {
+      "name": "tuft_16",
+      "pos": [
+        3.874,
+        0.0,
+        -7.819
+      ],
+      "yaw_deg": 5.95,
+      "scale": 0.8641570008213698
+    },
+    {
+      "name": "tuft_17",
+      "pos": [
+        -5.047,
+        0.0,
+        0.544
+      ],
+      "yaw_deg": 331.92,
+      "scale": 1.0169726938898045
+    },
+    {
+      "name": "tuft_18",
+      "pos": [
+        10.886,
+        0.0,
+        -2.682
+      ],
+      "yaw_deg": 154.44,
+      "scale": 0.9349015992291428
+    },
+    {
+      "name": "tuft_19",
+      "pos": [
+        12.167,
+        0.0,
+        0.444
+      ],
+      "yaw_deg": 70.07,
+      "scale": 0.8584243274410319
+    },
+    {
+      "name": "tuft_20",
+      "pos": [
+        2.56,
+        0.0,
+        -7.029
+      ],
+      "yaw_deg": 271.2,
+      "scale": 0.8214787717807535
+    },
+    {
+      "name": "tuft_21",
+      "pos": [
+        -2.555,
+        0.0,
+        9.947
+      ],
+      "yaw_deg": 266.84,
+      "scale": 1.0504044655744875
+    },
+    {
+      "name": "player_billboard_preview_only",
+      "pos": [
+        2.5,
+        0.0,
+        1.12
+      ],
+      "yaw_deg": 45,
+      "scale": 1.0,
+      "note": "preview only, not a shipped mesh"
+    }
+  ],
+  "sockets": {
+    "farm_socket_cabin_door": [
+      -1.0,
+      0.0,
+      -2.0
+    ],
+    "farm_socket_cabin_bed": [
+      -2.0,
+      0.5,
+      -3.5
+    ],
+    "farm_socket_pond_water": [
+      8.0,
+      0.1,
+      1.5
+    ],
+    "farm_socket_gate_town": [
+      3.0,
+      0.0,
+      10.0
+    ]
+  },
+  "plot_states_preview": [
+    "tilled",
+    "sprout",
+    "tilled",
+    "sprout",
+    "tilled",
+    "cleared",
+    "sprout",
+    "tilled",
+    "wet",
+    "sprout",
+    "tilled",
+    "sprout",
+    "bare",
+    "cleared",
+    "tilled",
+    "sprout",
+    "cleared",
+    "bare"
+  ],
+  "camera": {
+    "projection": "orthogonal",
+    "pitch_deg": -50,
+    "yaw_deg": 45,
+    "size": 12,
+    "near": 0.05,
+    "far": 80
+  },
+  "fence_runs": [
+    {
+      "name": "cabin_west",
+      "start": [
+        -3.65,
+        0,
+        -7.5
+      ],
+      "end": [
+        -3.65,
+        0,
+        -1.5
+      ],
+      "note": "segment origin at start, local +X toward end"
+    },
+    {
+      "name": "cabin_south",
+      "start": [
+        -3.65,
+        0,
+        -7.5
+      ],
+      "end": [
+        1.85,
+        0,
+        -7.5
+      ],
+      "note": "segment origin at start, local +X toward end"
+    },
+    {
+      "name": "cabin_east",
+      "start": [
+        1.85,
+        0,
+        -7.5
+      ],
+      "end": [
+        1.85,
+        0,
+        -1.5
+      ],
+      "note": "segment origin at start, local +X toward end"
+    },
+    {
+      "name": "cabin_front_l",
+      "start": [
+        -3.65,
+        0,
+        -1.5
+      ],
+      "end": [
+        -2.65,
+        0,
+        -1.5
+      ],
+      "note": "segment origin at start, local +X toward end"
+    },
+    {
+      "name": "cabin_front_r",
+      "start": [
+        0.85,
+        0,
+        -1.5
+      ],
+      "end": [
+        1.85,
+        0,
+        -1.5
+      ],
+      "note": "segment origin at start, local +X toward end"
+    },
+    {
+      "name": "road_west",
+      "start": [
+        1.7,
+        0,
+        3.4
+      ],
+      "end": [
+        1.7,
+        0,
+        9.4
+      ],
+      "note": "segment origin at start, local +X toward end"
+    },
+    {
+      "name": "road_east",
+      "start": [
+        4.3,
+        0,
+        3.4
+      ],
+      "end": [
+        4.3,
+        0,
+        9.4
+      ],
+      "note": "segment origin at start, local +X toward end"
+    },
+    {
+      "name": "plot_north_w",
+      "start": [
+        0.2,
+        0,
+        3.4
+      ],
+      "end": [
+        1.7,
+        0,
+        3.4
+      ],
+      "note": "segment origin at start, local +X toward end"
+    },
+    {
+      "name": "plot_north_e",
+      "start": [
+        4.3,
+        0,
+        3.4
+      ],
+      "end": [
+        5.8,
+        0,
+        3.4
+      ],
+      "note": "segment origin at start, local +X toward end"
+    },
+    {
+      "name": "plot_east",
+      "start": [
+        6.25,
+        0,
+        0.15
+      ],
+      "end": [
+        6.25,
+        0,
+        3.15
+      ],
+      "note": "segment origin at start, local +X toward end"
+    }
+  ],
+  "import_notes": {
+    "filter": "Nearest",
+    "mipmaps": "Off",
+    "vertex_color": "disabled",
+    "fence_meshes": {
+      "a": "farm_mesh_fence_segment_lod0_a.glb (1.5m along +X)",
+      "b": "farm_mesh_fence_segment_lod0_b.glb (1.0m along +X)"
+    },
+    "wood_atlas": "farm_tex_wood_albedo_512.png",
+    "gate": "farm_mesh_gate_town_lod0_a.glb at (3,0,10), opening ~2.16m",
+    "do_not_change": [
+      "18 plots 6x3",
+      "plot five-state textures",
+      "cabin roof orientation",
+      "sockets door/bed/water/gate"
+    ]
+  }
+}

@@ -19,6 +19,7 @@ var _frame_i: int = 0
 var _frame_acc: float = 0.0
 var _cells: Array = []
 var _mag: Array = []
+var _sfx: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -134,11 +135,17 @@ func _build() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 18)
+	col.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	root.add_child(col)
+
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 22)
 	h.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	h.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	root.add_child(h)
+	h.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	col.add_child(h)
 
 	var left := VBoxContainer.new()
 	left.add_theme_constant_override("separation", 8)
@@ -156,10 +163,6 @@ func _build() -> void:
 	_info.custom_minimum_size = Vector2(352, 48)
 	_style_body(_info)
 	left.add_child(_info)
-	_hint = Label.new()
-	_hint.text = "Q 放入背包 · F 放入保险箱 · Esc 关闭（鉴定中不可关）"
-	_style_body(_hint)
-	left.add_child(_hint)
 
 	var mid := VBoxContainer.new()
 	mid.add_theme_constant_override("separation", 8)
@@ -193,10 +196,22 @@ func _build() -> void:
 	_style_body(_eq)
 	right.add_child(_eq)
 
+	# 提示条放在三栏下方，避免压到背包格；不再双发 toast
+	_hint = Label.new()
+	_hint.text = "Q 放入背包 · F 放入保险箱 · Esc 关闭（鉴定中不可关）"
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint.custom_minimum_size = Vector2(760, 32)
+	_style_body(_hint)
+	col.add_child(_hint)
+
 	_lens = ExtractUi.nearest_rect(null, ExtractUi.slot_px())
 	_lens.visible = false
 	_lens.z_index = 20
 	add_child(_lens)
+	_sfx = AudioStreamPlayer.new()
+	_sfx.name = "IdentifySfx"
+	_sfx.bus = "Master"
+	add_child(_sfx)
 
 
 func _make_panel_host(tex_path: String, px: Vector2) -> Control:
@@ -314,20 +329,28 @@ func _paint_container_cell(b: Control, i: int, slot: Variant) -> void:
 func _paint_known(b: Control, item: Dictionary) -> void:
 	var q: int = int(item.get("quality", 0))
 	var nm: String = str(item.get("name", "?"))
+	var iid: String = str(item.get("item_id", ""))
+	var icon_tex: Texture2D = ExtractUi.tex(ExtractUi.item_icon_path(iid))
+	if icon_tex != null:
+		var icon: TextureRect = ExtractUi.nearest_rect(icon_tex, ExtractUi.slot_px())
+		icon.position = Vector2.ZERO
+		icon.size = ExtractUi.slot_px()
+		b.add_child(icon)
+	else:
+		var name_lb := Label.new()
+		name_lb.text = _short(nm)
+		name_lb.position = Vector2(2, 8)
+		name_lb.size = Vector2(60, 22)
+		name_lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		name_lb.add_theme_font_size_override("font_size", 12)
+		name_lb.add_theme_color_override("font_color", Color(0.98, 0.96, 0.90))
+		name_lb.add_theme_color_override("font_outline_color", Color(0.06, 0.05, 0.04, 0.95))
+		name_lb.add_theme_constant_override("outline_size", 4)
+		name_lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(name_lb)
 	var bar: TextureRect = ExtractUi.nearest_rect(ExtractUi.tex(ExtractUi.quality_bar_path(q)), Vector2(32, 8))
 	bar.position = Vector2(16, 40)
 	b.add_child(bar)
-	var name_lb := Label.new()
-	name_lb.text = _short(nm)
-	name_lb.position = Vector2(2, 8)
-	name_lb.size = Vector2(60, 22)
-	name_lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_lb.add_theme_font_size_override("font_size", 12)
-	name_lb.add_theme_color_override("font_color", Color(0.98, 0.96, 0.90))
-	name_lb.add_theme_color_override("font_outline_color", Color(0.06, 0.05, 0.04, 0.95))
-	name_lb.add_theme_constant_override("outline_size", 4)
-	name_lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(name_lb)
 	_add_overlay(b, ExtractUi.quality_frame_path(q))
 
 
@@ -385,6 +408,7 @@ func _start_identify() -> void:
 	_frame_acc = 0.0
 	_set_lens_frame()
 	_lens.visible = true
+	_play_identify_sfx(q)
 	_flash_msg("鉴定中… %s品质 %d 圈 · 11fps" % [RaidSession.quality_name(q), _ident_spins])
 	refresh()
 
@@ -415,7 +439,7 @@ func _finish_identify() -> void:
 	if slot != null and typeof(slot) == TYPE_DICTIONARY:
 		var item: Dictionary = slot
 		RaidSession.reveal_item(item)
-		_flash_msg("鉴定完成 · %s · %s（音效占位）" % [str(item.get("name", "?")), RaidSession.quality_name(int(item.get("quality", 0)))])
+		_flash_msg("鉴定完成 · %s · %s" % [str(item.get("name", "?")), RaidSession.quality_name(int(item.get("quality", 0)))])
 	refresh()
 	_flash_cell(idx)
 
@@ -483,9 +507,19 @@ func _update_equip() -> void:
 		_eq.text = " · ".join(parts)
 
 
+
+func _play_identify_sfx(q: int) -> void:
+	if _sfx == null:
+		return
+	var stream: AudioStream = ExtractUi.audio(ExtractUi.identify_sfx_path(q))
+	if stream == null:
+		return
+	_sfx.stream = stream
+	_sfx.play()
+
 func _flash_msg(msg: String) -> void:
 	_hint.text = msg
-	EventBus.emit_toast(msg)
+	# 开箱 UI 内只改底提示，避免 EventBus toast 叠到背包格上
 
 
 func _style_title(lb: Label) -> void:

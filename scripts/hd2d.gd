@@ -71,6 +71,19 @@ const TEX_PLOT_CLEARED := TEX + "/farm_tex_plot_cleared_256.png"
 const TEX_PLOT_TILLED := TEX + "/farm_tex_plot_tilled_256.png"
 const TEX_PLOT_WET := TEX + "/farm_tex_plot_wet_256.png"
 const TEX_PLOT_SPROUT := TEX + "/farm_tex_plot_sprout_256.png"
+const TEX_CABIN := TEX + "/farm_tex_cabin_albedo_1024.png"
+const TEX_POND := TEX + "/farm_tex_pond_albedo_512.png"
+const TEX_TREE := TEX + "/farm_tex_tree_albedo_512.png"
+const TEX_STUMP := TEX + "/farm_tex_stump_albedo_256.png"
+const TEX_GROUND := TEX + "/farm_tex_ground_albedo_1024.png"
+const TEX_GROUND_BACKDROP := TEX + "/farm_tex_ground_backdrop_albedo_1024.png"
+const TEX_ROAD := TEX + "/farm_tex_road_albedo_512.png"
+const TEX_WOOD := TEX + "/farm_tex_wood_albedo_512.png"
+const TEX_PROPS := TEX + "/farm_tex_props_albedo_512.png"
+const MESH_GROUND_BACKDROP := MESH + "/farm_mesh_ground_backdrop_lod0_a.glb"
+const MESH_PATH_CABIN := MESH + "/farm_mesh_path_cabin_lod0_a.glb"
+const MESH_FENCE_A := MESH + "/farm_mesh_fence_segment_lod0_a.glb"
+const MESH_FENCE_B := MESH + "/farm_mesh_fence_segment_lod0_b.glb"
 const TEX_PLOT := {
 	"bare": TEX_PLOT_BARE,
 	"cleared": TEX_PLOT_CLEARED,
@@ -88,6 +101,22 @@ const MESH_STUMP := MESH + "/farm_mesh_stump_lod0_a.glb"
 const MESH_TREE_A := MESH + "/farm_mesh_tree_lod0_a.glb"
 const MESH_TREE_B := MESH + "/farm_mesh_tree_lod0_b.glb"
 const MESH_TREE_C := MESH + "/farm_mesh_tree_lod0_c.glb"
+
+const MESH_LILYPAD_A := MESH + "/farm_mesh_lilypad_lod0_a.glb"
+const MESH_LILYPAD_B := MESH + "/farm_mesh_lilypad_lod0_b.glb"
+const MESH_REED_A := MESH + "/farm_mesh_reed_lod0_a.glb"
+const MESH_GRASSTUFT_A := MESH + "/farm_mesh_grasstuft_lod0_a.glb"
+const MESH_GRASSTUFT_B := MESH + "/farm_mesh_grasstuft_lod0_b.glb"
+const MESH_FLOWER_A := MESH + "/farm_mesh_flower_lod0_a.glb"
+const MESH_FLOWER_B := MESH + "/farm_mesh_flower_lod0_b.glb"
+const MESH_ROCK_A := MESH + "/farm_mesh_rock_lod0_a.glb"
+const MESH_ROCK_B := MESH + "/farm_mesh_rock_lod0_b.glb"
+const MESH_SHRUB_A := MESH + "/farm_mesh_shrub_lod0_a.glb"
+const MESH_SHRUB_B := MESH + "/farm_mesh_shrub_lod0_b.glb"
+const MESH_TREE_LOD1_A := MESH + "/farm_mesh_tree_lod1_a.glb"
+const MESH_TREE_LOD1_B := MESH + "/farm_mesh_tree_lod1_b.glb"
+const MESH_TREE_LOD1_C := MESH + "/farm_mesh_tree_lod1_c.glb"
+const LAYOUT_OPENING := TEX + "/farm_opening_scene_layout.json"
 
 const MESH_PLOT := {
 	"bare": MESH + "/farm_mesh_plot_lod0_bare.glb",
@@ -107,3 +136,26 @@ const MESH_DEBRIS := [
 	MESH + "/farm_mesh_debris_branch_lod0_b.glb",
 ]
 
+
+## 入门图镇外郊区第一批（2026-11-12）
+const HD2D_EXTRACT := "res://assets/art/hd2d/extract_entry"
+const EXTRACT_MESH := HD2D_EXTRACT + "/mesh"
+const EXTRACT_TEX := HD2D_EXTRACT + "/tex"
+const TEX_EXTRACT_GROUND_OUTER := EXTRACT_TEX + "/extract_tex_ground_outer_albedo_1024.png"
+const TEX_EXTRACT_GROUND_MID := EXTRACT_TEX + "/extract_tex_ground_mid_albedo_1024.png"
+const TEX_EXTRACT_GROUND_CORE := EXTRACT_TEX + "/extract_tex_ground_core_albedo_1024.png"
+const TEX_EXTRACT_CRATE := EXTRACT_TEX + "/extract_tex_crate_albedo_512.png"
+const TEX_EXTRACT_PAD := EXTRACT_TEX + "/extract_tex_pad_albedo_512.png"
+const TEX_EXTRACT_PIN := EXTRACT_TEX + "/extract_tex_pin_albedo_256.png"
+const TEX_EXTRACT_COVER := EXTRACT_TEX + "/extract_tex_cover_albedo_512.png"
+const TEX_EXTRACT_PATH := EXTRACT_TEX + "/extract_tex_path_albedo_512.png"
+const MESH_EXTRACT_CRATE := EXTRACT_MESH + "/extract_mesh_crate_lod0_a.glb"
+const MESH_EXTRACT_PAD := EXTRACT_MESH + "/extract_mesh_pad_lod0_a.glb"
+const MESH_EXTRACT_PIN := EXTRACT_MESH + "/extract_mesh_pin_lod0_a.glb"
+const MESH_EXTRACT_ROCKPILE := EXTRACT_MESH + "/extract_mesh_rockpile_lod0_a.glb"
+const MESH_EXTRACT_FENCE := EXTRACT_MESH + "/extract_mesh_fence_broken_lod0_a.glb"
+const MESH_EXTRACT_SHED := EXTRACT_MESH + "/extract_mesh_shed_lod0_a.glb"
+const MESH_EXTRACT_PATH := EXTRACT_MESH + "/extract_mesh_path_lod0_a.glb"
+const EXTRACT_GROUND_TILE_M := 16.0
+const EXTRACT_PAD_ART_SIDE_M := 5.0
+const EXTRACT_PAD_LIVE_SIDE_M := 3.2

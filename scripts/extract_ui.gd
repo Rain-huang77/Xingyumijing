@@ -25,6 +25,15 @@ const SAFE_CLOSED := ROOT + "/safebox/extract_panel_safebox_closed_4slot.png"
 const EVAC_PIN := ROOT + "/optional/extract_icon_evacpin_idle_32.png"
 const TIMER_BG := ROOT + "/optional/extract_bar_timer_idle_bg.png"
 const TIMER_FILL := ROOT + "/optional/extract_bar_timer_idle_fill.png"
+const TIMER_WARN_FILL := ROOT + "/optional/extract_bar_timer_warn_fill.png"
+
+const SETTLE_SUCCESS := ROOT + "/settle/extract_panel_settle_success_idle.png"
+const SETTLE_FAIL_DEATH := ROOT + "/settle/extract_panel_settle_fail_death_idle.png"
+const SETTLE_FAIL_TIMEOUT := ROOT + "/settle/extract_panel_settle_fail_timeout_idle.png"
+const SETTLE_BTN_IDLE := ROOT + "/settle/extract_btn_settle_return_idle.png"
+const SETTLE_BTN_HOVER := ROOT + "/settle/extract_btn_settle_return_hover.png"
+const SETTLE_PANEL_PX := Vector2(512, 320)
+const SETTLE_BTN_PX := Vector2(160, 32)
 
 const QUALITY_KEYS: PackedStringArray = ["white", "green", "blue", "purple", "gold", "red"]
 
@@ -44,8 +53,31 @@ static func magnifier_path(frame_i: int) -> String:
 	return ROOT + "/identify/extract_anim_magnifier_spin_f%02d.png" % n
 
 
+static func item_icon_path(item_id: String) -> String:
+	return ROOT + "/items/extract_icon_item_%s_idle.png" % item_id
+
+
+static func identify_sfx_path(q: int) -> String:
+	var i: int = clampi(q, 0, QUALITY_KEYS.size() - 1)
+	return ROOT + "/sfx/extract_sfx_identify_%s.wav" % QUALITY_KEYS[i]
+
+
+static func settle_panel_path(kind: String) -> String:
+	match kind:
+		"extract":
+			return SETTLE_SUCCESS
+		"death":
+			return SETTLE_FAIL_DEATH
+		_:
+			return SETTLE_FAIL_TIMEOUT
+
+
 static func tex(path: String) -> Texture2D:
 	return load(path) as Texture2D
+
+
+static func audio(path: String) -> AudioStream:
+	return load(path) as AudioStream
 
 
 static func nearest_rect(texture: Texture2D, px: Vector2) -> TextureRect:

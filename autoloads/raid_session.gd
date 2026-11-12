@@ -5,9 +5,11 @@ extends Node
 signal time_changed(remaining: float)
 signal raid_ended(result: String)
 signal inventory_changed
+signal hp_changed(hp: float)
 
 const RAID_SECONDS := 900.0
 const STAMINA_COST := 10.0
+const HP_MAX := 100.0
 const SAFE_SLOTS := 4
 const BACKPACK_SLOTS := 20
 const CONTAINER_SIZE := 25
@@ -27,6 +29,7 @@ var equipment: Array = []
 var container: Array = []
 var world_minute_snapshot: float = 0.0
 var _next_uid: int = 0
+var hp: float = HP_MAX
 
 
 func _process(delta: float) -> void:
@@ -75,14 +78,19 @@ func finish(kind: String) -> void:
 	GameClock.paused = false
 	var kept: Array = []
 	if kind == "extract":
-		kept = equipment.duplicate()
-		kept.append_array(backpack.duplicate())
+		# 装备只留在已装备栏，不复制进背包，避免默认装被当成战利品卖掉。
+		kept = backpack.duplicate()
 		kept.append_array(safe.duplicate())
 	else:
 		kept = safe.duplicate()
 		if kind == "death":
 			GameClock.go_to_next_day()
 	_grant_kept(kept)
+	if kind == "extract":
+		PlayerData.set_equipped(equipment.duplicate(true))
+	else:
+		# 死亡 / 超时：装备丢失，仅保险箱物品进入背包（既有 F9/F10）。
+		PlayerData.set_equipped([])
 	GameState.end_dungeon_run()
 	inventory_changed.emit()
 	raid_ended.emit(kind)
@@ -138,7 +146,7 @@ func identify_spins(quality: int) -> int:
 func reveal_item(item: Dictionary) -> void:
 	item["identified"] = true
 	inventory_changed.emit()
-	print("[鉴定音效占位] 品质=%s 物品=%s" % [quality_name(int(item.get("quality", 0))), str(item.get("name", "?"))])
+	print("[RaidSession] reveal 品质=%s 物品=%s" % [quality_name(int(item.get("quality", 0))), str(item.get("name", "?"))])
 
 
 func try_move_container_to_backpack(slot_i: int) -> bool:
@@ -212,12 +220,48 @@ func first_occupied_index() -> int:
 	return -1
 
 
+func apply_hit(amount: float) -> void:
+	if not active or result != "":
+		return
+	hp = maxf(0.0, hp - amount)
+	hp_changed.emit(hp)
+	print("[RaidSession] hit dmg=%.0f hp=%.0f" % [amount, hp])
+	if hp <= 0.0:
+		finish("death")
+
+
+func debug_abort_run() -> void:
+	active = false
+	result = ""
+	remaining = RAID_SECONDS
+	hp = HP_MAX
+	backpack = []
+	safe = []
+	container = []
+	GameClock.paused = false
+	if GameState.in_dungeon_run:
+		GameState.end_dungeon_run()
+	inventory_changed.emit()
+	hp_changed.emit(hp)
+	print("[RaidSession] debug_abort_run")
+
+
+func _copy_loadout() -> Array:
+	var out: Array = []
+	for entry in PlayerData.equipped:
+		if typeof(entry) == TYPE_DICTIONARY:
+			out.append((entry as Dictionary).duplicate(true))
+	return out
+
+
 func _reset_run() -> void:
 	remaining = RAID_SECONDS
 	result = ""
 	backpack = []
 	safe = []
-	equipment = _starter_equipment()
+	equipment = _copy_loadout()
+	hp = HP_MAX
+	hp_changed.emit(hp)
 	_roll_container()
 	world_minute_snapshot = GameClock.minute
 

@@ -182,3 +182,20 @@ func _apply_idle() -> void:
 		_mat.albedo_texture = frames[0]
 	elif _tex_idle:
 		_mat.albedo_texture = _tex_idle
+
+func is_busy() -> bool:
+	return _busy
+
+
+func facing_world() -> Vector3:
+	var dir := _screen_dir_to_ground(_facing)
+	if dir.length_squared() < 0.001:
+		return Vector3(0, 0, 1)
+	return dir
+
+
+func try_swing() -> bool:
+	if _busy:
+		return false
+	play_farmwork("hoe")
+	return true

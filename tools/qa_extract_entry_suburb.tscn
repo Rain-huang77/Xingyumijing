@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://qa_extract_entry_suburb_v1"]
+
+[ext_resource type="Script" path="res://tools/qa_extract_entry_suburb.gd" id="1_qa"]
+
+[node name="QaExtractEntrySuburb" type="Node"]
+script = ExtResource("1_qa")

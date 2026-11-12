@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://qa_cabin_ridge_v1"]
+
+[ext_resource type="Script" path="res://tools/qa_cabin_ridge.gd" id="1_qa"]
+
+[node name="QaCabinRidge" type="Node"]
+script = ExtResource("1_qa")
