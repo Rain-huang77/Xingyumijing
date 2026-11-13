@@ -49,8 +49,8 @@ func _ready() -> void:
 	_trace("camera ok")
 	_setup_selector()
 	_trace("selector ok")
-	_build_field_pad()
-	_trace("field pad ok")
+	_build_tiled_ground()
+	_trace("tiled ground ok")
 	_mount_p0_props()
 	_trace("p0 props ok")
 	_apply_prop_albedos()
@@ -157,79 +157,75 @@ func _setup_selector() -> void:
 		selector.add_child(mi)
 
 
-func _build_field_pad() -> void:
-	## 田台：略抬高、深土色，和草地坪拉开对比；外包描边框住干净 6×3
-	## 已烘焙进 tscn 时跳过（编辑器微调以场景文件为准）
-	if get_node_or_null("FieldPad") != null:
+func _build_tiled_ground() -> void:
+	## 瓦片地面：草地铺全场（1m 网格错缝），土地铺田区 6×3（格心与田块对齐）。
+	## 用共享网格的 MeshInstance3D（不用 MultiMesh——pack 无法序列化实例 buffer，
+	## 工作台也不可见）；节点经 bake 烘焙进 tscn，运行时经节点名护栏跳过。
+	## 旧版 MultiMesh 空壳（无子节点、数据不可序列化）自动删除重建。
+	var legacy := ground_root.get_node_or_null("GrassTiles")
+	if legacy != null and legacy.get_child_count() == 0:
+		legacy.free()
+	if ground_root.has_node("GrassTiles"):
 		return
 
-	var pad_root := Node3D.new()
-	pad_root.name = "FieldPad"
-	pad_root.position = Vector3(FIELD_SIZE.x * 0.5, 0.0, FIELD_SIZE.y * 0.5)
-	add_child(pad_root)
-	move_child(pad_root, plots_root.get_index())
+	var grass_mesh := _extract_tile_mesh(Hd2d.TILE_GRASS_GLB, 0.94)
+	var dirt_mesh := _extract_tile_mesh(Hd2d.TILE_DIRT_GLB, 1.0)
+	if grass_mesh == null or dirt_mesh == null:
+		push_warning("farm: 瓦片 GLB 缺失（assets/art/tiles/），跳过瓦片地面")
+		return
 
-	var soil_mat := StandardMaterial3D.new()
-	soil_mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
-	soil_mat.albedo_color = Color(0.28, 0.18, 0.10)
-	soil_mat.roughness = 0.92
+	## —— 草地瓦：X[-12,14] Z[-16,18]，1m 间距，奇数行错半格 ——
+	var grass_node := Node3D.new()
+	grass_node.name = "GrassTiles"
+	ground_root.add_child(grass_node)
+	for z in range(-16, 19):
+		for x in range(-12, 15):
+			var px := float(x) + (0.5 if absi(z) % 2 == 1 else 0.0)
+			var mi := MeshInstance3D.new()
+			mi.name = "g_%d_%d" % [x + 12, z + 16]
+			mi.mesh = grass_mesh
+			mi.position = Vector3(px, 0.0, float(z))
+			mi.scale = Vector3.ONE * Hd2d.TILE_SCALE
+			grass_node.add_child(mi)
 
-	var bed := MeshInstance3D.new()
-	bed.name = "Bed"
-	var bed_mesh := BoxMesh.new()
-	bed_mesh.size = Vector3(FIELD_SIZE.x + 0.24, 0.08, FIELD_SIZE.y + 0.24)
-	bed_mesh.material = soil_mat
-	bed.mesh = bed_mesh
-	bed.position = Vector3(0, 0.02, 0)
-	pad_root.add_child(bed)
+	## —— 土地瓦：田区 6×3，格心 (0.5+col, 0.5+row)，与田块网格严格对齐 ——
+	var dirt_node := Node3D.new()
+	dirt_node.name = "DirtTiles"
+	ground_root.add_child(dirt_node)
+	for row in range(3):
+		for col in range(6):
+			var mi := MeshInstance3D.new()
+			mi.name = "d_%d_%d" % [col, row]
+			mi.mesh = dirt_mesh
+			mi.position = Vector3(0.5 + col, 0.0, 0.5 + row)
+			mi.scale = Vector3.ONE * Hd2d.TILE_SCALE
+			dirt_node.add_child(mi)
 
-	var rim_mat := StandardMaterial3D.new()
-	rim_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	rim_mat.albedo_color = Color(0.62, 0.48, 0.28)
-	var rim_t := 0.08
-	var fx := FIELD_SIZE.x + 0.24
-	var fz := FIELD_SIZE.y + 0.24
-	for info in [
-		{"n": "RimN", "size": Vector3(fx + rim_t, 0.06, rim_t), "pos": Vector3(0, 0.07, -fz * 0.5)},
-		{"n": "RimS", "size": Vector3(fx + rim_t, 0.06, rim_t), "pos": Vector3(0, 0.07, fz * 0.5)},
-		{"n": "RimW", "size": Vector3(rim_t, 0.06, fz), "pos": Vector3(-fx * 0.5, 0.07, 0)},
-		{"n": "RimE", "size": Vector3(rim_t, 0.06, fz), "pos": Vector3(fx * 0.5, 0.07, 0)},
-	]:
-		var rim := MeshInstance3D.new()
-		rim.name = info["n"]
-		var bm := BoxMesh.new()
-		bm.size = info["size"]
-		bm.material = rim_mat
-		rim.mesh = bm
-		rim.position = info["pos"]
-		pad_root.add_child(rim)
 
-	## 垄沟线：沿格线画浅槽，斜俯一眼读出 6×3
-	var groove_mat := StandardMaterial3D.new()
-	groove_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	groove_mat.albedo_color = Color(0.16, 0.10, 0.06)
-	var g := 0.04
-	for col in range(7):
-		var gx := -FIELD_SIZE.x * 0.5 + float(col)
-		var line := MeshInstance3D.new()
-		line.name = "GrooveV%d" % col
-		var lm := BoxMesh.new()
-		lm.size = Vector3(g, 0.025, FIELD_SIZE.y)
-		lm.material = groove_mat
-		line.mesh = lm
-		line.position = Vector3(gx, 0.065, 0)
-		pad_root.add_child(line)
-	for row in range(4):
-		var gz := -FIELD_SIZE.y * 0.5 + float(row)
-		var line2 := MeshInstance3D.new()
-		line2.name = "GrooveH%d" % row
-		var lm2 := BoxMesh.new()
-		lm2.size = Vector3(FIELD_SIZE.x, 0.025, g)
-		lm2.material = groove_mat
-		line2.mesh = lm2
-		line2.position = Vector3(0, 0.065, gz)
-		pad_root.add_child(line2)
-
+func _extract_tile_mesh(path: String, shade: float) -> Mesh:
+	## 从瓦片 GLB 提取网格；材质 duplicate 并整体明度微调（草与土做区分）
+	var packed: PackedScene = load(path) as PackedScene
+	if packed == null:
+		return null
+	var inst := packed.instantiate() as Node3D
+	var found: Mesh = null
+	var stack: Array = [inst]
+	while not stack.is_empty() and found == null:
+		var cur: Node = stack.pop_back()
+		if cur is MeshInstance3D:
+			var mi := cur as MeshInstance3D
+			for si in mi.mesh.get_surface_count():
+				var mat := mi.mesh.surface_get_material(si)
+				if mat is StandardMaterial3D:
+					var m2: StandardMaterial3D = (mat as StandardMaterial3D).duplicate()
+					m2.albedo_color = Color(shade, shade, shade)
+					mi.mesh.surface_set_material(si, m2)
+			found = mi.mesh
+		else:
+			for ch in cur.get_children():
+				stack.append(ch)
+	inst.free()
+	return found
 
 func _process(delta: float) -> void:
 	_update_camera(delta)
@@ -433,9 +429,6 @@ func _mount_p0_props() -> void:
 	## P0 GLB 挂载；已烘焙（Ground 下有内容）时跳过，保留编辑器里的手动微调
 	if ground_root.get_child_count() > 0:
 		return
-	_clear_children(ground_root)
-	_instance_glb(ground_root, Hd2d.MESH_GROUND)
-
 	_clear_children(road_root)
 	## 路 mesh 本地 z=0..8；放在 z=2 使尽头贴近 gate z=10
 	_instance_glb(road_root, Hd2d.MESH_ROAD)
@@ -800,13 +793,13 @@ func _build_plots() -> void:
 			body.add_child(marker)
 			var visual := Node3D.new()
 			visual.name = "Visual"
-			## 略抬到田台之上，避免 z-fight；视觉缩缝露出垄沟
-			visual.position = Vector3(0, 0.06, 0)
+			## 抬到土地瓦顶面（≈y0.04）之上，避免 z-fight
+			visual.position = Vector3(0, 0.08, 0)
 			visual.scale = Vector3.ONE ## Pad 自身 0.90 格宽，露垄沟
 			body.add_child(visual)
 			var debris := Node3D.new()
 			debris.name = "Debris"
-			debris.position = Vector3(0, 0.06, 0)
+			debris.position = Vector3(0, 0.08, 0)
 			body.add_child(debris)
 			plots_root.add_child(body)
 			var st: String = body.get_meta("plot_state")
@@ -836,7 +829,7 @@ func _collect_baked_plots() -> void:
 				var n := Node3D.new()
 				n.name = required
 				if required != "Marker":
-					n.position = Vector3(0, 0.06, 0)
+					n.position = Vector3(0, 0.08, 0)
 				body.add_child(n)
 		var plot := {
 			"node": body,

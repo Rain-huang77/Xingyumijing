@@ -136,6 +136,13 @@ const MESH_DEBRIS := [
 	MESH + "/farm_mesh_debris_branch_lod0_b.glb",
 ]
 
+## 地图瓦片（2026-11-13，秘境素材/地图素材）：0.85m 方块，中心原点，缩放到 1m 网格铺贴
+const TILE_GRASS_GLB := "res://assets/art/tiles/tile_grass.glb"
+const TILE_DIRT_GLB := "res://assets/art/tiles/tile_dirt.glb"
+const TILE_RAW_SIZE := 0.85
+const TILE_SCALE := 1.17647 ## 1 / 0.85 → 1m 间距，与田块网格对齐
+const TILE_GROUND_Y := -0.10 ## 瓦片根下沉，草瓦顶面 ≈ y0（角色脚不陷入）
+
 
 ## 入门图镇外郊区第一批（2026-11-12）
 const HD2D_EXTRACT := "res://assets/art/hd2d/extract_entry"
