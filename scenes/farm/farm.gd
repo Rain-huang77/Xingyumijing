@@ -149,6 +149,9 @@ func _setup_selector() -> void:
 
 
 func _build_tiled_ground() -> void:
+	## 地面已换为 Blender 低模起伏地形（farm_terrain GLB，-col 自带 trimesh 碰撞），
+	## 农田/木屋/道路区域保持 y=0 平坦，瓦片方案停用保留以便回滚。
+	return
 	## 瓦片地面：草地铺全场（1m 网格错缝），土地铺田区 6×3（格心与田块对齐）。
 	## 用共享网格的 MeshInstance3D（不用 MultiMesh——pack 无法序列化实例 buffer，
 	## 工作台也不可见）；节点经 bake 烘焙进 tscn，运行时经节点名护栏跳过。
@@ -159,8 +162,8 @@ func _build_tiled_ground() -> void:
 	if ground_root.has_node("GrassTiles"):
 		return
 
-	var grass_pack: Dictionary = _extract_tile_mesh(Hd2d.TILE_GRASS_GLB, 0.94)
-	var dirt_pack: Dictionary = _extract_tile_mesh(Hd2d.TILE_DIRT_GLB, 1.0)
+	var grass_pack: Dictionary = _extract_tile_mesh(Hd2d.TILE_GRASS_GLB, [Hd2d.TEX_TILE_GRASS_ALBEDO, Hd2d.TEX_TILE_GRASS_MR, Hd2d.TEX_TILE_GRASS_NORMAL, 0.94])
+	var dirt_pack: Dictionary = _extract_tile_mesh(Hd2d.TILE_DIRT_GLB, [Hd2d.TEX_TILE_DIRT_ALBEDO, Hd2d.TEX_TILE_DIRT_MR, Hd2d.TEX_TILE_DIRT_NORMAL, 1.0])
 	if grass_pack.is_empty() or dirt_pack.is_empty():
 		push_warning("farm: 瓦片 GLB 缺失（assets/art/tiles/），跳过瓦片地面")
 		return
@@ -195,9 +198,10 @@ func _build_tiled_ground() -> void:
 			dirt_node.add_child(mi)
 
 
-func _extract_tile_mesh(path: String, shade: float) -> Dictionary:
+func _extract_tile_mesh(path: String, pbr: Array) -> Dictionary:
 	## 从瓦片 GLB 提取网格 + 节点基（Blender Z-up 修正旋转写在节点上，丢了瓦片会立起来）；
-	## 材质 duplicate 并整体明度微调。
+	## 材质 duplicate 后应用用户 PBR 配置（albedo / metallic-roughness 双通道 / normal）。
+	## pbr = [albedo_tex_path, mr_tex_path, normal_tex_path, albedo_tint]
 	var packed: PackedScene = load(path) as PackedScene
 	if packed == null:
 		return {}
@@ -214,7 +218,16 @@ func _extract_tile_mesh(path: String, shade: float) -> Dictionary:
 				var mat := mi.mesh.surface_get_material(si)
 				if mat is StandardMaterial3D:
 					var m2: StandardMaterial3D = (mat as StandardMaterial3D).duplicate()
-					m2.albedo_color = Color(shade, shade, shade)
+					m2.cull_mode = BaseMaterial3D.CULL_DISABLED
+					m2.albedo_color = Color(pbr[3], pbr[3], pbr[3])
+					m2.albedo_texture = load(pbr[0])
+					m2.metallic = 1.0
+					m2.metallic_texture = load(pbr[1])
+					m2.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_BLUE
+					m2.roughness_texture = load(pbr[1])
+					m2.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+					m2.normal_enabled = true
+					m2.normal_texture = load(pbr[2])
 					mi.mesh.surface_set_material(si, m2)
 			found = mi.mesh
 		else:
@@ -225,8 +238,8 @@ func _extract_tile_mesh(path: String, shade: float) -> Dictionary:
 		return {}
 	return {"mesh": found, "basis": basis}
 
+
 func _process(delta: float) -> void:
-	_update_camera(delta)
 	_update_sun()
 	_update_target()
 
@@ -549,7 +562,8 @@ func _update_target() -> void:
 	if _target >= 0:
 		selector.visible = true
 		var p: Vector3 = plots[_target]["pos"]
-		selector.global_position = Vector3(p.x, 0.12, p.z)
+		## y=0.16：泥地瓦顶面 0.139（厚 0.118×TILE_SCALE）之上，避免框面埋进瓦里
+		selector.global_position = Vector3(p.x, 0.16, p.z)
 	else:
 		selector.visible = false
 

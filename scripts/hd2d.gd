@@ -44,3 +44,11 @@ const TILE_DIRT_GLB := "res://assets/art/tiles/tile_dirt.glb"
 const TILE_RAW_SIZE := 0.85
 const TILE_SCALE := 1.17647 ## 1 / 0.85 → 1m 间距，与田块网格对齐
 const TILE_GROUND_Y := -0.10 ## 瓦片根下沉，草瓦顶面 ≈ y0（角色脚不陷入）
+
+## 瓦片 PBR 贴图（用户 2026-11-13 配置固化：albedo + metallic/roughness 双通道 + normal）
+const TEX_TILE_GRASS_ALBEDO := "res://assets/art/tiles/tile_grass_texture_pbr_20250901.png"
+const TEX_TILE_GRASS_MR := "res://assets/art/tiles/tile_grass_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png"
+const TEX_TILE_GRASS_NORMAL := "res://assets/art/tiles/tile_grass_texture_pbr_20250901_normal.png"
+const TEX_TILE_DIRT_ALBEDO := "res://assets/art/tiles/tile_dirt_texture_pbr_20250901.png"
+const TEX_TILE_DIRT_MR := "res://assets/art/tiles/tile_dirt_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png"
+const TEX_TILE_DIRT_NORMAL := "res://assets/art/tiles/tile_dirt_texture_pbr_20250901_normal.png"
