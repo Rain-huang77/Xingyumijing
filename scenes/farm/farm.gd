@@ -168,24 +168,27 @@ func _build_tiled_ground() -> void:
 	if ground_root.has_node("GrassTiles"):
 		return
 
-	var grass_mesh := _extract_tile_mesh(Hd2d.TILE_GRASS_GLB, 0.94)
-	var dirt_mesh := _extract_tile_mesh(Hd2d.TILE_DIRT_GLB, 1.0)
-	if grass_mesh == null or dirt_mesh == null:
+	var grass_pack: Dictionary = _extract_tile_mesh(Hd2d.TILE_GRASS_GLB, 0.94)
+	var dirt_pack: Dictionary = _extract_tile_mesh(Hd2d.TILE_DIRT_GLB, 1.0)
+	if grass_pack.is_empty() or dirt_pack.is_empty():
 		push_warning("farm: 瓦片 GLB 缺失（assets/art/tiles/），跳过瓦片地面")
 		return
+	var grass_mesh: Mesh = grass_pack["mesh"]
+	var grass_basis: Basis = grass_pack["basis"]
+	var dirt_mesh: Mesh = dirt_pack["mesh"]
+	var dirt_basis: Basis = dirt_pack["basis"]
 
-	## —— 草地瓦：X[-12,14] Z[-16,18]，1m 间距，奇数行错半格 ——
+	## —— 草地瓦：X[-20,22] Z[-16,18] 覆盖全部装饰坐标，1m 间距，奇数行错半格 ——
 	var grass_node := Node3D.new()
 	grass_node.name = "GrassTiles"
 	ground_root.add_child(grass_node)
 	for z in range(-16, 19):
-		for x in range(-12, 15):
+		for x in range(-20, 24):
 			var px := float(x) + (0.5 if absi(z) % 2 == 1 else 0.0)
 			var mi := MeshInstance3D.new()
-			mi.name = "g_%d_%d" % [x + 12, z + 16]
+			mi.name = "g_%d_%d" % [x + 20, z + 16]
 			mi.mesh = grass_mesh
-			mi.position = Vector3(px, 0.0, float(z))
-			mi.scale = Vector3.ONE * Hd2d.TILE_SCALE
+			mi.transform = Transform3D(grass_basis.scaled(Vector3.ONE * Hd2d.TILE_SCALE), Vector3(px, 0.0, float(z)))
 			grass_node.add_child(mi)
 
 	## —— 土地瓦：田区 6×3，格心 (0.5+col, 0.5+row)，与田块网格严格对齐 ——
@@ -197,23 +200,25 @@ func _build_tiled_ground() -> void:
 			var mi := MeshInstance3D.new()
 			mi.name = "d_%d_%d" % [col, row]
 			mi.mesh = dirt_mesh
-			mi.position = Vector3(0.5 + col, 0.0, 0.5 + row)
-			mi.scale = Vector3.ONE * Hd2d.TILE_SCALE
+			mi.transform = Transform3D(dirt_basis.scaled(Vector3.ONE * Hd2d.TILE_SCALE), Vector3(0.5 + col, 0.0, 0.5 + row))
 			dirt_node.add_child(mi)
 
 
-func _extract_tile_mesh(path: String, shade: float) -> Mesh:
-	## 从瓦片 GLB 提取网格；材质 duplicate 并整体明度微调（草与土做区分）
+func _extract_tile_mesh(path: String, shade: float) -> Dictionary:
+	## 从瓦片 GLB 提取网格 + 节点基（Blender Z-up 修正旋转写在节点上，丢了瓦片会立起来）；
+	## 材质 duplicate 并整体明度微调。
 	var packed: PackedScene = load(path) as PackedScene
 	if packed == null:
-		return null
+		return {}
 	var inst := packed.instantiate() as Node3D
 	var found: Mesh = null
+	var basis := Basis.IDENTITY
 	var stack: Array = [inst]
 	while not stack.is_empty() and found == null:
 		var cur: Node = stack.pop_back()
 		if cur is MeshInstance3D:
 			var mi := cur as MeshInstance3D
+			basis = mi.transform.basis
 			for si in mi.mesh.get_surface_count():
 				var mat := mi.mesh.surface_get_material(si)
 				if mat is StandardMaterial3D:
@@ -225,7 +230,9 @@ func _extract_tile_mesh(path: String, shade: float) -> Mesh:
 			for ch in cur.get_children():
 				stack.append(ch)
 	inst.free()
-	return found
+	if found == null:
+		return {}
+	return {"mesh": found, "basis": basis}
 
 func _process(delta: float) -> void:
 	_update_camera(delta)
@@ -501,25 +508,10 @@ func _mount_opening_scene_v1() -> void:
 	## 新地面 mesh 按作者原点放到 (3,0,1.5)，才能盖住偏西南的木屋；路实例位置不改。
 	## 篱笆：田/路段用 JSON 世界坐标（与 18 格、镇门同一原点）；
 	## 木屋围栏与西侧土路按 (现场木屋 - JSON 木屋(-1,0,-4.5)) 平移。
-	if ground_root != null:
-		ground_root.position = Vector3(3.0, 0.0, 1.5)
-		_apply_albedo_under(ground_root, Hd2d.TEX_GROUND)
+	## 瓦片地面时代：ground_root（瓦片容器）保持原点，瓦片坐标即世界坐标；
+	## 不再挪位、不再刷旧地面贴图（旧逻辑会把新瓦片盖一层程序化贴图）。
 	_apply_albedo_under(road_root, Hd2d.TEX_ROAD)
 	_apply_albedo_under(socket_gate, Hd2d.TEX_WOOD)
-
-	var existing_bd := get_node_or_null("GroundBackdrop")
-	if existing_bd != null:
-		remove_child(existing_bd)
-		existing_bd.free()
-	var backdrop := Node3D.new()
-	backdrop.name = "GroundBackdrop"
-	backdrop.position = Vector3(3.0, 0.0, 1.5)
-	add_child(backdrop)
-	if ground_root != null:
-		move_child(backdrop, ground_root.get_index())
-	_instance_glb(backdrop, Hd2d.MESH_GROUND_BACKDROP)
-	_apply_albedo_under(backdrop, Hd2d.TEX_GROUND_BACKDROP)
-	_disable_collision_under(backdrop)
 
 	var cabin_offset := Vector3.ZERO
 	if cabin != null:
@@ -603,14 +595,8 @@ func _mount_look_polish_v1() -> void:
 		remove_child(existing)
 		existing.free()
 
-	# 换贴后给已有屋塘树 / 地坪 / backdrop 再刷一次材质口径
+	# 换贴后给已有屋塘树刷一次材质口径（瓦片地面有独立 4K 原生贴图，不刷旧地面贴图）
 	_apply_prop_albedos()
-	if ground_root != null:
-		_apply_albedo_under(ground_root, Hd2d.TEX_GROUND)
-	var backdrop := get_node_or_null("GroundBackdrop")
-	if backdrop != null:
-		_apply_albedo_under(backdrop, Hd2d.TEX_GROUND_BACKDROP)
-		_disable_collision_under(backdrop)
 
 	var cabin_offset := Vector3.ZERO
 	if cabin != null:
