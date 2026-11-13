@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" path="res://assets/art/tiles/tile_grass_texture_pbr_20250901_normal.png" id="6_dbu0n"]
 [ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_cabin_lod0_a.glb" id="7_1g5ot"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/tile_dirt_texture_pbr_20250901.png" id="7_ykr6j"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_pond_lod0_a.glb" id="8_mtpf1"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/tile_dirt_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png" id="8_opae2"]
 [ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_gate_town_lod0_a.glb" id="9_ti04g"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/tile_dirt_texture_pbr_20250901_normal.png" id="9_yufid"]
@@ -6715,22 +6714,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.3)
 [node name="@CollisionShape3D@2" type="CollisionShape3D" parent="Cabin/farm_col_cabin" unique_id=1559264164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 shape = SubResource("BoxShape3D_gk88r")
-
-[node name="Pond" type="Node3D" parent="." unique_id=639897697]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 4.5)
-
-[node name="Mesh" type="Node3D" parent="Pond" unique_id=62408580]
-
-[node name="glb" type="Node3D" parent="Pond/Mesh" unique_id=291350912 instance=ExtResource("8_mtpf1")]
-
-[node name="farm_socket_pond_water" type="Marker3D" parent="Pond" unique_id=416487328]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.1, 0)
-
-[node name="farm_col_pond" type="StaticBody3D" parent="Pond" unique_id=49579363]
-
-[node name="@CollisionShape3D@3" type="CollisionShape3D" parent="Pond/farm_col_pond" unique_id=289352341]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-shape = SubResource("BoxShape3D_jeymd")
 
 [node name="farm_socket_gate_town" type="Area3D" parent="." unique_id=590962745]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 10)

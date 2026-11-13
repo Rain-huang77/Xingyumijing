@@ -31,12 +31,11 @@ const PATH_UI_ICON_AXE := ART + "/ui/ui_icon_axe.png"
 const PATH_UI_ICON_PICKAXE := ART + "/ui/ui_icon_pickaxe.png"
 const PATH_UI_ICON_SICKLE := ART + "/ui/ui_icon_sickle.png"
 
-## 场景结构 GLB（玩法挂点：路 / 木屋 / 水塘 / 镇门）
+## 场景结构 GLB（玩法挂点：路 / 木屋 / 镇门）
 const HD2D_FARM := "res://assets/art/hd2d/farm"
 const MESH := HD2D_FARM + "/mesh"
 const MESH_ROAD := MESH + "/farm_mesh_road_to_town_lod0_a.glb"
 const MESH_CABIN := MESH + "/farm_mesh_cabin_lod0_a.glb"
-const MESH_POND := MESH + "/farm_mesh_pond_lod0_a.glb"
 const MESH_GATE := MESH + "/farm_mesh_gate_town_lod0_a.glb"
 
 ## 地图瓦片（2026-11-13，秘境素材/地图素材）：0.85m 方块，中心原点，缩放到 1m 网格铺贴

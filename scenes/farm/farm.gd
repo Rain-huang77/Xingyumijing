@@ -30,10 +30,8 @@ var _sleeping := false ## 区分"上床睡觉"与"2:00 昏迷"两种跨日
 @onready var ground_root: Node3D = $Ground
 @onready var road_root: Node3D = $PathToTown
 @onready var cabin: Node3D = $Cabin
-@onready var pond: Node3D = $Pond
 @onready var socket_bed: Marker3D = $Cabin/farm_socket_cabin_bed
 @onready var socket_door: Marker3D = $Cabin/farm_socket_cabin_door
-@onready var socket_water: Marker3D = $Pond/farm_socket_pond_water
 @onready var socket_gate: Node3D = $farm_socket_gate_town
 @onready var pause_menu = $PauseMenu
 @onready var inventory_panel = $InventoryPanel
@@ -303,13 +301,10 @@ func _on_pause_title() -> void:
 	SceneRouter.goto("boot")
 
 
-## F 交互：场景物件（床/门/水塘/镇门/未来的地图入口）。田块耕作走 E。
+## F 交互：场景物件（床/门/镇门/未来的地图入口）。田块耕作走 E。
 func _interact() -> void:
 	if _near(socket_bed, Hd2d.REACH_PROP) or _near(socket_door, Hd2d.REACH_PROP):
 		_sleep(); return
-	if _near(socket_water, Hd2d.REACH_PROP):
-		PlayerData.has_water = true
-		hud.toast("打满了一壶水"); return
 	if _near(socket_gate, Hd2d.REACH_PROP):
 		SceneRouter.goto("town"); return
 	hud.toast("附近没有可交互的对象（床 / 水塘 / 镇门）")
@@ -352,11 +347,9 @@ func _hoe(plot: Dictionary) -> void:
 func _water(plot: Dictionary) -> void:
 	if plot["state"] != "tilled":
 		hud.toast("先翻土再浇"); return
-	if not PlayerData.has_water:
-		hud.toast("壶是空的，先去水塘取水"); return
+	## 取水玩法随水塘移除挂起重做，浇水暂不要求取水
 	if not _spend(1.0): return
-	PlayerData.has_water = false
-	plot["state"] = "wet"; hud.toast("浇好了（壶空了）")
+	plot["state"] = "wet"; hud.toast("浇好了")
 	if player.has_method("play_farmwork"):
 		player.play_farmwork("water")
 
@@ -434,9 +427,6 @@ func _mount_p0_props() -> void:
 
 	_fill_mesh_slot(cabin, Hd2d.MESH_CABIN)
 	_ensure_box_col(cabin, "farm_col_cabin", Vector3(4.2, 3.5, 5.5), Vector3(0, 1.75, 0))
-
-	_fill_mesh_slot(pond, Hd2d.MESH_POND)
-	_ensure_box_col(pond, "farm_col_pond", Vector3(3.4, 0.6, 4.2), Vector3(0, 0.2, 0))
 
 	_fill_mesh_slot(socket_gate, Hd2d.MESH_GATE)
 	## 旧装饰（树×6 / 树桩）已随瓦片地面换代移除，后续由新素材重新布置
