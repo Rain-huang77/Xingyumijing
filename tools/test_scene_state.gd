@@ -15,11 +15,9 @@ func _ready() -> void:
 		_finish()
 		return
 
-	# 2) 干农活：把 5 号田翻土、12 号田播种苗
+	# 2) 干农活：把 5 号田翻土、12 号田播种苗（纯状态变更，清场后无 pad 视觉）
 	farm1.plots[5]["state"] = "tilled"
-	farm1._refresh_plot(farm1.plots[5])
 	farm1.plots[12]["state"] = "sprout"
-	farm1._refresh_plot(farm1.plots[12])
 	var plot0_before: String = farm1.plots[0]["state"] ## 释放前留档，供 farm1 释放后对照
 	print("[test_scene] 已改动田 5=tilled 12=sprout")
 

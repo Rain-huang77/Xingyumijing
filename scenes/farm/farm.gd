@@ -31,7 +31,6 @@ var _sleeping := false ## 区分"上床睡觉"与"2:00 昏迷"两种跨日
 @onready var road_root: Node3D = $PathToTown
 @onready var cabin: Node3D = $Cabin
 @onready var pond: Node3D = $Pond
-@onready var decor: Node3D = $Decor
 @onready var socket_bed: Marker3D = $Cabin/farm_socket_cabin_bed
 @onready var socket_door: Marker3D = $Cabin/farm_socket_cabin_door
 @onready var socket_water: Marker3D = $Pond/farm_socket_pond_water
@@ -53,12 +52,6 @@ func _ready() -> void:
 	_trace("tiled ground ok")
 	_mount_p0_props()
 	_trace("p0 props ok")
-	_apply_prop_albedos()
-	_trace("prop albedo ok")
-	_mount_opening_scene_v1()
-	_trace("opening scene v1 ok")
-	_mount_look_polish_v1()
-	_trace("look polish v1 ok")
 	_build_plots()
 	_trace("plots ok")
 	if hud.has_method("set_tool_index"):
@@ -344,12 +337,12 @@ func _hoe(plot: Dictionary) -> void:
 	match plot["state"]:
 		"bare":
 			if not _spend(1.0): return
-			plot["state"] = "cleared"; _refresh_plot(plot); hud.toast("清出了地块")
+			plot["state"] = "cleared"; hud.toast("清出了地块")
 			if player.has_method("play_farmwork"):
 				player.play_farmwork("hoe")
 		"cleared":
 			if not _spend(1.0): return
-			plot["state"] = "tilled"; _refresh_plot(plot); hud.toast("翻好了土")
+			plot["state"] = "tilled"; hud.toast("翻好了土")
 			if player.has_method("play_farmwork"):
 				player.play_farmwork("hoe")
 		_:
@@ -363,7 +356,7 @@ func _water(plot: Dictionary) -> void:
 		hud.toast("壶是空的，先去水塘取水"); return
 	if not _spend(1.0): return
 	PlayerData.has_water = false
-	plot["state"] = "wet"; _refresh_plot(plot); hud.toast("浇好了（壶空了）")
+	plot["state"] = "wet"; hud.toast("浇好了（壶空了）")
 	if player.has_method("play_farmwork"):
 		player.play_farmwork("water")
 
@@ -375,7 +368,7 @@ func _seed(plot: Dictionary) -> void:
 		hud.toast("没有种子了"); return
 	if not _spend(1.0): return
 	PlayerData.add_item("veg_seed", -1)
-	plot["state"] = "sprout"; _refresh_plot(plot); hud.toast("播下种子")
+	plot["state"] = "sprout"; hud.toast("播下种子")
 	if player.has_method("play_farmwork"):
 		player.play_farmwork("sow")
 
@@ -426,7 +419,6 @@ func apply_save_data(data: Dictionary) -> void:
 		var st := String(states[i])
 		if st in ["bare", "cleared", "tilled", "wet", "sprout"]:
 			plots[i]["state"] = st
-			_refresh_plot(plots[i])
 	hud.toast("读档完成 · %s" % GameClock.day_text())
 
 
@@ -447,313 +439,8 @@ func _mount_p0_props() -> void:
 	_ensure_box_col(pond, "farm_col_pond", Vector3(3.4, 0.6, 4.2), Vector3(0, 0.2, 0))
 
 	_fill_mesh_slot(socket_gate, Hd2d.MESH_GATE)
+	## 旧装饰（树×6 / 树桩）已随瓦片地面换代移除，后续由新素材重新布置
 
-	_clear_children(decor)
-	## 树避开新屋塘三角：屋约 (-3,-5)、塘约 (10,3.5)、田 (0..6,0..3)
-	_place_tree(Hd2d.MESH_TREE_A, Vector3(-6.5, 0, -1.5), "TreeA")
-	_place_tree(Hd2d.MESH_TREE_B, Vector3(6.8, 0, 7.0), "TreeB")
-	_place_tree(Hd2d.MESH_TREE_C, Vector3(-5.5, 0, 6.5), "TreeC")
-	_place_tree(Hd2d.MESH_TREE_A, Vector3(12.5, 0, -1.5), "TreeD")
-	_place_tree(Hd2d.MESH_TREE_B, Vector3(-1.0, 0, 9.0), "TreeE")
-	_place_tree(Hd2d.MESH_TREE_C, Vector3(11.5, 0, 8.0), "TreeF")
-	var stump := Node3D.new()
-	stump.name = "Stump"
-	stump.position = Vector3(-4.5, 0, 0.8)
-	decor.add_child(stump)
-	_instance_glb(stump, Hd2d.MESH_STUMP)
-
-
-
-func _apply_prop_albedos() -> void:
-	## 美术 2026-11-10 屋塘树 albedo v1：新 GLB 已带 UV；材质不乘顶点色；Nearest 关 mip。
-	_apply_albedo_under(cabin, Hd2d.TEX_CABIN)
-	_apply_albedo_under(pond, Hd2d.TEX_POND)
-	if decor == null:
-		return
-	for tree_name in ["TreeA", "TreeB", "TreeC", "TreeD", "TreeE", "TreeF"]:
-		var tree_n := decor.get_node_or_null(tree_name)
-		if tree_n != null:
-			_apply_albedo_under(tree_n, Hd2d.TEX_TREE)
-	var stump_n := decor.get_node_or_null("Stump")
-	if stump_n != null:
-		_apply_albedo_under(stump_n, Hd2d.TEX_STUMP)
-
-
-func _apply_albedo_under(root: Node, tex_path: String) -> void:
-	if root == null:
-		return
-	var tex: Texture2D = load(tex_path) as Texture2D
-	if tex == null:
-		push_warning("farm albedo missing: %s" % tex_path)
-		return
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
-	mat.albedo_color = Color.WHITE
-	mat.albedo_texture = tex
-	mat.roughness = 0.85
-	mat.metallic = 0.0
-	mat.vertex_color_use_as_albedo = false
-	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	_override_meshes(root, mat)
-
-
-func _override_meshes(n: Node, mat: Material) -> void:
-	if n is MeshInstance3D:
-		(n as MeshInstance3D).material_override = mat
-	for c in n.get_children():
-		_override_meshes(c, mat)
-func _mount_opening_scene_v1() -> void:
-	## 美术 2026-11-10 开局农场完整场景 v1。
-	## 坐标策略：不挪木屋 / 18 格 / 水塘 / 镇口门 / 床 / 取水挂点。
-	## 新地面 mesh 按作者原点放到 (3,0,1.5)，才能盖住偏西南的木屋；路实例位置不改。
-	## 篱笆：田/路段用 JSON 世界坐标（与 18 格、镇门同一原点）；
-	## 木屋围栏与西侧土路按 (现场木屋 - JSON 木屋(-1,0,-4.5)) 平移。
-	## 瓦片地面时代：ground_root（瓦片容器）保持原点，瓦片坐标即世界坐标；
-	## 不再挪位、不再刷旧地面贴图（旧逻辑会把新瓦片盖一层程序化贴图）。
-	_apply_albedo_under(road_root, Hd2d.TEX_ROAD)
-	_apply_albedo_under(socket_gate, Hd2d.TEX_WOOD)
-
-	var cabin_offset := Vector3.ZERO
-	if cabin != null:
-		cabin_offset = cabin.global_position - Vector3(-1.0, 0.0, -4.5)
-
-	var existing_path := get_node_or_null("PathCabin")
-	if existing_path != null:
-		remove_child(existing_path)
-		existing_path.free()
-	var path_cabin := Node3D.new()
-	path_cabin.name = "PathCabin"
-	path_cabin.position = Vector3(-6.2, 0.0, -8.0) + cabin_offset
-	add_child(path_cabin)
-	_instance_glb(path_cabin, Hd2d.MESH_PATH_CABIN)
-	_apply_albedo_under(path_cabin, Hd2d.TEX_ROAD)
-	_disable_collision_under(path_cabin)
-
-	var existing_fences := get_node_or_null("Fences")
-	if existing_fences != null:
-		remove_child(existing_fences)
-		existing_fences.free()
-	var fences := Node3D.new()
-	fences.name = "Fences"
-	add_child(fences)
-	var fence_specs: Array = [
-		{"name": "fence_cabin_west_0", "pos": Vector3(-3.65, 0, -7.5), "yaw": -90.0, "mesh": "a", "group": "cabin"},
-		{"name": "fence_cabin_west_1", "pos": Vector3(-3.65, 0, -6.0), "yaw": -90.0, "mesh": "a", "group": "cabin"},
-		{"name": "fence_cabin_west_2", "pos": Vector3(-3.65, 0, -4.5), "yaw": -90.0, "mesh": "a", "group": "cabin"},
-		{"name": "fence_cabin_west_3", "pos": Vector3(-3.65, 0, -3.0), "yaw": -90.0, "mesh": "a", "group": "cabin"},
-		{"name": "fence_cabin_south_0", "pos": Vector3(-3.65, 0, -7.5), "yaw": 0.0, "mesh": "a", "group": "cabin"},
-		{"name": "fence_cabin_south_1", "pos": Vector3(-2.15, 0, -7.5), "yaw": 0.0, "mesh": "a", "group": "cabin"},
-		{"name": "fence_cabin_south_2", "pos": Vector3(-0.65, 0, -7.5), "yaw": 0.0, "mesh": "a", "group": "cabin"},
-		{"name": "fence_cabin_south_3", "pos": Vector3(0.85, 0, -7.5), "yaw": 0.0, "mesh": "b", "group": "cabin"},
-		{"name": "fence_cabin_east_0", "pos": Vector3(1.85, 0, -7.5), "yaw": -90.0, "mesh": "a", "group": "cabin"},
-		{"name": "fence_cabin_east_1", "pos": Vector3(1.85, 0, -6.0), "yaw": -90.0, "mesh": "a", "group": "cabin"},
-		{"name": "fence_cabin_east_2", "pos": Vector3(1.85, 0, -4.5), "yaw": -90.0, "mesh": "a", "group": "cabin"},
-		{"name": "fence_cabin_east_3", "pos": Vector3(1.85, 0, -3.0), "yaw": -90.0, "mesh": "a", "group": "cabin"},
-		{"name": "fence_cabin_front_l_0", "pos": Vector3(-3.65, 0, -1.5), "yaw": 0.0, "mesh": "b", "group": "cabin"},
-		{"name": "fence_cabin_front_r_0", "pos": Vector3(0.85, 0, -1.5), "yaw": 0.0, "mesh": "b", "group": "cabin"},
-		{"name": "fence_road_west_0", "pos": Vector3(1.7, 0, 3.4), "yaw": -90.0, "mesh": "a", "group": "road"},
-		{"name": "fence_road_west_1", "pos": Vector3(1.7, 0, 4.9), "yaw": -90.0, "mesh": "a", "group": "road"},
-		{"name": "fence_road_west_2", "pos": Vector3(1.7, 0, 6.4), "yaw": -90.0, "mesh": "a", "group": "road"},
-		{"name": "fence_road_west_3", "pos": Vector3(1.7, 0, 7.9), "yaw": -90.0, "mesh": "a", "group": "road"},
-		{"name": "fence_road_east_0", "pos": Vector3(4.3, 0, 3.4), "yaw": -90.0, "mesh": "a", "group": "road"},
-		{"name": "fence_road_east_1", "pos": Vector3(4.3, 0, 4.9), "yaw": -90.0, "mesh": "a", "group": "road"},
-		{"name": "fence_road_east_2", "pos": Vector3(4.3, 0, 6.4), "yaw": -90.0, "mesh": "a", "group": "road"},
-		{"name": "fence_road_east_3", "pos": Vector3(4.3, 0, 7.9), "yaw": -90.0, "mesh": "a", "group": "road"},
-		{"name": "fence_plot_north_w_0", "pos": Vector3(0.2, 0, 3.4), "yaw": 0.0, "mesh": "a", "group": "road"},
-		{"name": "fence_plot_north_e_0", "pos": Vector3(4.3, 0, 3.4), "yaw": 0.0, "mesh": "a", "group": "road"},
-		{"name": "fence_plot_east_0", "pos": Vector3(6.25, 0, 0.15), "yaw": -90.0, "mesh": "a", "group": "road"},
-		{"name": "fence_plot_east_1", "pos": Vector3(6.25, 0, 1.65), "yaw": -90.0, "mesh": "a", "group": "road"},
-	]
-	for spec in fence_specs:
-		var seg := Node3D.new()
-		seg.name = String(spec["name"])
-		var pos: Vector3 = spec["pos"]
-		if String(spec["group"]) == "cabin":
-			pos += cabin_offset
-		seg.position = pos
-		seg.rotation_degrees = Vector3(0.0, float(spec["yaw"]), 0.0)
-		fences.add_child(seg)
-		var mesh_path := Hd2d.MESH_FENCE_A if String(spec["mesh"]) == "a" else Hd2d.MESH_FENCE_B
-		_instance_glb(seg, mesh_path)
-		_apply_albedo_under(seg, Hd2d.TEX_WOOD)
-		var len := 1.5 if String(spec["mesh"]) == "a" else 1.0
-		_ensure_box_col(seg, "farm_col_fence", Vector3(len, 1.0, 0.12), Vector3(len * 0.5, 0.5, 0.0))
-
-	if plots_root != null:
-		_apply_props_albedo_under(plots_root)
-
-
-
-func _mount_look_polish_v1() -> void:
-	## 美术 2026-11-11 观感精修 v1：换更密树冠 / 更大 backdrop / 乱石岸，
-	## 并按更新后的 layout JSON 补远树、荷叶、芦苇、花草。
-	## 坐标策略：不挪已有木屋 / 18 格 / 水塘 / 门 / 床 / 取水挂点。
-	## 荷叶、芦苇、塘边乱石与塘边花草跟塘走；木屋附近花草跟木屋走；
-	## 远景树与铺四角花草用 JSON 世界坐标（田/路/门原点）。
-	var existing := get_node_or_null("LookPolish")
-	if existing != null:
-		remove_child(existing)
-		existing.free()
-
-	# 换贴后给已有屋塘树刷一次材质口径（瓦片地面有独立 4K 原生贴图，不刷旧地面贴图）
-	_apply_prop_albedos()
-
-	var cabin_offset := Vector3.ZERO
-	if cabin != null:
-		cabin_offset = cabin.global_position - Vector3(-1.0, 0.0, -4.5)
-	var pond_offset := Vector3.ZERO
-	if pond != null:
-		pond_offset = pond.global_position - Vector3(9.5, 0.0, 1.5)
-	print("[farm] look_polish offsets cabin=", cabin_offset, " pond=", pond_offset)
-
-	var raw := FileAccess.get_file_as_string(Hd2d.LAYOUT_OPENING)
-	if raw == "":
-		push_warning("look polish layout missing: %s" % Hd2d.LAYOUT_OPENING)
-		return
-	var parsed: Variant = JSON.parse_string(raw)
-	if typeof(parsed) != TYPE_DICTIONARY or not (parsed as Dictionary).has("instances"):
-		push_warning("look polish layout parse failed")
-		return
-	var instances: Array = (parsed as Dictionary)["instances"]
-
-	var root := Node3D.new()
-	root.name = "LookPolish"
-	add_child(root)
-
-	var counts := {"pond": 0, "cabin": 0, "world": 0, "tree_distant": 0, "lilypad": 0, "reed": 0, "flower": 0, "tuft": 0, "shrub": 0, "rock": 0, "skip": 0}
-	var idx := 0
-	for item in instances:
-		if typeof(item) != TYPE_DICTIONARY:
-			continue
-		var inst: Dictionary = item
-		var inst_name := String(inst.get("name", "prop_%d" % idx))
-		var pos_v: Variant = inst.get("pos", [0, 0, 0])
-		if typeof(pos_v) != TYPE_ARRAY or (pos_v as Array).size() < 3:
-			continue
-		var pos_a: Array = pos_v
-		var json_pos := Vector3(float(pos_a[0]), float(pos_a[1]), float(pos_a[2]))
-		var group := _polish_offset_group(inst_name, json_pos)
-		if group == "skip":
-			counts["skip"] = int(counts["skip"]) + 1
-			idx += 1
-			continue
-		var pos := json_pos
-		if group == "cabin":
-			pos += cabin_offset
-		elif group == "pond":
-			pos += pond_offset
-		counts[group] = int(counts[group]) + 1
-		var mesh_name := String(inst.get("mesh", ""))
-		var mesh_path := _polish_mesh_path(mesh_name, inst_name, idx)
-		if mesh_path == "":
-			push_warning("look polish no mesh for %s" % inst_name)
-			idx += 1
-			continue
-		var yaw := float(inst.get("yaw_deg", 0.0))
-		var scl := float(inst.get("scale", 1.0))
-		var node := Node3D.new()
-		node.name = inst_name
-		node.position = pos
-		node.rotation_degrees = Vector3(0.0, yaw, 0.0)
-		if scl != 1.0:
-			node.scale = Vector3(scl, scl, scl)
-		root.add_child(node)
-		_instance_glb(node, mesh_path)
-		_apply_albedo_under(node, _polish_tex_path(inst_name))
-		_disable_collision_under(node)
-		if inst_name.begins_with("tree_distant"):
-			counts["tree_distant"] = int(counts["tree_distant"]) + 1
-		elif inst_name.begins_with("lilypad_"):
-			counts["lilypad"] = int(counts["lilypad"]) + 1
-		elif inst_name.begins_with("reed_"):
-			counts["reed"] = int(counts["reed"]) + 1
-		elif inst_name.begins_with("flower"):
-			counts["flower"] = int(counts["flower"]) + 1
-		elif inst_name.begins_with("tuft_"):
-			counts["tuft"] = int(counts["tuft"]) + 1
-		elif inst_name.begins_with("shrub_"):
-			counts["shrub"] = int(counts["shrub"]) + 1
-		elif inst_name.begins_with("rock_"):
-			counts["rock"] = int(counts["rock"]) + 1
-		idx += 1
-	print("[farm] look_polish mounted total=", root.get_child_count(), " counts=", counts)
-
-
-func _polish_offset_group(inst_name: String, json_pos: Vector3) -> String:
-	if inst_name.begins_with("lilypad_") or inst_name.begins_with("reed_") or inst_name.begins_with("rock_pond_") or inst_name.begins_with("flower_shore_"):
-		return "pond"
-	if inst_name.begins_with("rock_cabin_"):
-		return "cabin"
-	if inst_name.begins_with("tree_distant_"):
-		return "world"
-	if inst_name == "cabin" or inst_name == "pond" or inst_name == "stump" or inst_name == "ground" or inst_name == "ground_backdrop" or inst_name == "road_to_town":
-		return "skip"
-	if inst_name.begins_with("path_") or inst_name.begins_with("plot_") or inst_name.begins_with("debris_") or inst_name.begins_with("gate_") or inst_name.begins_with("fence_") or inst_name.begins_with("lantern") or inst_name.begins_with("planter") or inst_name.begins_with("barrel") or inst_name.begins_with("player_"):
-		return "skip"
-	if inst_name.begins_with("tree_") and not inst_name.begins_with("tree_distant_"):
-		return "skip"
-	# 木屋围栏范围内（含少量外沿）的花草跟木屋走
-	if json_pos.x >= -7.5 and json_pos.x <= 4.5 and json_pos.z >= -10.5 and json_pos.z <= 0.3:
-		return "cabin"
-	# 紧贴水塘的花草也跟塘走，避免落到现场水面上
-	var d := Vector2(json_pos.x - 9.5, json_pos.z - 1.5).length()
-	if d <= 4.5:
-		return "pond"
-	return "world"
-
-
-func _polish_mesh_path(mesh_name: String, inst_name: String, index: int) -> String:
-	if mesh_name != "":
-		return Hd2d.MESH + "/" + mesh_name
-	if inst_name.begins_with("flower"):
-		return Hd2d.MESH_FLOWER_A if (index % 2) == 0 else Hd2d.MESH_FLOWER_B
-	if inst_name.begins_with("shrub"):
-		return Hd2d.MESH_SHRUB_A if (index % 2) == 0 else Hd2d.MESH_SHRUB_B
-	if inst_name.begins_with("tuft_"):
-		return Hd2d.MESH_GRASSTUFT_A if (index % 2) == 0 else Hd2d.MESH_GRASSTUFT_B
-	if inst_name.begins_with("rock_"):
-		return Hd2d.MESH_ROCK_A if (index % 2) == 0 else Hd2d.MESH_ROCK_B
-	if inst_name.begins_with("reed_"):
-		return Hd2d.MESH_REED_A
-	if inst_name.begins_with("lilypad_"):
-		return Hd2d.MESH_LILYPAD_A if (index % 2) == 0 else Hd2d.MESH_LILYPAD_B
-	return ""
-
-
-func _polish_tex_path(inst_name: String) -> String:
-	if inst_name.begins_with("tree_"):
-		return Hd2d.TEX_TREE
-	return Hd2d.TEX_PROPS
-
-
-func _apply_props_albedo_under(root: Node) -> void:
-	if root == null:
-		return
-	if root.name == "Debris" or String(root.name).begins_with("debris"):
-		_apply_albedo_under(root, Hd2d.TEX_PROPS)
-		return
-	for c in root.get_children():
-		_apply_props_albedo_under(c)
-
-
-func _disable_collision_under(n: Node) -> void:
-	if n == null:
-		return
-	if n is CollisionObject3D:
-		(n as CollisionObject3D).collision_layer = 0
-		(n as CollisionObject3D).collision_mask = 0
-		n.process_mode = Node.PROCESS_MODE_DISABLED
-	for c in n.get_children():
-		_disable_collision_under(c)
-
-
-func _place_tree(path: String, pos: Vector3, name_: String) -> void:
-	var n := Node3D.new()
-	n.name = name_
-	n.position = pos
-	decor.add_child(n)
-	_instance_glb(n, path)
-	_ensure_box_col(n, "farm_col_" + name_.to_lower(), Vector3(0.8, 3.5, 0.8), Vector3(0, 1.75, 0))
 
 
 func _build_plots() -> void:
@@ -777,28 +464,15 @@ func _build_plots() -> void:
 			var marker := Marker3D.new()
 			marker.name = "Marker"
 			body.add_child(marker)
-			var visual := Node3D.new()
-			visual.name = "Visual"
-			## 抬到土地瓦顶面（≈y0.04）之上，避免 z-fight
-			visual.position = Vector3(0, 0.08, 0)
-			visual.scale = Vector3.ONE ## Pad 自身 0.90 格宽，露垄沟
-			body.add_child(visual)
-			var debris := Node3D.new()
-			debris.name = "Debris"
-			debris.position = Vector3(0, 0.08, 0)
-			body.add_child(debris)
 			plots_root.add_child(body)
 			var st: String = body.get_meta("plot_state")
 			var plot := {
 				"node": body,
-				"visual": visual,
-				"debris": debris,
 				"state": st,
 				"pos": pos,
 				"index": i,
 			}
 			plots.append(plot)
-			_refresh_plot(plot)
 			i += 1
 
 
@@ -809,101 +483,18 @@ func _collect_baked_plots() -> void:
 		var st := "bare"
 		if body.has_meta("plot_state"):
 			st = String(body.get_meta("plot_state"))
-		# 防御：缺容器子节点就补上
-		for required in ["Marker", "Visual", "Debris"]:
-			if body.get_node_or_null(required) == null:
-				var n := Node3D.new()
-				n.name = required
-				if required != "Marker":
-					n.position = Vector3(0, 0.08, 0)
-				body.add_child(n)
+		# 防御：缺 Marker 就补上
+		if body.get_node_or_null("Marker") == null:
+			var n := Marker3D.new()
+			n.name = "Marker"
+			body.add_child(n)
 		var plot := {
 			"node": body,
-			"visual": body.get_node("Visual"),
-			"debris": body.get_node("Debris"),
 			"state": st,
 			"pos": body.global_position, # 用户在编辑器挪过就以实际为准
 			"index": plots.size(),
 		}
 		plots.append(plot)
-		_refresh_plot(plot)
-
-
-func _refresh_plot(plot: Dictionary) -> void:
-	## 可读 6×3 垫块 + 五态贴图。XZ UV / Nearest / 无 mip。
-	## sprout 贴图已含苗，只贴平面，不再实例 MESH_PLOT.sprout 的 3D 苗。
-	var visual: Node3D = plot["visual"]
-	var debris: Node3D = plot["debris"]
-	_clear_children(visual)
-	_clear_children(debris)
-	var state: String = plot["state"]
-	var pad := Hd2d.CELL * 0.90
-	var mi := MeshInstance3D.new()
-	mi.name = "Pad"
-	var box := BoxMesh.new()
-	box.size = Vector3(pad, 0.045, pad)
-	box.material = _make_plot_material(state, pad)
-	mi.mesh = box
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	visual.add_child(mi)
-
-
-func _make_plot_material(state: String, pad: float) -> Material:
-	var tex: Texture2D = _plot_texture(state)
-	if tex != null:
-		var shader: Shader = load("res://shaders/plot_xz.gdshader") as Shader
-		var sh_mat := ShaderMaterial.new()
-		sh_mat.shader = shader
-		sh_mat.set_shader_parameter("albedo_tex", tex)
-		sh_mat.set_shader_parameter("plot_size", Vector2(pad, pad))
-		sh_mat.set_shader_parameter("albedo_tint", Color.WHITE)
-		return sh_mat
-	## 缺贴图时的色块回退，同样走三平面 + Nearest
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
-	mat.albedo_color = _plot_color(state)
-	mat.roughness = 0.95
-	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	mat.uv1_triplanar = true
-	mat.uv1_world_triplanar = false
-	mat.uv1_triplanar_sharpness = 16.0
-	return mat
-
-
-func _plot_texture(state: String) -> Texture2D:
-	if not Hd2d.TEX_PLOT.has(state):
-		return null
-	var path: String = str(Hd2d.TEX_PLOT[state])
-	return load(path) as Texture2D
-
-
-func _plot_color(state: String) -> Color:
-	match state:
-		"bare":
-			return Color(0.45, 0.36, 0.26)
-		"cleared":
-			return Color(0.34, 0.24, 0.14)
-		"tilled":
-			return Color(0.28, 0.18, 0.10)
-		"wet":
-			return Color(0.20, 0.14, 0.09)
-		"sprout":
-			return Color(0.26, 0.34, 0.16)
-		_:
-			return Color(0.34, 0.24, 0.14)
-
-
-func _spawn_plot_debris(parent: Node3D, index: int) -> void:
-	## 荒格只放 1 件缩小 debris，避免斜俯看成碎块堆
-	var path: String = Hd2d.MESH_DEBRIS[index % Hd2d.MESH_DEBRIS.size()]
-	var holder := Node3D.new()
-	holder.name = "d0"
-	var ang := float(index * 37)
-	holder.position = Vector3(sin(deg_to_rad(ang)) * 0.10, 0.0, cos(deg_to_rad(ang)) * 0.10)
-	holder.rotation_degrees.y = float((index * 17) % 360)
-	holder.scale = Vector3(0.55, 0.55, 0.55)
-	parent.add_child(holder)
-	_instance_glb(holder, path)
 
 
 func _fill_mesh_slot(parent: Node3D, path: String) -> void:

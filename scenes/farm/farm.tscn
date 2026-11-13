@@ -4,50 +4,28 @@
 [ext_resource type="PackedScene" path="res://scenes/hud/hud.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_road_to_town_lod0_a.glb" id="3_22iac"]
-[ext_resource type="Shader" path="res://shaders/plot_xz.gdshader" id="4_4q1gu"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/tile_grass_texture_pbr_20250901.png" id="4_63404"]
-[ext_resource type="Texture2D" path="res://assets/art/hd2d/farm/tex/farm_tex_plot_bare_256.png" id="5_o67rj"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/tile_grass_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png" id="5_uwfwu"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/tile_grass_texture_pbr_20250901_normal.png" id="6_dbu0n"]
-[ext_resource type="Texture2D" path="res://assets/art/hd2d/farm/tex/farm_tex_plot_cleared_256.png" id="6_o35s4"]
 [ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_cabin_lod0_a.glb" id="7_1g5ot"]
-[ext_resource type="Texture2D" path="res://assets/art/hd2d/farm/tex/farm_tex_ground_albedo_1024.png" id="7_uwfwu"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/tile_dirt_texture_pbr_20250901.png" id="7_ykr6j"]
 [ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_pond_lod0_a.glb" id="8_mtpf1"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/tile_dirt_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png" id="8_opae2"]
 [ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_gate_town_lod0_a.glb" id="9_ti04g"]
 [ext_resource type="Texture2D" path="res://assets/art/tiles/tile_dirt_texture_pbr_20250901_normal.png" id="9_yufid"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_tree_lod0_a.glb" id="10_vlgs8"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_tree_lod0_b.glb" id="11_67qgf"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_tree_lod0_c.glb" id="12_txq2q"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_stump_lod0_a.glb" id="13_0q2i1"]
 [ext_resource type="Script" path="res://scenes/player/player.gd" id="14_c51wh"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="14_pause"]
 [ext_resource type="PackedScene" path="res://scenes/ui/inventory_panel.tscn" id="15_inv"]
 [ext_resource type="Script" path="res://scenes/hud/hud.gd" id="16_sofig"]
 [ext_resource type="Script" path="res://scenes/ui/pause_menu.gd" id="18_hhofp"]
 [ext_resource type="Script" path="res://scenes/ui/inventory_panel.gd" id="20_48r6r"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_path_cabin_lod0_a.glb" id="22_rs80e"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_fence_segment_lod0_a.glb" id="23_63404"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_fence_segment_lod0_b.glb" id="24_uwfwu"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_lilypad_lod0_a.glb" id="25_dbu0n"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_lilypad_lod0_b.glb" id="26_ykr6j"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_rock_lod0_a.glb" id="27_opae2"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_rock_lod0_b.glb" id="28_yufid"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_reed_lod0_a.glb" id="29_0d75t"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_flower_lod0_a.glb" id="30_oelmd"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_flower_lod0_b.glb" id="31_271n8"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_shrub_lod0_a.glb" id="32_14fuu"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_shrub_lod0_b.glb" id="33_x6rnr"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_grasstuft_lod0_a.glb" id="34_42hhd"]
-[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_grasstuft_lod0_b.glb" id="35_5liw8"]
 
 [sub_resource type="Environment" id="Env"]
 background_mode = 1
 background_color = Color(0.05, 0.06, 0.11, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.5, 0.52, 0.62, 1)
-ambient_light_energy = 0.49217996
+ambient_light_energy = 0.49248356
 tonemap_mode = 2
 glow_enabled = true
 glow_intensity = 0.35
@@ -56,11 +34,6 @@ fog_light_color = Color(0.85, 0.7, 0.55, 1)
 fog_density = 0.005
 
 [sub_resource type="WorldBoundaryShape3D" id="FloorShape"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dbu0n"]
-albedo_texture = ExtResource("7_uwfwu")
-roughness = 0.85
-texture_filter = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_opae2"]
 resource_name = "Material.001"
@@ -204,233 +177,35 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_8rkdk")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dbu0n"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("5_o67rj")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_ykr6j"]
-material = SubResource("ShaderMaterial_dbu0n")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_opae2"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("5_o67rj")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_yufid"]
-material = SubResource("ShaderMaterial_opae2")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0d75t"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("5_o67rj")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_oelmd"]
-material = SubResource("ShaderMaterial_0d75t")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_271n8"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("5_o67rj")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_14fuu"]
-material = SubResource("ShaderMaterial_271n8")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_x6rnr"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("5_o67rj")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_42hhd"]
-material = SubResource("ShaderMaterial_x6rnr")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5liw8"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("5_o67rj")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_w7suv"]
-material = SubResource("ShaderMaterial_5liw8")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_kxucr"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("6_o35s4")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_g54s1"]
-material = SubResource("ShaderMaterial_kxucr")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_f0dfl"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("6_o35s4")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_c3rvb"]
-material = SubResource("ShaderMaterial_f0dfl")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ooa3"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("6_o35s4")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_8tq74"]
-material = SubResource("ShaderMaterial_6ooa3")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4j71o"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("6_o35s4")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_0n0aa"]
-material = SubResource("ShaderMaterial_4j71o")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_d1ne3"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("6_o35s4")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_ow8ql"]
-material = SubResource("ShaderMaterial_d1ne3")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ndx6u"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("6_o35s4")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_frinq"]
-material = SubResource("ShaderMaterial_ndx6u")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_onyyd"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("6_o35s4")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_6olvd"]
-material = SubResource("ShaderMaterial_onyyd")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_sacyb"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("6_o35s4")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_mfcg8"]
-material = SubResource("ShaderMaterial_sacyb")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lwx6r"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("6_o35s4")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_1gnb4"]
-material = SubResource("ShaderMaterial_lwx6r")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_w5bqy"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("6_o35s4")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_rbgwc"]
-material = SubResource("ShaderMaterial_w5bqy")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1qqnu"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("6_o35s4")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_gu8sb"]
-material = SubResource("ShaderMaterial_1qqnu")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_s4vy5"]
-render_priority = 0
-shader = ExtResource("4_4q1gu")
-shader_parameter/albedo_tex = ExtResource("6_o35s4")
-shader_parameter/albedo_tint = Color(1, 1, 1, 1)
-shader_parameter/plot_size = Vector2(0.9, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_cxhac"]
-material = SubResource("ShaderMaterial_s4vy5")
-size = Vector3(0.9, 0.045, 0.9)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0y8pl"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4q1gu"]
 transparency = 1
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.35, 1, 0.45, 0.28)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_o7qis"]
-material = SubResource("StandardMaterial3D_0y8pl")
+[sub_resource type="PlaneMesh" id="PlaneMesh_o67rj"]
+material = SubResource("StandardMaterial3D_4q1gu")
 size = Vector2(0.98, 0.98)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_30i74"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o35s4"]
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.95, 1, 0.35, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_6q0in"]
-material = SubResource("StandardMaterial3D_30i74")
+[sub_resource type="BoxMesh" id="BoxMesh_1g5ot"]
+material = SubResource("StandardMaterial3D_o35s4")
 size = Vector3(0.98, 0.03, 0.045)
 
-[sub_resource type="BoxMesh" id="BoxMesh_x54pg"]
-material = SubResource("StandardMaterial3D_30i74")
+[sub_resource type="BoxMesh" id="BoxMesh_mtpf1"]
+material = SubResource("StandardMaterial3D_o35s4")
 size = Vector3(0.98, 0.03, 0.045)
 
-[sub_resource type="BoxMesh" id="BoxMesh_vi8la"]
-material = SubResource("StandardMaterial3D_30i74")
+[sub_resource type="BoxMesh" id="BoxMesh_ti04g"]
+material = SubResource("StandardMaterial3D_o35s4")
 size = Vector3(0.045, 0.03, 0.98)
 
-[sub_resource type="BoxMesh" id="BoxMesh_bb52c"]
-material = SubResource("StandardMaterial3D_30i74")
+[sub_resource type="BoxMesh" id="BoxMesh_vlgs8"]
+material = SubResource("StandardMaterial3D_o35s4")
 size = Vector3(0.045, 0.03, 0.98)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gk88r"]
@@ -442,102 +217,6 @@ size = Vector3(3.4, 0.6, 4.2)
 [sub_resource type="BoxShape3D" id="GateBox"]
 size = Vector3(2, 2, 2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_lfccx"]
-size = Vector3(0.8, 3.5, 0.8)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_lt16o"]
-size = Vector3(0.8, 3.5, 0.8)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_bpiie"]
-size = Vector3(0.8, 3.5, 0.8)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_qp5ba"]
-size = Vector3(0.8, 3.5, 0.8)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ima15"]
-size = Vector3(0.8, 3.5, 0.8)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_j4ds7"]
-size = Vector3(0.8, 3.5, 0.8)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_wc4bq"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_lfpvn"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_jb301"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_bp6iu"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_4tnfy"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_hgtd1"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_nntjv"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_6newt"]
-size = Vector3(1, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_3rj21"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_8b3rp"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_42ike"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_mgwp7"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_sy3ok"]
-size = Vector3(1, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_leerp"]
-size = Vector3(1, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_g5ub8"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_tlu2b"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_sq2dq"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_o4ora"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_sconj"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_127he"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_teep4"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_apsp5"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_gat1p"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_hjl6e"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ked3f"]
-size = Vector3(1.5, 1, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_4ao7h"]
-size = Vector3(1.5, 1, 0.12)
-
 [node name="FarmOpening" type="Node3D" unique_id=1740699433]
 script = ExtResource("1")
 
@@ -545,9 +224,9 @@ script = ExtResource("1")
 environment = SubResource("Env")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=711567932]
-transform = Transform3D(0.88292813, 0.09886105, -0.45887455, 0, 0.9774279, 0.21057941, 0.46946126, -0.18593061, 0.86301744, 4, 14, 6)
+transform = Transform3D(0.88292813, 0.099037394, -0.4588365, 0, 0.9773469, 0.210955, 0.46946126, -0.18626224, 0.8629459, 4, 14, 6)
 light_color = Color(1, 0.92, 0.78, 1)
-light_energy = 0.7031142
+light_energy = 0.7035479
 shadow_enabled = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=370451994]
@@ -575,92 +254,74 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 1.5)
 
 [node name="d_0_0" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=566352268]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 0.5, 0, 0.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_1_0" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=978131764]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 1.5, 0, 0.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_2_0" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=1239053697]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 2.5, 0, 0.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_3_0" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=381110634]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 3.5, 0, 0.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_4_0" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=830269647]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 4.5, 0, 0.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_5_0" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=2046212017]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 5.5, 0, 0.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_0_1" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=603667973]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 0.5, 0, 1.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_1_1" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=328934928]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 1.5, 0, 1.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_2_1" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=460682264]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 2.5, 0, 1.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_3_1" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=83529909]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 3.5, 0, 1.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_4_1" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=42856926]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 4.5, 0, 1.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_5_1" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=181221276]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 5.5, 0, 1.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_0_2" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=354956552]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 0.5, 0, 2.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_1_2" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=1994311868]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 1.5, 0, 2.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_2_2" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=472356396]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 2.5, 0, 2.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_3_2" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=1110210225]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 3.5, 0, 2.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_4_2" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=937542450]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 4.5, 0, 2.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="d_5_2" type="MeshInstance3D" parent="Ground/@Node3D@2" unique_id=1522995306]
 transform = Transform3D(1.17647, 0, 0, 0, 1.17647, 0, 0, 0, 1.17647, 5.5, 0, 2.5)
-material_override = SubResource("StandardMaterial3D_dbu0n")
 mesh = SubResource("ArrayMesh_0d75t")
 
 [node name="GrassTiles" type="Node3D" parent="Ground" unique_id=1422405857]
@@ -6909,31 +6570,11 @@ metadata/plot_state = "bare"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_00" unique_id=866355570]
 
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_00" unique_id=1024245551]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_00/Visual" unique_id=1459209942]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_ykr6j")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_00" unique_id=1832424032]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
 [node name="farm_socket_plot_01" type="Node3D" parent="Plots" unique_id=748441021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0.5)
 metadata/plot_state = "bare"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_01" unique_id=883389625]
-
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_01" unique_id=93613362]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_01/Visual" unique_id=2017212181]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_yufid")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_01" unique_id=2078058104]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 
 [node name="farm_socket_plot_02" type="Node3D" parent="Plots" unique_id=397683090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 0.5)
@@ -6941,31 +6582,11 @@ metadata/plot_state = "bare"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_02" unique_id=1543567511]
 
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_02" unique_id=1188080002]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_02/Visual" unique_id=1085009221]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_oelmd")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_02" unique_id=1988891705]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
 [node name="farm_socket_plot_03" type="Node3D" parent="Plots" unique_id=1425222033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 0.5)
 metadata/plot_state = "bare"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_03" unique_id=83559671]
-
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_03" unique_id=1281658798]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_03/Visual" unique_id=1673523087]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_14fuu")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_03" unique_id=1541130478]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 
 [node name="farm_socket_plot_04" type="Node3D" parent="Plots" unique_id=1981147045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 0.5)
@@ -6973,31 +6594,11 @@ metadata/plot_state = "bare"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_04" unique_id=34464763]
 
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_04" unique_id=403831287]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_04/Visual" unique_id=1315196948]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_42hhd")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_04" unique_id=214370288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
 [node name="farm_socket_plot_05" type="Node3D" parent="Plots" unique_id=1088331480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 0.5)
 metadata/plot_state = "bare"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_05" unique_id=181530170]
-
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_05" unique_id=23405610]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_05/Visual" unique_id=1834809904]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_w7suv")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_05" unique_id=1219763416]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 
 [node name="farm_socket_plot_06" type="Node3D" parent="Plots" unique_id=1605716977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 1.5)
@@ -7005,31 +6606,11 @@ metadata/plot_state = "cleared"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_06" unique_id=573208792]
 
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_06" unique_id=2065405413]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_06/Visual" unique_id=336024027]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_g54s1")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_06" unique_id=311556088]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
 [node name="farm_socket_plot_07" type="Node3D" parent="Plots" unique_id=1848612456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 1.5)
 metadata/plot_state = "cleared"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_07" unique_id=1107662084]
-
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_07" unique_id=1521239289]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_07/Visual" unique_id=139064054]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_c3rvb")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_07" unique_id=2015826459]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 
 [node name="farm_socket_plot_08" type="Node3D" parent="Plots" unique_id=1557316493]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 1.5)
@@ -7037,31 +6618,11 @@ metadata/plot_state = "cleared"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_08" unique_id=835888099]
 
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_08" unique_id=1395773763]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_08/Visual" unique_id=1683966435]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_8tq74")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_08" unique_id=1774865789]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
 [node name="farm_socket_plot_09" type="Node3D" parent="Plots" unique_id=1996762686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 1.5)
 metadata/plot_state = "cleared"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_09" unique_id=1456895375]
-
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_09" unique_id=1812655446]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_09/Visual" unique_id=2114502244]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_0n0aa")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_09" unique_id=2091958975]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 
 [node name="farm_socket_plot_10" type="Node3D" parent="Plots" unique_id=763946358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 1.5)
@@ -7069,31 +6630,11 @@ metadata/plot_state = "cleared"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_10" unique_id=1618509591]
 
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_10" unique_id=1556280307]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_10/Visual" unique_id=1548953086]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_ow8ql")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_10" unique_id=1997538009]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
 [node name="farm_socket_plot_11" type="Node3D" parent="Plots" unique_id=428767172]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 1.5)
 metadata/plot_state = "cleared"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_11" unique_id=1467347003]
-
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_11" unique_id=1839071261]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_11/Visual" unique_id=1911971547]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_frinq")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_11" unique_id=2103447293]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 
 [node name="farm_socket_plot_12" type="Node3D" parent="Plots" unique_id=581062554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 2.5)
@@ -7101,31 +6642,11 @@ metadata/plot_state = "cleared"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_12" unique_id=1299629045]
 
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_12" unique_id=637423276]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_12/Visual" unique_id=951636438]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_6olvd")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_12" unique_id=223637991]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
 [node name="farm_socket_plot_13" type="Node3D" parent="Plots" unique_id=1720364925]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 2.5)
 metadata/plot_state = "cleared"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_13" unique_id=1971916197]
-
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_13" unique_id=1694227498]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_13/Visual" unique_id=823942287]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_mfcg8")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_13" unique_id=1045320480]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 
 [node name="farm_socket_plot_14" type="Node3D" parent="Plots" unique_id=700895535]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2.5)
@@ -7133,31 +6654,11 @@ metadata/plot_state = "cleared"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_14" unique_id=216305510]
 
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_14" unique_id=2071355037]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_14/Visual" unique_id=1833552690]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_1gnb4")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_14" unique_id=994766191]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
 [node name="farm_socket_plot_15" type="Node3D" parent="Plots" unique_id=1812487530]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 2.5)
 metadata/plot_state = "cleared"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_15" unique_id=1535341888]
-
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_15" unique_id=1792151776]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_15/Visual" unique_id=2089374672]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_rbgwc")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_15" unique_id=1322584108]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 
 [node name="farm_socket_plot_16" type="Node3D" parent="Plots" unique_id=1296106727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 2.5)
@@ -7165,56 +6666,36 @@ metadata/plot_state = "cleared"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_16" unique_id=1191879309]
 
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_16" unique_id=975215026]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_16/Visual" unique_id=825051577]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_gu8sb")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_16" unique_id=299903295]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
 [node name="farm_socket_plot_17" type="Node3D" parent="Plots" unique_id=1096017040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 2.5)
 metadata/plot_state = "cleared"
 
 [node name="Marker" type="Marker3D" parent="Plots/farm_socket_plot_17" unique_id=767961873]
 
-[node name="Visual" type="Node3D" parent="Plots/farm_socket_plot_17" unique_id=1688146313]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Pad" type="MeshInstance3D" parent="Plots/farm_socket_plot_17/Visual" unique_id=78217960]
-cast_shadow = 0
-mesh = SubResource("BoxMesh_cxhac")
-
-[node name="Debris" type="Node3D" parent="Plots/farm_socket_plot_17" unique_id=1883889851]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
 [node name="PlotSelector" type="MeshInstance3D" parent="." unique_id=1987190998]
 visible = false
 cast_shadow = 0
-mesh = SubResource("PlaneMesh_o7qis")
+mesh = SubResource("PlaneMesh_o67rj")
 
-[node name="EdgeN" type="MeshInstance3D" parent="PlotSelector" unique_id=417055612]
+[node name="EdgeN" type="MeshInstance3D" parent="PlotSelector" unique_id=2060313124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.4675)
 cast_shadow = 0
-mesh = SubResource("BoxMesh_6q0in")
+mesh = SubResource("BoxMesh_1g5ot")
 
-[node name="EdgeS" type="MeshInstance3D" parent="PlotSelector" unique_id=1477504429]
+[node name="EdgeS" type="MeshInstance3D" parent="PlotSelector" unique_id=973147679]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.4675)
 cast_shadow = 0
-mesh = SubResource("BoxMesh_x54pg")
+mesh = SubResource("BoxMesh_mtpf1")
 
-[node name="EdgeW" type="MeshInstance3D" parent="PlotSelector" unique_id=319635683]
+[node name="EdgeW" type="MeshInstance3D" parent="PlotSelector" unique_id=1323720182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4675, 0.02, 0)
 cast_shadow = 0
-mesh = SubResource("BoxMesh_vi8la")
+mesh = SubResource("BoxMesh_ti04g")
 
-[node name="EdgeE" type="MeshInstance3D" parent="PlotSelector" unique_id=1502429052]
+[node name="EdgeE" type="MeshInstance3D" parent="PlotSelector" unique_id=1275576738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4675, 0.02, 0)
 cast_shadow = 0
-mesh = SubResource("BoxMesh_bb52c")
+mesh = SubResource("BoxMesh_vlgs8")
 
 [node name="Cabin" type="Node3D" parent="." unique_id=1685442456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -6)
@@ -7268,79 +6749,6 @@ text = "→ 城镇"
 font_size = 48
 outline_size = 8
 
-[node name="Decor" type="Node3D" parent="." unique_id=502680297]
-
-[node name="TreeA" type="Node3D" parent="Decor" unique_id=362730278]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -1.5)
-
-[node name="glb" type="Node3D" parent="Decor/TreeA" unique_id=2012417702 instance=ExtResource("10_vlgs8")]
-
-[node name="farm_col_treea" type="StaticBody3D" parent="Decor/TreeA" unique_id=1478016282]
-
-[node name="@CollisionShape3D@4" type="CollisionShape3D" parent="Decor/TreeA/farm_col_treea" unique_id=1360497810]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
-shape = SubResource("BoxShape3D_lfccx")
-
-[node name="TreeB" type="Node3D" parent="Decor" unique_id=862020363]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 7)
-
-[node name="glb" type="Node3D" parent="Decor/TreeB" unique_id=201200824 instance=ExtResource("11_67qgf")]
-
-[node name="farm_col_treeb" type="StaticBody3D" parent="Decor/TreeB" unique_id=730184031]
-
-[node name="@CollisionShape3D@5" type="CollisionShape3D" parent="Decor/TreeB/farm_col_treeb" unique_id=114626706]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
-shape = SubResource("BoxShape3D_lt16o")
-
-[node name="TreeC" type="Node3D" parent="Decor" unique_id=115201971]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 6.5)
-
-[node name="glb" type="Node3D" parent="Decor/TreeC" unique_id=522769496 instance=ExtResource("12_txq2q")]
-
-[node name="farm_col_treec" type="StaticBody3D" parent="Decor/TreeC" unique_id=87263715]
-
-[node name="@CollisionShape3D@6" type="CollisionShape3D" parent="Decor/TreeC/farm_col_treec" unique_id=619350555]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
-shape = SubResource("BoxShape3D_bpiie")
-
-[node name="TreeD" type="Node3D" parent="Decor" unique_id=391170189]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -1.5)
-
-[node name="glb" type="Node3D" parent="Decor/TreeD" unique_id=241112514 instance=ExtResource("10_vlgs8")]
-
-[node name="farm_col_treed" type="StaticBody3D" parent="Decor/TreeD" unique_id=522501429]
-
-[node name="@CollisionShape3D@7" type="CollisionShape3D" parent="Decor/TreeD/farm_col_treed" unique_id=97403691]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
-shape = SubResource("BoxShape3D_qp5ba")
-
-[node name="TreeE" type="Node3D" parent="Decor" unique_id=547939932]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 9)
-
-[node name="glb" type="Node3D" parent="Decor/TreeE" unique_id=916486371 instance=ExtResource("11_67qgf")]
-
-[node name="farm_col_treee" type="StaticBody3D" parent="Decor/TreeE" unique_id=1679459821]
-
-[node name="@CollisionShape3D@8" type="CollisionShape3D" parent="Decor/TreeE/farm_col_treee" unique_id=870679417]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
-shape = SubResource("BoxShape3D_ima15")
-
-[node name="TreeF" type="Node3D" parent="Decor" unique_id=206260632]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 8)
-
-[node name="glb" type="Node3D" parent="Decor/TreeF" unique_id=1105809081 instance=ExtResource("12_txq2q")]
-
-[node name="farm_col_treef" type="StaticBody3D" parent="Decor/TreeF" unique_id=1106518250]
-
-[node name="@CollisionShape3D@9" type="CollisionShape3D" parent="Decor/TreeF/farm_col_treef" unique_id=749568424]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
-shape = SubResource("BoxShape3D_j4ds7")
-
-[node name="Stump" type="Node3D" parent="Decor" unique_id=142398939]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 0.8)
-
-[node name="glb" type="Node3D" parent="Decor/Stump" unique_id=639920340 instance=ExtResource("13_0q2i1")]
-
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1166246308 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 4)
 script = ExtResource("14_c51wh")
@@ -7358,1323 +6766,3 @@ script = ExtResource("18_hhofp")
 layer = 15
 visible = false
 script = ExtResource("20_48r6r")
-
-[node name="PathCabin" type="Node3D" parent="." unique_id=906596251]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0, -9.5)
-
-[node name="glb" type="Node3D" parent="PathCabin" unique_id=528892719 instance=ExtResource("22_rs80e")]
-
-[node name="Fences" type="Node3D" parent="." unique_id=1748868244]
-
-[node name="fence_cabin_west_0" type="Node3D" parent="Fences" unique_id=1774979412]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.65, 0, -9)
-
-[node name="glb" type="Node3D" parent="Fences/fence_cabin_west_0" unique_id=1410285654 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_cabin_west_0" unique_id=461464239]
-
-[node name="@CollisionShape3D@2" type="CollisionShape3D" parent="Fences/fence_cabin_west_0/farm_col_fence" unique_id=949750412]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_wc4bq")
-
-[node name="fence_cabin_west_1" type="Node3D" parent="Fences" unique_id=1610019498]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.65, 0, -7.5)
-
-[node name="glb" type="Node3D" parent="Fences/fence_cabin_west_1" unique_id=630756124 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_cabin_west_1" unique_id=508369509]
-
-[node name="@CollisionShape3D@3" type="CollisionShape3D" parent="Fences/fence_cabin_west_1/farm_col_fence" unique_id=839090227]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_lfpvn")
-
-[node name="fence_cabin_west_2" type="Node3D" parent="Fences" unique_id=1654763046]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.65, 0, -6)
-
-[node name="glb" type="Node3D" parent="Fences/fence_cabin_west_2" unique_id=286350086 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_cabin_west_2" unique_id=486781816]
-
-[node name="@CollisionShape3D@4" type="CollisionShape3D" parent="Fences/fence_cabin_west_2/farm_col_fence" unique_id=1470340879]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_jb301")
-
-[node name="fence_cabin_west_3" type="Node3D" parent="Fences" unique_id=1834486863]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.65, 0, -4.5)
-
-[node name="glb" type="Node3D" parent="Fences/fence_cabin_west_3" unique_id=1746907358 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_cabin_west_3" unique_id=176479992]
-
-[node name="@CollisionShape3D@5" type="CollisionShape3D" parent="Fences/fence_cabin_west_3/farm_col_fence" unique_id=1192986986]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_bp6iu")
-
-[node name="fence_cabin_south_0" type="Node3D" parent="Fences" unique_id=1813162209]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.65, 0, -9)
-
-[node name="glb" type="Node3D" parent="Fences/fence_cabin_south_0" unique_id=1819228320 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_cabin_south_0" unique_id=476865334]
-
-[node name="@CollisionShape3D@6" type="CollisionShape3D" parent="Fences/fence_cabin_south_0/farm_col_fence" unique_id=471922171]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_4tnfy")
-
-[node name="fence_cabin_south_1" type="Node3D" parent="Fences" unique_id=515658219]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.15, 0, -9)
-
-[node name="glb" type="Node3D" parent="Fences/fence_cabin_south_1" unique_id=1705392592 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_cabin_south_1" unique_id=965522806]
-
-[node name="@CollisionShape3D@7" type="CollisionShape3D" parent="Fences/fence_cabin_south_1/farm_col_fence" unique_id=37914121]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_hgtd1")
-
-[node name="fence_cabin_south_2" type="Node3D" parent="Fences" unique_id=1065614900]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.65, 0, -9)
-
-[node name="glb" type="Node3D" parent="Fences/fence_cabin_south_2" unique_id=1007464664 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_cabin_south_2" unique_id=1958681344]
-
-[node name="@CollisionShape3D@8" type="CollisionShape3D" parent="Fences/fence_cabin_south_2/farm_col_fence" unique_id=1062021874]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_nntjv")
-
-[node name="fence_cabin_south_3" type="Node3D" parent="Fences" unique_id=1713578117]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 0, -9)
-
-[node name="glb" type="Node3D" parent="Fences/fence_cabin_south_3" unique_id=733951563 instance=ExtResource("24_uwfwu")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_cabin_south_3" unique_id=745923089]
-
-[node name="@CollisionShape3D@9" type="CollisionShape3D" parent="Fences/fence_cabin_south_3/farm_col_fence" unique_id=779204239]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0)
-shape = SubResource("BoxShape3D_6newt")
-
-[node name="fence_cabin_east_0" type="Node3D" parent="Fences" unique_id=1570994251]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.15, 0, -9)
-
-[node name="glb" type="Node3D" parent="Fences/fence_cabin_east_0" unique_id=1590859249 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_cabin_east_0" unique_id=78509342]
-
-[node name="@CollisionShape3D@10" type="CollisionShape3D" parent="Fences/fence_cabin_east_0/farm_col_fence" unique_id=861041252]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_3rj21")
-
-[node name="fence_cabin_east_1" type="Node3D" parent="Fences" unique_id=1509184516]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.15, 0, -7.5)
-
-[node name="glb" type="Node3D" parent="Fences/fence_cabin_east_1" unique_id=1505464050 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_cabin_east_1" unique_id=1210799747]
-
-[node name="@CollisionShape3D@11" type="CollisionShape3D" parent="Fences/fence_cabin_east_1/farm_col_fence" unique_id=833484613]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_8b3rp")
-
-[node name="fence_cabin_east_2" type="Node3D" parent="Fences" unique_id=998993954]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.15, 0, -6)
-
-[node name="glb" type="Node3D" parent="Fences/fence_cabin_east_2" unique_id=807044797 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_cabin_east_2" unique_id=1512571071]
-
-[node name="@CollisionShape3D@12" type="CollisionShape3D" parent="Fences/fence_cabin_east_2/farm_col_fence" unique_id=991607413]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_42ike")
-
-[node name="fence_cabin_east_3" type="Node3D" parent="Fences" unique_id=2075100605]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.15, 0, -4.5)
-
-[node name="glb" type="Node3D" parent="Fences/fence_cabin_east_3" unique_id=1124328784 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_cabin_east_3" unique_id=1772860016]
-
-[node name="@CollisionShape3D@13" type="CollisionShape3D" parent="Fences/fence_cabin_east_3/farm_col_fence" unique_id=285707325]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_mgwp7")
-
-[node name="fence_cabin_front_l_0" type="Node3D" parent="Fences" unique_id=980152535]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.65, 0, -3)
-
-[node name="glb" type="Node3D" parent="Fences/fence_cabin_front_l_0" unique_id=638617692 instance=ExtResource("24_uwfwu")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_cabin_front_l_0" unique_id=480818816]
-
-[node name="@CollisionShape3D@14" type="CollisionShape3D" parent="Fences/fence_cabin_front_l_0/farm_col_fence" unique_id=307697294]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0)
-shape = SubResource("BoxShape3D_sy3ok")
-
-[node name="fence_cabin_front_r_0" type="Node3D" parent="Fences" unique_id=1274984324]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 0, -3)
-
-[node name="glb" type="Node3D" parent="Fences/fence_cabin_front_r_0" unique_id=84587082 instance=ExtResource("24_uwfwu")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_cabin_front_r_0" unique_id=124429235]
-
-[node name="@CollisionShape3D@15" type="CollisionShape3D" parent="Fences/fence_cabin_front_r_0/farm_col_fence" unique_id=259916292]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0)
-shape = SubResource("BoxShape3D_leerp")
-
-[node name="fence_road_west_0" type="Node3D" parent="Fences" unique_id=326529281]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.7, 0, 3.4)
-
-[node name="glb" type="Node3D" parent="Fences/fence_road_west_0" unique_id=1071991537 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_road_west_0" unique_id=1972770583]
-
-[node name="@CollisionShape3D@16" type="CollisionShape3D" parent="Fences/fence_road_west_0/farm_col_fence" unique_id=1362131371]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_g5ub8")
-
-[node name="fence_road_west_1" type="Node3D" parent="Fences" unique_id=779286169]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.7, 0, 4.9)
-
-[node name="glb" type="Node3D" parent="Fences/fence_road_west_1" unique_id=1665296975 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_road_west_1" unique_id=1280064873]
-
-[node name="@CollisionShape3D@17" type="CollisionShape3D" parent="Fences/fence_road_west_1/farm_col_fence" unique_id=748017290]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_tlu2b")
-
-[node name="fence_road_west_2" type="Node3D" parent="Fences" unique_id=1986367503]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.7, 0, 6.4)
-
-[node name="glb" type="Node3D" parent="Fences/fence_road_west_2" unique_id=637023660 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_road_west_2" unique_id=126724981]
-
-[node name="@CollisionShape3D@18" type="CollisionShape3D" parent="Fences/fence_road_west_2/farm_col_fence" unique_id=25582732]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_sq2dq")
-
-[node name="fence_road_west_3" type="Node3D" parent="Fences" unique_id=1320141553]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.7, 0, 7.9)
-
-[node name="glb" type="Node3D" parent="Fences/fence_road_west_3" unique_id=1128641411 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_road_west_3" unique_id=392131788]
-
-[node name="@CollisionShape3D@19" type="CollisionShape3D" parent="Fences/fence_road_west_3/farm_col_fence" unique_id=405699846]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_o4ora")
-
-[node name="fence_road_east_0" type="Node3D" parent="Fences" unique_id=800131495]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.3, 0, 3.4)
-
-[node name="glb" type="Node3D" parent="Fences/fence_road_east_0" unique_id=2077308441 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_road_east_0" unique_id=428607915]
-
-[node name="@CollisionShape3D@20" type="CollisionShape3D" parent="Fences/fence_road_east_0/farm_col_fence" unique_id=675746040]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_sconj")
-
-[node name="fence_road_east_1" type="Node3D" parent="Fences" unique_id=393303979]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.3, 0, 4.9)
-
-[node name="glb" type="Node3D" parent="Fences/fence_road_east_1" unique_id=491368820 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_road_east_1" unique_id=2074894461]
-
-[node name="@CollisionShape3D@21" type="CollisionShape3D" parent="Fences/fence_road_east_1/farm_col_fence" unique_id=1412005115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_127he")
-
-[node name="fence_road_east_2" type="Node3D" parent="Fences" unique_id=1044561214]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.3, 0, 6.4)
-
-[node name="glb" type="Node3D" parent="Fences/fence_road_east_2" unique_id=869687634 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_road_east_2" unique_id=45325796]
-
-[node name="@CollisionShape3D@22" type="CollisionShape3D" parent="Fences/fence_road_east_2/farm_col_fence" unique_id=2140428794]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_teep4")
-
-[node name="fence_road_east_3" type="Node3D" parent="Fences" unique_id=352765156]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.3, 0, 7.9)
-
-[node name="glb" type="Node3D" parent="Fences/fence_road_east_3" unique_id=1017056402 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_road_east_3" unique_id=50366744]
-
-[node name="@CollisionShape3D@23" type="CollisionShape3D" parent="Fences/fence_road_east_3/farm_col_fence" unique_id=1504360280]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_apsp5")
-
-[node name="fence_plot_north_w_0" type="Node3D" parent="Fences" unique_id=1546144719]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 3.4)
-
-[node name="glb" type="Node3D" parent="Fences/fence_plot_north_w_0" unique_id=1150519078 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_plot_north_w_0" unique_id=430704432]
-
-[node name="@CollisionShape3D@24" type="CollisionShape3D" parent="Fences/fence_plot_north_w_0/farm_col_fence" unique_id=538078968]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_gat1p")
-
-[node name="fence_plot_north_e_0" type="Node3D" parent="Fences" unique_id=72471126]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, 3.4)
-
-[node name="glb" type="Node3D" parent="Fences/fence_plot_north_e_0" unique_id=1251600322 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_plot_north_e_0" unique_id=268659056]
-
-[node name="@CollisionShape3D@25" type="CollisionShape3D" parent="Fences/fence_plot_north_e_0/farm_col_fence" unique_id=1405129111]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_hjl6e")
-
-[node name="fence_plot_east_0" type="Node3D" parent="Fences" unique_id=1941505013]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.25, 0, 0.15)
-
-[node name="glb" type="Node3D" parent="Fences/fence_plot_east_0" unique_id=682156518 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_plot_east_0" unique_id=1265827108]
-
-[node name="@CollisionShape3D@26" type="CollisionShape3D" parent="Fences/fence_plot_east_0/farm_col_fence" unique_id=180873393]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_ked3f")
-
-[node name="fence_plot_east_1" type="Node3D" parent="Fences" unique_id=1937778684]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.25, 0, 1.65)
-
-[node name="glb" type="Node3D" parent="Fences/fence_plot_east_1" unique_id=947127001 instance=ExtResource("23_63404")]
-
-[node name="farm_col_fence" type="StaticBody3D" parent="Fences/fence_plot_east_1" unique_id=92711218]
-
-[node name="@CollisionShape3D@27" type="CollisionShape3D" parent="Fences/fence_plot_east_1/farm_col_fence" unique_id=652864330]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0)
-shape = SubResource("BoxShape3D_4ao7h")
-
-[node name="LookPolish" type="Node3D" parent="." unique_id=706404752]
-
-[node name="tree_distant_0_a" type="Node3D" parent="LookPolish" unique_id=1359169166]
-transform = Transform3D(1.1276312, 0, 0.41042417, 0, 1.2, 0, -0.41042417, 0, 1.1276312, -16.5, 0, -9)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_0_a" unique_id=1760121553 instance=ExtResource("10_vlgs8")]
-
-[node name="tree_distant_1_c" type="Node3D" parent="LookPolish" unique_id=1929372879]
-transform = Transform3D(0.9093266, 0, -0.525, 0, 1.05, 0, 0.525, 0, 0.9093266, -18, 0, 2.5)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_1_c" unique_id=393406399 instance=ExtResource("12_txq2q")]
-
-[node name="tree_distant_2_b" type="Node3D" parent="LookPolish" unique_id=564832704]
-transform = Transform3D(0.6596129, 0, 0.9420248, 0, 1.15, 0, -0.9420248, 0, 0.6596129, -15.5, 0, 12)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_2_b" unique_id=262259943 instance=ExtResource("11_67qgf")]
-
-[node name="tree_distant_3_a" type="Node3D" parent="LookPolish" unique_id=1366131023]
-transform = Transform3D(1.0635924, 0, 0.18754004, 0, 1.08, 0, -0.18754004, 0, 1.0635924, -8.5, 0, 16.5)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_3_a" unique_id=2081915487 instance=ExtResource("10_vlgs8")]
-
-[node name="tree_distant_4_c" type="Node3D" parent="LookPolish" unique_id=1171500785]
-transform = Transform3D(0.9039324, 0, -0.7584893, 0, 1.18, 0, 0.7584893, 0, 0.9039324, 10.5, 0, 17)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_4_c" unique_id=1752712418 instance=ExtResource("12_txq2q")]
-
-[node name="tree_distant_5_b" type="Node3D" parent="LookPolish" unique_id=1055046520]
-transform = Transform3D(0.9969385, 0, 0.4648801, 0, 1.1, 0, -0.4648801, 0, 0.9969385, 18.5, 0, 11)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_5_b" unique_id=1120958680 instance=ExtResource("11_67qgf")]
-
-[node name="tree_distant_6_a" type="Node3D" parent="LookPolish" unique_id=789920494]
-transform = Transform3D(1.1784295, 0, -0.31575924, 0, 1.22, 0, 0.31575924, 0, 1.1784295, 20, 0, 1)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_6_a" unique_id=1919675355 instance=ExtResource("10_vlgs8")]
-
-[node name="tree_distant_7_c" type="Node3D" parent="LookPolish" unique_id=219573451]
-transform = Transform3D(0.75072354, 0, 0.6299318, 0, 0.98, 0, -0.6299318, 0, 0.75072354, 19, 0, -9.5)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_7_c" unique_id=1101081348 instance=ExtResource("12_txq2q")]
-
-[node name="tree_distant_8_b" type="Node3D" parent="LookPolish" unique_id=1225801337]
-transform = Transform3D(1.0150647, 0, -0.47333246, 0, 1.12, 0, 0.47333246, 0, 1.0150647, 11, 0, -14)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_8_b" unique_id=865202134 instance=ExtResource("11_67qgf")]
-
-[node name="tree_distant_9_a" type="Node3D" parent="LookPolish" unique_id=2118562566]
-transform = Transform3D(1.1456239, 0, 0.10022909, 0, 1.15, 0, -0.10022909, 0, 1.1456239, 0.5, 0, -15.5)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_9_a" unique_id=1077237431 instance=ExtResource("10_vlgs8")]
-
-[node name="tree_distant_10_c" type="Node3D" parent="LookPolish" unique_id=912993545]
-transform = Transform3D(0.35912114, 0, 0.9866772, 0, 1.05, 0, -0.9866772, 0, 0.35912114, -10, 0, -14)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_10_c" unique_id=1476713589 instance=ExtResource("12_txq2q")]
-
-[node name="tree_distant_11_b" type="Node3D" parent="LookPolish" unique_id=727031738]
-transform = Transform3D(0.8886518, 0, 0.23811352, 0, 0.92, 0, -0.23811352, 0, 0.8886518, 22.5, 0, -3)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_11_b" unique_id=2006636562 instance=ExtResource("11_67qgf")]
-
-[node name="tree_distant_12_a" type="Node3D" parent="LookPolish" unique_id=1665372093]
-transform = Transform3D(0.7070664, 0, -0.8426489, 0, 1.1, 0, 0.8426489, 0, 0.7070664, -20, 0, -3.5)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_12_a" unique_id=1866769430 instance=ExtResource("10_vlgs8")]
-
-[node name="tree_distant_13_c" type="Node3D" parent="LookPolish" unique_id=1537120509]
-transform = Transform3D(0.8227241, 0, 0.475, 0, 0.95, 0, -0.475, 0, 0.8227241, 6, 0, 18.5)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_13_c" unique_id=1814888234 instance=ExtResource("12_txq2q")]
-
-[node name="tree_distant_14_b" type="Node3D" parent="LookPolish" unique_id=1380690311]
-transform = Transform3D(1.0563995, 0, 0.22454464, 0, 1.08, 0, -0.22454464, 0, 1.0563995, -14, 0, -16)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_14_b" unique_id=1112057515 instance=ExtResource("11_67qgf")]
-
-[node name="tree_distant_15_a" type="Node3D" parent="LookPolish" unique_id=689135051]
-transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, 16.5, 0, 16)
-
-[node name="glb" type="Node3D" parent="LookPolish/tree_distant_15_a" unique_id=1703073058 instance=ExtResource("10_vlgs8")]
-
-[node name="lilypad_0" type="Node3D" parent="LookPolish" unique_id=215307499]
-transform = Transform3D(1.1388083, 0, 0.16004907, 0, 1.15, 0, -0.16004907, 0, 1.1388083, 11, 0.11, 5.02)
-
-[node name="glb" type="Node3D" parent="LookPolish/lilypad_0" unique_id=1308405760 instance=ExtResource("25_dbu0n")]
-
-[node name="lilypad_1" type="Node3D" parent="LookPolish" unique_id=883066344]
-transform = Transform3D(0.68943995, 0, 0.5785088, 0, 0.9, 0, -0.5785088, 0, 0.68943995, 12.12, 0.11, 4.12)
-
-[node name="glb" type="Node3D" parent="LookPolish/lilypad_1" unique_id=574293024 instance=ExtResource("25_dbu0n")]
-
-[node name="lilypad_2" type="Node3D" parent="LookPolish" unique_id=628875559]
-transform = Transform3D(1.2977033, 0, 0.37211043, 0, 1.35, 0, -0.37211043, 0, 1.2977033, 11.68, 0.11, 5.38)
-
-[node name="glb" type="Node3D" parent="LookPolish/lilypad_2" unique_id=1506438820 instance=ExtResource("25_dbu0n")]
-
-[node name="lilypad_3" type="Node3D" parent="LookPolish" unique_id=2034456236]
-transform = Transform3D(0.37622216, 0, 1.0336618, 0, 1.1, 0, -1.0336618, 0, 0.37622216, 10.84, 0.11, 3.88)
-
-[node name="glb" type="Node3D" parent="LookPolish/lilypad_3" unique_id=1901550933 instance=ExtResource("26_ykr6j")]
-
-[node name="lilypad_4" type="Node3D" parent="LookPolish" unique_id=1615857195]
-transform = Transform3D(-0.53013116, 0, 1.4565235, 0, 1.55, 0, -1.4565235, 0, -0.53013116, 11.92, 0.11, 4.66)
-
-[node name="glb" type="Node3D" parent="LookPolish/lilypad_4" unique_id=1256895365 instance=ExtResource("25_dbu0n")]
-
-[node name="lilypad_5" type="Node3D" parent="LookPolish" unique_id=2011605247]
-transform = Transform3D(-0.7987387, 0, -0.29071712, 0, 0.85, 0, 0.29071712, 0, -0.7987387, 11.32, 0.11, 4.2799997)
-
-[node name="glb" type="Node3D" parent="LookPolish/lilypad_5" unique_id=742531715 instance=ExtResource("26_ykr6j")]
-
-[node name="lilypad_6" type="Node3D" parent="LookPolish" unique_id=1500283046]
-transform = Transform3D(0.9516231, 0, 0.44374916, 0, 1.05, 0, -0.44374916, 0, 0.9516231, 12.32, 0.11, 4.92)
-
-[node name="glb" type="Node3D" parent="LookPolish/lilypad_6" unique_id=1568027525 instance=ExtResource("26_ykr6j")]
-
-[node name="lilypad_7" type="Node3D" parent="LookPolish" unique_id=137235535]
-transform = Transform3D(0.026174622, 0, 0.74954313, 0, 0.75, 0, -0.74954313, 0, 0.026174622, 11.18, 0.11, 4.68)
-
-[node name="glb" type="Node3D" parent="LookPolish/lilypad_7" unique_id=650728545 instance=ExtResource("25_dbu0n")]
-
-[node name="lilypad_8" type="Node3D" parent="LookPolish" unique_id=1296256408]
-transform = Transform3D(-0.892708, 0, 0.3249192, 0, 0.95, 0, -0.3249192, 0, -0.892708, 11.78, 0.11, 3.68)
-
-[node name="glb" type="Node3D" parent="LookPolish/lilypad_8" unique_id=382483059 instance=ExtResource("26_ykr6j")]
-
-[node name="lilypad_9" type="Node3D" parent="LookPolish" unique_id=44890153]
-transform = Transform3D(0.3856726, 0, 0.45962667, 0, 0.6, 0, -0.45962667, 0, 0.3856726, 11.58, 0.11, 4.82)
-
-[node name="glb" type="Node3D" parent="LookPolish/lilypad_9" unique_id=141992181 instance=ExtResource("26_ykr6j")]
-
-[node name="lilypad_10" type="Node3D" parent="LookPolish" unique_id=857178100]
-transform = Transform3D(-0.51423013, 0, 0.6128356, 0, 0.8, 0, -0.6128356, 0, -0.51423013, 10.72, 0.11, 4.7799997)
-
-[node name="glb" type="Node3D" parent="LookPolish/lilypad_10" unique_id=2030273947 instance=ExtResource("25_dbu0n")]
-
-[node name="lilypad_11" type="Node3D" parent="LookPolish" unique_id=1446410343]
-transform = Transform3D(0.34999993, 0, -0.6062178, 0, 0.7, 0, 0.6062178, 0, 0.34999993, 11.98, 0.11, 5.1800003)
-
-[node name="glb" type="Node3D" parent="LookPolish/lilypad_11" unique_id=320308415 instance=ExtResource("26_ykr6j")]
-
-[node name="lilypad_12" type="Node3D" parent="LookPolish" unique_id=716842318]
-transform = Transform3D(-0.47631398, 0, -0.27499998, 0, 0.55, 0, 0.27499998, 0, -0.47631398, 11.6, 0.11, 4)
-
-[node name="glb" type="Node3D" parent="LookPolish/lilypad_12" unique_id=1279347005 instance=ExtResource("25_dbu0n")]
-
-[node name="lilypad_13" type="Node3D" parent="LookPolish" unique_id=941080602]
-transform = Transform3D(-0.056651246, 0, 0.64752656, 0, 0.65, 0, -0.64752656, 0, -0.056651246, 11.1, 0.11, 5.2)
-
-[node name="glb" type="Node3D" parent="LookPolish/lilypad_13" unique_id=171504293 instance=ExtResource("26_ykr6j")]
-
-[node name="rock_cabin_0" type="Node3D" parent="LookPolish" unique_id=1117664308]
-transform = Transform3D(0.8370866, 0, 0.14760095, 0, 0.85, 0, -0.14760095, 0, 0.8370866, -6.2, 0, -3.7)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_cabin_0" unique_id=1443278980 instance=ExtResource("27_opae2")]
-
-[node name="rock_cabin_1" type="Node3D" parent="LookPolish" unique_id=820395813]
-transform = Transform3D(0.71242136, 0, 0.59779245, 0, 0.93, 0, -0.59779245, 0, 0.71242136, -6.4, 0, -5.3)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_cabin_1" unique_id=1186858366 instance=ExtResource("28_yufid")]
-
-[node name="rock_cabin_2" type="Node3D" parent="LookPolish" unique_id=111196822]
-transform = Transform3D(0.9490895, 0, -0.34544033, 0, 1.01, 0, 0.34544033, 0, 0.9490895, -6.1, 0, -7.1)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_cabin_2" unique_id=67847088 instance=ExtResource("27_opae2")]
-
-[node name="rock_cabin_3" type="Node3D" parent="LookPolish" unique_id=694747276]
-transform = Transform3D(0.82103693, 0, 0.2199962, 0, 0.85, 0, -0.2199962, 0, 0.82103693, -1.85, 0, -3.5)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_cabin_3" unique_id=1391958566 instance=ExtResource("28_yufid")]
-
-[node name="rock_cabin_4" type="Node3D" parent="LookPolish" unique_id=2092071470]
-transform = Transform3D(0.5334261, 0, 0.76181144, 0, 0.93, 0, -0.76181144, 0, 0.5334261, -1.65, 0, -5.1)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_cabin_4" unique_id=518848084 instance=ExtResource("27_opae2")]
-
-[node name="rock_cabin_5" type="Node3D" parent="LookPolish" unique_id=93774800]
-transform = Transform3D(0.87468565, 0, -0.505, 0, 1.01, 0, 0.505, 0, 0.87468565, -1.8, 0, -7.7)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_cabin_5" unique_id=634963285 instance=ExtResource("28_yufid")]
-
-[node name="rock_cabin_6" type="Node3D" parent="LookPolish" unique_id=1486163438]
-transform = Transform3D(0.8467655, 0, 0.07408238, 0, 0.85, 0, -0.07408238, 0, 0.8467655, -5.6, 0, -8.4)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_cabin_6" unique_id=1017976321 instance=ExtResource("27_opae2")]
-
-[node name="rock_cabin_7" type="Node3D" parent="LookPolish" unique_id=454398785]
-transform = Transform3D(0.31807876, 0, 0.8739141, 0, 0.93, 0, -0.8739141, 0, 0.31807876, -2.8, 0, -8.5)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_cabin_7" unique_id=438399182 instance=ExtResource("28_yufid")]
-
-[node name="rock_pond_0" type="Node3D" parent="LookPolish" unique_id=2069146033]
-transform = Transform3D(0.9866772, 0, 0.3591211, 0, 1.05, 0, -0.3591211, 0, 0.9866772, 9.35, 0, 2.35)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_pond_0" unique_id=1065617053 instance=ExtResource("28_yufid")]
-
-[node name="rock_pond_1" type="Node3D" parent="LookPolish" unique_id=1246078406]
-transform = Transform3D(0.91762954, 0, -0.24587809, 0, 0.95, 0, 0.24587809, 0, 0.91762954, 9.3, 0, 6.25)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_pond_1" unique_id=1280836342 instance=ExtResource("27_opae2")]
-
-[node name="rock_pond_2" type="Node3D" parent="LookPolish" unique_id=1858621617]
-transform = Transform3D(0.8809511, 0, 0.7392057, 0, 1.15, 0, -0.7392057, 0, 0.8809511, 13.55, 0, 2.15)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_pond_2" unique_id=164203433 instance=ExtResource("28_yufid")]
-
-[node name="rock_pond_3" type="Node3D" parent="LookPolish" unique_id=747869800]
-transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, 13.6, 0, 6.45)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_pond_3" unique_id=1605084711 instance=ExtResource("27_opae2")]
-
-[node name="rock_pond_4" type="Node3D" parent="LookPolish" unique_id=519739341]
-transform = Transform3D(0.27361614, 0, 0.7517541, 0, 0.8, 0, -0.7517541, 0, 0.27361614, 12.8, 0, 1.85)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_pond_4" unique_id=1383914061 instance=ExtResource("28_yufid")]
-
-[node name="rock_pond_5" type="Node3D" parent="LookPolish" unique_id=852848388]
-transform = Transform3D(0.63441545, 0, -0.29583278, 0, 0.7, 0, 0.29583278, 0, 0.63441545, 11.2, 0, 1.8)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_pond_5" unique_id=1162874348 instance=ExtResource("27_opae2")]
-
-[node name="rock_pond_6" type="Node3D" parent="LookPolish" unique_id=855755008]
-transform = Transform3D(1.0759624, 0, 0.22870287, 0, 1.1, 0, -0.22870287, 0, 1.0759624, 13.85, 0, 4.8)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_pond_6" unique_id=2143373155 instance=ExtResource("28_yufid")]
-
-[node name="rock_pond_7" type="Node3D" parent="LookPolish" unique_id=1560400225]
-transform = Transform3D(0.48754, 0, 0.6962793, 0, 0.85, 0, -0.6962793, 0, 0.48754, 12.4, 0, 6.7)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_pond_7" unique_id=2000030894 instance=ExtResource("27_opae2")]
-
-[node name="rock_pond_8" type="Node3D" parent="LookPolish" unique_id=1370012832]
-transform = Transform3D(0.57453334, 0, -0.48209068, 0, 0.75, 0, 0.48209068, 0, 0.57453334, 10.55, 0, 6.45)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_pond_8" unique_id=98066006 instance=ExtResource("28_yufid")]
-
-[node name="rock_pond_9" type="Node3D" parent="LookPolish" unique_id=283382008]
-transform = Transform3D(0.031409547, 0, 0.89945173, 0, 0.9, 0, -0.89945173, 0, 0.031409547, 13.2, 0, 3.15)
-
-[node name="glb" type="Node3D" parent="LookPolish/rock_pond_9" unique_id=1686949489 instance=ExtResource("27_opae2")]
-
-[node name="reed_0" type="Node3D" parent="LookPolish" unique_id=417512645]
-transform = Transform3D(1.0340481, 0, 0.18233058, 0, 1.05, 0, -0.18233058, 0, 1.0340481, 10.45, 0, 2.65)
-
-[node name="glb" type="Node3D" parent="LookPolish/reed_0" unique_id=315275259 instance=ExtResource("29_0d75t")]
-
-[node name="reed_1" type="Node3D" parent="LookPolish" unique_id=592827074]
-transform = Transform3D(0.892708, 0, -0.3249191, 0, 0.95, 0, 0.3249191, 0, 0.892708, 10.35, 0, 6.35)
-
-[node name="glb" type="Node3D" parent="LookPolish/reed_1" unique_id=781500502 instance=ExtResource("29_0d75t")]
-
-[node name="reed_2" type="Node3D" parent="LookPolish" unique_id=956075021]
-transform = Transform3D(0.8809511, 0, 0.7392057, 0, 1.15, 0, -0.7392057, 0, 0.8809511, 12.85, 0, 1.95)
-
-[node name="glb" type="Node3D" parent="LookPolish/reed_2" unique_id=1600371661 instance=ExtResource("29_0d75t")]
-
-[node name="reed_3" type="Node3D" parent="LookPolish" unique_id=1116311528]
-transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, 13.35, 0, 6.55)
-
-[node name="glb" type="Node3D" parent="LookPolish/reed_3" unique_id=215452507 instance=ExtResource("29_0d75t")]
-
-[node name="reed_4" type="Node3D" parent="LookPolish" unique_id=778220965]
-transform = Transform3D(0.29071712, 0, 0.7987387, 0, 0.85, 0, -0.7987387, 0, 0.29071712, 11.95, 0, 1.75)
-
-[node name="glb" type="Node3D" parent="LookPolish/reed_4" unique_id=956447318 instance=ExtResource("29_0d75t")]
-
-[node name="reed_5" type="Node3D" parent="LookPolish" unique_id=708332456]
-transform = Transform3D(1.0625184, 0, -0.28470096, 0, 1.1, 0, 0.28470096, 0, 1.0625184, 12.25, 0, 6.8)
-
-[node name="glb" type="Node3D" parent="LookPolish/reed_5" unique_id=1078358264 instance=ExtResource("29_0d75t")]
-
-[node name="reed_6" type="Node3D" parent="LookPolish" unique_id=713805372]
-transform = Transform3D(1.0875694, 0, 0.50714195, 0, 1.2, 0, -0.50714195, 0, 1.0875694, 13.75, 0, 4.85)
-
-[node name="glb" type="Node3D" parent="LookPolish/reed_6" unique_id=1229776607 instance=ExtResource("29_0d75t")]
-
-[node name="reed_7" type="Node3D" parent="LookPolish" unique_id=756934846]
-transform = Transform3D(0.5162188, 0, 0.73723686, 0, 0.9, 0, -0.73723686, 0, 0.5162188, 13.7, 0, 3.15)
-
-[node name="glb" type="Node3D" parent="LookPolish/reed_7" unique_id=1646349527 instance=ExtResource("29_0d75t")]
-
-[node name="reed_8" type="Node3D" parent="LookPolish" unique_id=504489624]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 11.15, 0, 6.65)
-
-[node name="glb" type="Node3D" parent="LookPolish/reed_8" unique_id=23001065 instance=ExtResource("29_0d75t")]
-
-[node name="reed_9" type="Node3D" parent="LookPolish" unique_id=1068905636]
-transform = Transform3D(0.6290029, 0, 0.40847927, 0, 0.75, 0, -0.40847927, 0, 0.6290029, 10.7, 0, 2.15)
-
-[node name="glb" type="Node3D" parent="LookPolish/reed_9" unique_id=685003062 instance=ExtResource("29_0d75t")]
-
-[node name="flower_shore_0" type="Node3D" parent="LookPolish" unique_id=1945407837]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 9.55, 0, 2.8)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_shore_0" unique_id=1476640062 instance=ExtResource("30_oelmd")]
-
-[node name="flower_shore_1" type="Node3D" parent="LookPolish" unique_id=746000688]
-transform = Transform3D(0.8784991, 0, 0.6619965, 0, 1.1, 0, -0.6619965, 0, 0.8784991, 9.5, 0, 6)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_shore_1" unique_id=1166740263 instance=ExtResource("31_271n8")]
-
-[node name="flower_shore_2" type="Node3D" parent="LookPolish" unique_id=1589383125]
-transform = Transform3D(0.2756374, 0, 0.9612617, 0, 1, 0, -0.9612617, 0, 0.2756374, 13.15, 0, 1.65)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_shore_2" unique_id=610567221 instance=ExtResource("30_oelmd")]
-
-[node name="flower_shore_3" type="Node3D" parent="LookPolish" unique_id=1472268020]
-transform = Transform3D(-0.30461276, 0, 0.7935434, 0, 0.85, 0, -0.7935434, 0, -0.30461276, 13.4, 0, 6.15)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_shore_3" unique_id=968092446 instance=ExtResource("31_271n8")]
-
-[node name="flower_shore_4" type="Node3D" parent="LookPolish" unique_id=486633413]
-transform = Transform3D(-0.9752552, 0, 0.6094072, 0, 1.15, 0, -0.6094072, 0, -0.9752552, 12.55, 0, 1.6)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_shore_4" unique_id=1509949574 instance=ExtResource("30_oelmd")]
-
-[node name="flower_shore_5" type="Node3D" parent="LookPolish" unique_id=371855640]
-transform = Transform3D(-0.94638497, 0, -0.08279802, 0, 0.95, 0, 0.08279802, 0, -0.94638497, 11.4, 0, 6.85)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_shore_5" unique_id=823088500 instance=ExtResource("31_271n8")]
-
-[node name="flower_shore_6" type="Node3D" parent="LookPolish" unique_id=667952354]
-transform = Transform3D(-0.780302, 0, -0.7025871, 0, 1.05, 0, 0.7025871, 0, -0.780302, 13.95, 0, 5.4)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_shore_6" unique_id=379864839 instance=ExtResource("30_oelmd")]
-
-[node name="flower_shore_7" type="Node3D" parent="LookPolish" unique_id=864160727]
-transform = Transform3D(-0.15264708, 0, -0.7853018, 0, 0.8, 0, 0.7853018, 0, -0.15264708, 10.6, 0, 6.7)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_shore_7" unique_id=1259622085 instance=ExtResource("31_271n8")]
-
-[node name="shrub_0" type="Node3D" parent="LookPolish" unique_id=77144649]
-transform = Transform3D(-1.2031647, 0, -0.13538183, 0, 1.2107574, 0, 0.13538183, 0, -1.2031647, 19.741, 0, -3.78)
-
-[node name="glb" type="Node3D" parent="LookPolish/shrub_0" unique_id=204848177 instance=ExtResource("32_14fuu")]
-
-[node name="shrub_1" type="Node3D" parent="LookPolish" unique_id=713510779]
-transform = Transform3D(-0.22445802, 0, -0.9839789, 0, 1.0092552, 0, 0.9839789, 0, -0.22445802, 13.392, 0, 4.103)
-
-[node name="glb" type="Node3D" parent="LookPolish/shrub_1" unique_id=1846665729 instance=ExtResource("33_x6rnr")]
-
-[node name="shrub_2" type="Node3D" parent="LookPolish" unique_id=907539277]
-transform = Transform3D(-0.86179996, 0, 0.20960626, 0, 0.8869239, 0, -0.20960626, 0, -0.86179996, -6.227, 0, 15.373)
-
-[node name="glb" type="Node3D" parent="LookPolish/shrub_2" unique_id=1788882140 instance=ExtResource("32_14fuu")]
-
-[node name="shrub_3" type="Node3D" parent="LookPolish" unique_id=1629257664]
-transform = Transform3D(-0.94042796, 0, 0.047146358, 0, 0.94160897, 0, -0.047146358, 0, -0.94042796, 16.773, 0, -3.619)
-
-[node name="glb" type="Node3D" parent="LookPolish/shrub_3" unique_id=1474840421 instance=ExtResource("33_x6rnr")]
-
-[node name="shrub_4" type="Node3D" parent="LookPolish" unique_id=1097440747]
-transform = Transform3D(0.73899245, 0, 0.48968506, 0, 0.8865107, 0, -0.48968506, 0, 0.73899245, 20.927, 0, -8.366)
-
-[node name="glb" type="Node3D" parent="LookPolish/shrub_4" unique_id=933157000 instance=ExtResource("32_14fuu")]
-
-[node name="shrub_5" type="Node3D" parent="LookPolish" unique_id=1148336281]
-transform = Transform3D(0.24065003, 0, 1.1037201, 0, 1.1296506, 0, -1.1037201, 0, 0.24065003, 14.22, 0, 7.15)
-
-[node name="glb" type="Node3D" parent="LookPolish/shrub_5" unique_id=1535296209 instance=ExtResource("33_x6rnr")]
-
-[node name="shrub_6" type="Node3D" parent="LookPolish" unique_id=1677236668]
-transform = Transform3D(0.4636435, 0, 0.97248566, 0, 1.0773549, 0, -0.97248566, 0, 0.4636435, 17.792, 0, 3.504)
-
-[node name="glb" type="Node3D" parent="LookPolish/shrub_6" unique_id=303482697 instance=ExtResource("32_14fuu")]
-
-[node name="shrub_7" type="Node3D" parent="LookPolish" unique_id=86643956]
-transform = Transform3D(-0.98829645, 0, -0.7431136, 0, 1.2365062, 0, 0.7431136, 0, -0.98829645, 8.079, 0, -4.201)
-
-[node name="glb" type="Node3D" parent="LookPolish/shrub_7" unique_id=445139063 instance=ExtResource("33_x6rnr")]
-
-[node name="shrub_8" type="Node3D" parent="LookPolish" unique_id=1000453571]
-transform = Transform3D(-1.120029, 0, 0.30115873, 0, 1.1598109, 0, -0.30115873, 0, -1.120029, -15.792, 0, -7.486)
-
-[node name="glb" type="Node3D" parent="LookPolish/shrub_8" unique_id=2033077704 instance=ExtResource("32_14fuu")]
-
-[node name="shrub_9" type="Node3D" parent="LookPolish" unique_id=1715203409]
-transform = Transform3D(1.0813307, 0, 0.24091356, 0, 1.1078427, 0, -0.24091356, 0, 1.0813307, 15.639, 0, 11.817)
-
-[node name="glb" type="Node3D" parent="LookPolish/shrub_9" unique_id=1903717211 instance=ExtResource("33_x6rnr")]
-
-[node name="shrub_10" type="Node3D" parent="LookPolish" unique_id=1228343378]
-transform = Transform3D(0.8623087, 0, -0.10725338, 0, 0.8689531, 0, 0.10725338, 0, 0.8623087, 20.794, 0, 12.569)
-
-[node name="glb" type="Node3D" parent="LookPolish/shrub_10" unique_id=93409033 instance=ExtResource("32_14fuu")]
-
-[node name="shrub_11" type="Node3D" parent="LookPolish" unique_id=261508510]
-transform = Transform3D(0.7629533, 0, -0.5002143, 0, 0.9123114, 0, 0.5002143, 0, 0.7629533, -8.197, 0, 3.297)
-
-[node name="glb" type="Node3D" parent="LookPolish/shrub_11" unique_id=1643720586 instance=ExtResource("33_x6rnr")]
-
-[node name="shrub_12" type="Node3D" parent="LookPolish" unique_id=1440826804]
-transform = Transform3D(-0.38927823, 0, -0.766977, 0, 0.8601112, 0, 0.766977, 0, -0.38927823, 20.238, 0, 10.711)
-
-[node name="glb" type="Node3D" parent="LookPolish/shrub_12" unique_id=703105479 instance=ExtResource("32_14fuu")]
-
-[node name="shrub_13" type="Node3D" parent="LookPolish" unique_id=2067059497]
-transform = Transform3D(0.8372913, 0, 0.34049952, 0, 0.9038787, 0, -0.34049952, 0, 0.8372913, -6.226, 0, -1.523)
-
-[node name="glb" type="Node3D" parent="LookPolish/shrub_13" unique_id=1697684165 instance=ExtResource("33_x6rnr")]
-
-[node name="flower_0" type="Node3D" parent="LookPolish" unique_id=190508419]
-transform = Transform3D(-0.6991927, 0, 1.0219103, 0, 1.238213, 0, -1.0219103, 0, -0.6991927, 16.448, 0, 9.77)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_0" unique_id=1894646667 instance=ExtResource("30_oelmd")]
-
-[node name="flower_1" type="Node3D" parent="LookPolish" unique_id=167750174]
-transform = Transform3D(0.7009903, 0, 1.0435771, 0, 1.2571558, 0, -1.0435771, 0, 0.7009903, 9.823999, 0, 8.632999)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_1" unique_id=722761224 instance=ExtResource("31_271n8")]
-
-[node name="flower_2" type="Node3D" parent="LookPolish" unique_id=424078879]
-transform = Transform3D(0.68382806, 0, 0.4498748, 0, 0.8185402, 0, -0.4498748, 0, 0.68382806, -5.425, 0, 1.871)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_2" unique_id=2138100830 instance=ExtResource("30_oelmd")]
-
-[node name="flower_3" type="Node3D" parent="LookPolish" unique_id=2056444089]
-transform = Transform3D(0.3151576, 0, -0.7707317, 0, 0.83267736, 0, 0.7707317, 0, 0.3151576, 1.347, 0, 14.985)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_3" unique_id=1690997999 instance=ExtResource("31_271n8")]
-
-[node name="flower_4" type="Node3D" parent="LookPolish" unique_id=1013758774]
-transform = Transform3D(-0.9632706, 0, -0.43979985, 0, 1.0589212, 0, 0.43979985, 0, -0.9632706, 0.351, 0, 8.655)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_4" unique_id=991080459 instance=ExtResource("30_oelmd")]
-
-[node name="flower_5" type="Node3D" parent="LookPolish" unique_id=169055070]
-transform = Transform3D(0.85680676, 0, -0.74770343, 0, 1.13718, 0, 0.74770343, 0, 0.85680676, -3.088, 0, 14.188)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_5" unique_id=667645520 instance=ExtResource("31_271n8")]
-
-[node name="flower_6" type="Node3D" parent="LookPolish" unique_id=903312652]
-transform = Transform3D(1.1335683, 0, -0.12795168, 0, 1.1407667, 0, 0.12795168, 0, 1.1335683, 14.685, 0, 16.248)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_6" unique_id=1095258959 instance=ExtResource("30_oelmd")]
-
-[node name="flower_7" type="Node3D" parent="LookPolish" unique_id=22541439]
-transform = Transform3D(-0.6408639, 0, 1.0949516, 0, 1.2687103, 0, -1.0949516, 0, -0.6408639, -7.826, 0, 12.482)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_7" unique_id=141704315 instance=ExtResource("31_271n8")]
-
-[node name="flower_8" type="Node3D" parent="LookPolish" unique_id=1292691350]
-transform = Transform3D(1.0031073, 0, 0.54396296, 0, 1.1411047, 0, -0.54396296, 0, 1.0031073, 3.505, 0, -11.653)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_8" unique_id=1659786181 instance=ExtResource("30_oelmd")]
-
-[node name="flower_9" type="Node3D" parent="LookPolish" unique_id=1023953857]
-transform = Transform3D(0.6917708, 0, 0.5593857, 0, 0.8896399, 0, -0.5593857, 0, 0.6917708, 15.719, 0, 4.236)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_9" unique_id=1229883905 instance=ExtResource("31_271n8")]
-
-[node name="flower_10" type="Node3D" parent="LookPolish" unique_id=1044364690]
-transform = Transform3D(-0.7931652, 0, 0.6877884, 0, 1.04984, 0, -0.6877884, 0, -0.7931652, -12.209, 0, 8.411)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_10" unique_id=1107429896 instance=ExtResource("30_oelmd")]
-
-[node name="flower_11" type="Node3D" parent="LookPolish" unique_id=776265192]
-transform = Transform3D(0.94654876, 0, 0.33129123, 0, 1.0028502, 0, -0.33129123, 0, 0.94654876, -11.916, 0, -2.681)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_11" unique_id=420230080 instance=ExtResource("31_271n8")]
-
-[node name="flower_12" type="Node3D" parent="LookPolish" unique_id=1265884496]
-transform = Transform3D(-0.91418964, 0, -0.21644238, 0, 0.93946266, 0, 0.21644238, 0, -0.91418964, -13.661, 0, 4.79)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_12" unique_id=1914134519 instance=ExtResource("30_oelmd")]
-
-[node name="flower_13" type="Node3D" parent="LookPolish" unique_id=1286538701]
-transform = Transform3D(-0.98855966, 0, 0.662033, 0, 1.1897638, 0, -0.662033, 0, -0.98855966, -10.134, 0, -8.799)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_13" unique_id=1541931898 instance=ExtResource("31_271n8")]
-
-[node name="flower_14" type="Node3D" parent="LookPolish" unique_id=490917857]
-transform = Transform3D(0.34874073, 0, 0.88851166, 0, 0.95450145, 0, -0.88851166, 0, 0.34874073, 19.751, 0, 4.238)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_14" unique_id=225431570 instance=ExtResource("30_oelmd")]
-
-[node name="flower_15" type="Node3D" parent="LookPolish" unique_id=714316566]
-transform = Transform3D(-0.15083043, 0, 0.912081, 0, 0.9244683, 0, -0.912081, 0, -0.15083043, 5.147, 0, 9.71)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_15" unique_id=1842789212 instance=ExtResource("31_271n8")]
-
-[node name="flower_16" type="Node3D" parent="LookPolish" unique_id=64757894]
-transform = Transform3D(1.2434657, 0, 0.296694, 0, 1.2783717, 0, -0.296694, 0, 1.2434657, -5.193, 0, -11.221)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_16" unique_id=748670780 instance=ExtResource("30_oelmd")]
-
-[node name="flower_17" type="Node3D" parent="LookPolish" unique_id=1868451606]
-transform = Transform3D(-0.962087, 0, -0.052104924, 0, 0.9634969, 0, 0.052104924, 0, -0.962087, 5.858, 0, -1.95)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_17" unique_id=2048593874 instance=ExtResource("31_271n8")]
-
-[node name="flower_18" type="Node3D" parent="LookPolish" unique_id=610899549]
-transform = Transform3D(0.5928134, 0, -0.5533878, 0, 0.81096596, 0, 0.5533878, 0, 0.5928134, -1.476, 0, -11.777)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_18" unique_id=1967285842 instance=ExtResource("30_oelmd")]
-
-[node name="flower_19" type="Node3D" parent="LookPolish" unique_id=982169264]
-transform = Transform3D(0.6364135, 0, 0.500089, 0, 0.80938935, 0, -0.500089, 0, 0.6364135, -0.847, 0, -12.89)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_19" unique_id=635281404 instance=ExtResource("31_271n8")]
-
-[node name="flower_20" type="Node3D" parent="LookPolish" unique_id=1262680152]
-transform = Transform3D(0.78657174, 0, 0.15303655, 0, 0.80132097, 0, -0.15303655, 0, 0.78657174, 16.47, 0, -2.88)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_20" unique_id=993588745 instance=ExtResource("30_oelmd")]
-
-[node name="flower_21" type="Node3D" parent="LookPolish" unique_id=1911931650]
-transform = Transform3D(-0.8995237, 0, -0.7305018, 0, 1.158782, 0, 0.7305018, 0, -0.8995237, -14.85, 0, 5.792)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_21" unique_id=798818994 instance=ExtResource("31_271n8")]
-
-[node name="flower_22" type="Node3D" parent="LookPolish" unique_id=743357335]
-transform = Transform3D(-0.76912487, 0, 1.0030677, 0, 1.2640008, 0, -1.0030677, 0, -0.76912487, -12.42, 0, -7.221)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_22" unique_id=424959852 instance=ExtResource("30_oelmd")]
-
-[node name="flower_23" type="Node3D" parent="LookPolish" unique_id=990088185]
-transform = Transform3D(0.046061806, 0, -1.2931439, 0, 1.2939639, 0, 1.2931439, 0, 0.046061806, 18.521, 0, -2.849)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_23" unique_id=1716766658 instance=ExtResource("31_271n8")]
-
-[node name="flower_24" type="Node3D" parent="LookPolish" unique_id=916512797]
-transform = Transform3D(0.12160551, 0, -1.0542308, 0, 1.0612212, 0, 1.0542308, 0, 0.12160551, -2.95, 0, 6.887)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_24" unique_id=1140827688 instance=ExtResource("30_oelmd")]
-
-[node name="flower_25" type="Node3D" parent="LookPolish" unique_id=1307696463]
-transform = Transform3D(0.8070316, 0, 0.29676992, 0, 0.85986763, 0, -0.29676992, 0, 0.8070316, -9.289, 0, -4.586)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_25" unique_id=1807352190 instance=ExtResource("31_271n8")]
-
-[node name="flower_26" type="Node3D" parent="LookPolish" unique_id=1622709996]
-transform = Transform3D(-0.40280482, 0, 0.7688598, 0, 0.86798453, 0, -0.7688598, 0, -0.40280482, -4.931, 0, 7.055)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_26" unique_id=111043767 instance=ExtResource("30_oelmd")]
-
-[node name="flower_27" type="Node3D" parent="LookPolish" unique_id=227290892]
-transform = Transform3D(-0.5423493, 0, -0.6345604, 0, 0.83475125, 0, 0.6345604, 0, -0.5423493, -13.218, 0, -2.692)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_27" unique_id=102542952 instance=ExtResource("31_271n8")]
-
-[node name="flower_28" type="Node3D" parent="LookPolish" unique_id=1333044138]
-transform = Transform3D(-0.946922, 0, -0.2586933, 0, 0.9816229, 0, 0.2586933, 0, -0.946922, 19.901, 0, 5.37)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_28" unique_id=576715746 instance=ExtResource("30_oelmd")]
-
-[node name="flower_29" type="Node3D" parent="LookPolish" unique_id=1222945729]
-transform = Transform3D(-0.6258416, 0, 0.55956703, 0, 0.83951944, 0, -0.55956703, 0, -0.6258416, -15.184, 0, 13.694)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_29" unique_id=2095591935 instance=ExtResource("31_271n8")]
-
-[node name="flower_30" type="Node3D" parent="LookPolish" unique_id=640841044]
-transform = Transform3D(-0.22877772, 0, -1.1596594, 0, 1.1820107, 0, 1.1596594, 0, -0.22877772, 17.149, 0, 15.834)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_30" unique_id=746293967 instance=ExtResource("30_oelmd")]
-
-[node name="flower_31" type="Node3D" parent="LookPolish" unique_id=1583632639]
-transform = Transform3D(-0.4154344, 0, 0.8966154, 0, 0.9881826, 0, -0.8966154, 0, -0.4154344, 1.261, 0, 3.892)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_31" unique_id=1173268472 instance=ExtResource("31_271n8")]
-
-[node name="flower_32" type="Node3D" parent="LookPolish" unique_id=947674330]
-transform = Transform3D(-0.30651686, 0, -0.8098904, 0, 0.8659532, 0, 0.8098904, 0, -0.30651686, -5.596, 0, 11.18)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_32" unique_id=126179564 instance=ExtResource("30_oelmd")]
-
-[node name="flower_33" type="Node3D" parent="LookPolish" unique_id=63602954]
-transform = Transform3D(-0.7301871, 0, -0.64013153, 0, 0.9710518, 0, 0.64013153, 0, -0.7301871, 4.976, 0, -5.303)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_33" unique_id=1141747571 instance=ExtResource("31_271n8")]
-
-[node name="flower_34" type="Node3D" parent="LookPolish" unique_id=1394294]
-transform = Transform3D(-0.34243423, 0, -1.0640057, 0, 1.117752, 0, 1.0640057, 0, -0.34243423, -8.378, 0, -4.957)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_34" unique_id=315008368 instance=ExtResource("30_oelmd")]
-
-[node name="flower_35" type="Node3D" parent="LookPolish" unique_id=1300919773]
-transform = Transform3D(-0.35592425, 0, 0.86999476, 0, 0.93998563, 0, -0.86999476, 0, -0.35592425, 8.145, 0, 9.357)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_35" unique_id=181961468 instance=ExtResource("31_271n8")]
-
-[node name="flower_36" type="Node3D" parent="LookPolish" unique_id=814086569]
-transform = Transform3D(-0.7375488, 0, 0.595552, 0, 0.94797707, 0, -0.595552, 0, -0.7375488, -12.266, 0, 14.295)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_36" unique_id=785901429 instance=ExtResource("30_oelmd")]
-
-[node name="flower_37" type="Node3D" parent="LookPolish" unique_id=329432204]
-transform = Transform3D(0.067139894, 0, -1.1934112, 0, 1.1952984, 0, 1.1934112, 0, 0.067139894, 11.113, 0, 10.451)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_37" unique_id=533924642 instance=ExtResource("31_271n8")]
-
-[node name="flower_38" type="Node3D" parent="LookPolish" unique_id=381554364]
-transform = Transform3D(-0.9180929, 0, 0.026125846, 0, 0.91846454, 0, -0.026125846, 0, -0.9180929, -8.889, 0, -10.071)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_38" unique_id=218349454 instance=ExtResource("30_oelmd")]
-
-[node name="flower_39" type="Node3D" parent="LookPolish" unique_id=1296142070]
-transform = Transform3D(-1.1769024, 0, 0.055913217, 0, 1.1782298, 0, -0.055913217, 0, -1.1769024, 10.432, 0, 14.608)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_39" unique_id=531153594 instance=ExtResource("31_271n8")]
-
-[node name="flower_40" type="Node3D" parent="LookPolish" unique_id=833788951]
-transform = Transform3D(-0.77493805, 0, -0.22792971, 0, 0.8077629, 0, 0.22792971, 0, -0.77493805, -3.518, 0, -11.4)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_40" unique_id=797517952 instance=ExtResource("30_oelmd")]
-
-[node name="flower_41" type="Node3D" parent="LookPolish" unique_id=403555351]
-transform = Transform3D(0.8456584, 0, 0.5190326, 0, 0.9922364, 0, -0.5190326, 0, 0.8456584, -4.244, 0, 11.47)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_41" unique_id=1069033469 instance=ExtResource("31_271n8")]
-
-[node name="flower_42" type="Node3D" parent="LookPolish" unique_id=2055637540]
-transform = Transform3D(0.5573448, 0, -0.8468645, 0, 1.013811, 0, 0.8468645, 0, 0.5573448, 13.655, 0, -7.235)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_42" unique_id=1142176501 instance=ExtResource("30_oelmd")]
-
-[node name="flower_43" type="Node3D" parent="LookPolish" unique_id=2034485686]
-transform = Transform3D(-0.7721339, 0, -0.75824416, 0, 1.0821853, 0, 0.75824416, 0, -0.7721339, -10.424, 0, 0.86)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_43" unique_id=2016720245 instance=ExtResource("31_271n8")]
-
-[node name="flower_44" type="Node3D" parent="LookPolish" unique_id=691474451]
-transform = Transform3D(0.9074868, 0, 0.50551564, 0, 1.038787, 0, -0.50551564, 0, 0.9074868, 9.34, 0, 15.633)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_44" unique_id=591914009 instance=ExtResource("30_oelmd")]
-
-[node name="flower_45" type="Node3D" parent="LookPolish" unique_id=409143474]
-transform = Transform3D(-0.9355123, 0, 0.4285085, 0, 1.0289814, 0, -0.4285085, 0, -0.9355123, 5.904, 0, -7.135)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_45" unique_id=976400439 instance=ExtResource("31_271n8")]
-
-[node name="flower_46" type="Node3D" parent="LookPolish" unique_id=1840172549]
-transform = Transform3D(0.8041356, 0, -0.5052163, 0, 0.9496724, 0, 0.5052163, 0, 0.8041356, 13.234, 0, -3.19)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_46" unique_id=1357145284 instance=ExtResource("30_oelmd")]
-
-[node name="flower_47" type="Node3D" parent="LookPolish" unique_id=2033730598]
-transform = Transform3D(1.0256261, 0, -0.14633334, 0, 1.0360126, 0, 0.14633334, 0, 1.0256261, -12.826, 0, -9.735)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_47" unique_id=1939228366 instance=ExtResource("31_271n8")]
-
-[node name="flower_48" type="Node3D" parent="LookPolish" unique_id=1347836140]
-transform = Transform3D(-1.1448673, 0, 0.16130821, 0, 1.1561754, 0, -0.16130821, 0, -1.1448673, -2.648, 0, 11.381)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_48" unique_id=1032153504 instance=ExtResource("30_oelmd")]
-
-[node name="flower_49" type="Node3D" parent="LookPolish" unique_id=57864815]
-transform = Transform3D(-0.8210209, 0, 0.11889611, 0, 0.8295852, 0, -0.11889611, 0, -0.8210209, -7.84, 0, 9.757)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_49" unique_id=88935012 instance=ExtResource("31_271n8")]
-
-[node name="flower_50" type="Node3D" parent="LookPolish" unique_id=688006000]
-transform = Transform3D(-0.77981913, 0, -0.3211, 0, 0.84334046, 0, 0.3211, 0, -0.77981913, -13.035, 0, 11.529)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_50" unique_id=1103091138 instance=ExtResource("30_oelmd")]
-
-[node name="flower_51" type="Node3D" parent="LookPolish" unique_id=2120785674]
-transform = Transform3D(0.86300397, 0, -0.41052324, 0, 0.95567, 0, 0.41052324, 0, 0.86300397, 9.74, 0, -11.764)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_51" unique_id=423497053 instance=ExtResource("31_271n8")]
-
-[node name="flower_52" type="Node3D" parent="LookPolish" unique_id=999092023]
-transform = Transform3D(0.96876734, 0, -0.42848969, 0, 1.0592986, 0, 0.42848969, 0, 0.96876734, -14.474, 0, -6.705)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_52" unique_id=421574764 instance=ExtResource("30_oelmd")]
-
-[node name="flower_53" type="Node3D" parent="LookPolish" unique_id=240663815]
-transform = Transform3D(0.20582978, 0, -1.0328939, 0, 1.0532026, 0, 1.0328939, 0, 0.20582978, -9.548, 0, 5.568)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_53" unique_id=1631117874 instance=ExtResource("31_271n8")]
-
-[node name="flower_54" type="Node3D" parent="LookPolish" unique_id=1500847095]
-transform = Transform3D(0.31766197, 0, 1.259083, 0, 1.2985374, 0, -1.259083, 0, 0.31766197, -5.733, 0, 15.829)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_54" unique_id=1551586194 instance=ExtResource("30_oelmd")]
-
-[node name="flower_55" type="Node3D" parent="LookPolish" unique_id=1914729361]
-transform = Transform3D(-0.68098366, 0, -0.76647127, 0, 1.0252887, 0, 0.76647127, 0, -0.68098366, -12.324, 0, 6.051)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_55" unique_id=1735556185 instance=ExtResource("31_271n8")]
-
-[node name="flower_56" type="Node3D" parent="LookPolish" unique_id=1564206011]
-transform = Transform3D(1.0031309, 0, -0.3953461, 0, 1.0782255, 0, 0.3953461, 0, 1.0031309, 3.135, 0, 16.186)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_56" unique_id=1533950838 instance=ExtResource("30_oelmd")]
-
-[node name="flower_57" type="Node3D" parent="LookPolish" unique_id=1323120624]
-transform = Transform3D(-0.74785066, 0, 0.49950922, 0, 0.8993276, 0, -0.49950922, 0, -0.74785066, 18.375, 0, 0.368)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_57" unique_id=532749835 instance=ExtResource("31_271n8")]
-
-[node name="flower_58" type="Node3D" parent="LookPolish" unique_id=713245048]
-transform = Transform3D(-0.605448, 0, 1.0427742, 0, 1.2057966, 0, -1.0427742, 0, -0.605448, -9.814, 0, 6.637)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_58" unique_id=1602418118 instance=ExtResource("30_oelmd")]
-
-[node name="flower_59" type="Node3D" parent="LookPolish" unique_id=1593064581]
-transform = Transform3D(0.5442896, 0, 0.87614125, 0, 1.031443, 0, -0.87614125, 0, 0.5442896, 15.926, 0, 0.262)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_59" unique_id=1115890806 instance=ExtResource("31_271n8")]
-
-[node name="flower_60" type="Node3D" parent="LookPolish" unique_id=319526717]
-transform = Transform3D(-0.6376551, 0, -0.7987761, 0, 1.0220798, 0, 0.7987761, 0, -0.6376551, 17.034, 0, -6.9)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_60" unique_id=1728612123 instance=ExtResource("30_oelmd")]
-
-[node name="flower_61" type="Node3D" parent="LookPolish" unique_id=414982012]
-transform = Transform3D(-0.65898573, 0, 0.48549125, 0, 0.8185133, 0, -0.48549125, 0, -0.65898573, 17.1, 0, 1.384)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_61" unique_id=1012482914 instance=ExtResource("31_271n8")]
-
-[node name="flower_62" type="Node3D" parent="LookPolish" unique_id=788733027]
-transform = Transform3D(0.3358856, 0, -0.7666227, 0, 0.8369764, 0, 0.7666227, 0, 0.3358856, 0.82800007, 0, -5.051)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_62" unique_id=1169259389 instance=ExtResource("30_oelmd")]
-
-[node name="flower_63" type="Node3D" parent="LookPolish" unique_id=1552408608]
-transform = Transform3D(-0.76808125, 0, 0.34535074, 0, 0.8421496, 0, -0.34535074, 0, -0.76808125, -14.973, 0, -2.88)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_63" unique_id=1974568529 instance=ExtResource("31_271n8")]
-
-[node name="flower_64" type="Node3D" parent="LookPolish" unique_id=365160308]
-transform = Transform3D(-0.466476, 0, 1.0952265, 0, 1.1904289, 0, -1.0952265, 0, -0.466476, 19.463, 0, 1.253)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_64" unique_id=1264962835 instance=ExtResource("30_oelmd")]
-
-[node name="flower_65" type="Node3D" parent="LookPolish" unique_id=2008810747]
-transform = Transform3D(0.73082733, 0, -0.3720539, 0, 0.82008094, 0, 0.3720539, 0, 0.73082733, 13.058, 0, -9.512)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_65" unique_id=1373058564 instance=ExtResource("31_271n8")]
-
-[node name="flower_66" type="Node3D" parent="LookPolish" unique_id=1468684882]
-transform = Transform3D(-0.36157686, 0, 1.0856748, 0, 1.1443022, 0, -1.0856748, 0, -0.36157686, 19.52, 0, -4.833)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_66" unique_id=1767209062 instance=ExtResource("30_oelmd")]
-
-[node name="flower_67" type="Node3D" parent="LookPolish" unique_id=1208703590]
-transform = Transform3D(-0.8963321, 0, 0.93272924, 0, 1.2935977, 0, -0.93272924, 0, -0.8963321, 10.546, 0, -12.375)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_67" unique_id=1608936961 instance=ExtResource("31_271n8")]
-
-[node name="flower_68" type="Node3D" parent="LookPolish" unique_id=1286995555]
-transform = Transform3D(0.54495484, 0, 0.67681897, 0, 0.8689417, 0, -0.67681897, 0, 0.54495484, 10.327, 0, 11.367)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_68" unique_id=1119742102 instance=ExtResource("30_oelmd")]
-
-[node name="flower_69" type="Node3D" parent="LookPolish" unique_id=1755244571]
-transform = Transform3D(-0.15746726, 0, -1.1362599, 0, 1.1471192, 0, 1.1362599, 0, -0.15746726, -10.066999, 0, -4.884)
-
-[node name="glb" type="Node3D" parent="LookPolish/flower_69" unique_id=988230090 instance=ExtResource("31_271n8")]
-
-[node name="tuft_0" type="Node3D" parent="LookPolish" unique_id=741070042]
-transform = Transform3D(-0.9979076, 0, -0.9026284, 0, 1.3455696, 0, 0.9026284, 0, -0.9979076, 18.599, 0, -12.625)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_0" unique_id=1717977540 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_1" type="Node3D" parent="LookPolish" unique_id=1095398081]
-transform = Transform3D(-1.2031238, 0, -0.10420167, 0, 1.2076278, 0, 0.10420167, 0, -1.2031238, -16.372, 0, -10.894)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_1" unique_id=1805458474 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_2" type="Node3D" parent="LookPolish" unique_id=501370296]
-transform = Transform3D(-1.1680158, 0, 0.53673327, 0, 1.2854352, 0, -0.53673327, 0, -1.1680158, 18.036, 0, -1.114)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_2" unique_id=564728416 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_3" type="Node3D" parent="LookPolish" unique_id=1010572514]
-transform = Transform3D(1.0394171, 0, 0.2334804, 0, 1.0653174, 0, -0.2334804, 0, 1.0394171, -9.604, 0, -11.261)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_3" unique_id=1965907010 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_4" type="Node3D" parent="LookPolish" unique_id=943906716]
-transform = Transform3D(-0.5893024, 0, 0.69340837, 0, 0.9099959, 0, -0.69340837, 0, -0.5893024, 11.627, 0, -13.625)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_4" unique_id=366850857 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_5" type="Node3D" parent="LookPolish" unique_id=1907969412]
-transform = Transform3D(-1.2475364, 0, 0.1737757, 0, 1.2595813, 0, -0.1737757, 0, -1.2475364, -10.136, 0, -7.67)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_5" unique_id=1711723399 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_6" type="Node3D" parent="LookPolish" unique_id=1623849132]
-transform = Transform3D(0.8321514, 0, 1.1221286, 0, 1.3970141, 0, -1.1221286, 0, 0.8321514, 5.686, 0, 8.53)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_6" unique_id=1497802501 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_7" type="Node3D" parent="LookPolish" unique_id=855562246]
-transform = Transform3D(0.41571614, 0, 1.2794428, 0, 1.3452858, 0, -1.2794428, 0, 0.41571614, 3.476, 0, -13.08)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_7" unique_id=609179921 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_8" type="Node3D" parent="LookPolish" unique_id=1684490959]
-transform = Transform3D(1.1223733, 0, 0.136816, 0, 1.1306815, 0, -0.136816, 0, 1.1223733, 10.005, 0, 13.452)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_8" unique_id=1106932802 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_9" type="Node3D" parent="LookPolish" unique_id=1644408068]
-transform = Transform3D(0.93713945, 0, 0.38148585, 0, 1.0118111, 0, -0.38148585, 0, 0.93713945, -9.955999, 0, -4.019)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_9" unique_id=1157517798 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_10" type="Node3D" parent="LookPolish" unique_id=869897053]
-transform = Transform3D(0.40596655, 0, -1.1135696, 0, 1.1852621, 0, 1.1135696, 0, 0.40596655, 20.674, 0, 4.754)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_10" unique_id=1163101431 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_11" type="Node3D" parent="LookPolish" unique_id=1502154735]
-transform = Transform3D(0.86441433, 0, -0.7100377, 0, 1.1186446, 0, 0.7100377, 0, 0.86441433, -12.042, 0, -9.439)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_11" unique_id=559861774 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_12" type="Node3D" parent="LookPolish" unique_id=2097328117]
-transform = Transform3D(0.69143236, 0, 0.5639185, 0, 0.8922347, 0, -0.5639185, 0, 0.69143236, -7.21, 0, 14.69)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_12" unique_id=574667754 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_13" type="Node3D" parent="LookPolish" unique_id=1630800372]
-transform = Transform3D(-1.3329207, 0, -0.24463654, 0, 1.3551843, 0, 0.24463654, 0, -1.3329207, 13.727, 0, -14.463)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_13" unique_id=352055347 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_14" type="Node3D" parent="LookPolish" unique_id=1189984009]
-transform = Transform3D(1.2581543, 0, -0.114501104, 0, 1.2633537, 0, 0.114501104, 0, 1.2581543, 1.3610001, 0, -10.097)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_14" unique_id=1489400726 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_15" type="Node3D" parent="LookPolish" unique_id=448637250]
-transform = Transform3D(0.8563721, 0, 0.40188327, 0, 0.94598275, 0, -0.40188327, 0, 0.8563721, -7.507, 0, 1.869)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_15" unique_id=943602535 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_16" type="Node3D" parent="LookPolish" unique_id=1622371488]
-transform = Transform3D(-0.7881979, 0, -0.86956584, 0, 1.1736271, 0, 0.86956584, 0, -0.7881979, -15.556, 0, -13.981)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_16" unique_id=1960549346 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_17" type="Node3D" parent="LookPolish" unique_id=1072608595]
-transform = Transform3D(0.94341564, 0, -0.59479094, 0, 1.115262, 0, 0.59479094, 0, 0.94341564, -6.007, 0, -12.045)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_17" unique_id=406698139 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_18" type="Node3D" parent="LookPolish" unique_id=1557553580]
-transform = Transform3D(-0.15150157, 0, 0.90340084, 0, 0.9160163, 0, -0.90340084, 0, -0.15150157, 15.477, 0, 9.61)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_18" unique_id=795400711 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_19" type="Node3D" parent="LookPolish" unique_id=1772354114]
-transform = Transform3D(0.016947662, 0, -1.3485589, 0, 1.3486654, 0, 1.3485589, 0, 0.016947662, -16.627, 0, -7.34)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_19" unique_id=1415458562 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_20" type="Node3D" parent="LookPolish" unique_id=641883160]
-transform = Transform3D(-0.1262589, 0, -0.93015957, 0, 0.9386896, 0, 0.93015957, 0, -0.1262589, 5.447, 0, -4.401)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_20" unique_id=115957799 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_21" type="Node3D" parent="LookPolish" unique_id=1914408173]
-transform = Transform3D(-0.99623793, 0, -0.9030166, 0, 1.3445926, 0, 0.9030166, 0, -0.99623793, 4.146, 0, 12.318)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_21" unique_id=842765386 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_22" type="Node3D" parent="LookPolish" unique_id=1535322218]
-transform = Transform3D(-0.86326706, 0, 0.11948125, 0, 0.87149626, 0, -0.11948125, 0, -0.86326706, -13.073, 0, 10.689)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_22" unique_id=989796658 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_23" type="Node3D" parent="LookPolish" unique_id=2058385019]
-transform = Transform3D(-0.16323699, 0, 1.2010114, 0, 1.2120539, 0, -1.2010114, 0, -0.16323699, -14.357, 0, -3.775)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_23" unique_id=1306772834 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_24" type="Node3D" parent="LookPolish" unique_id=1208164799]
-transform = Transform3D(0.733781, 0, 0.74047095, 0, 1.0424643, 0, -0.74047095, 0, 0.733781, -1.76, 0, -12.93)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_24" unique_id=1852361556 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_25" type="Node3D" parent="LookPolish" unique_id=1251233107]
-transform = Transform3D(0.914452, 0, -0.11519778, 0, 0.92167944, 0, 0.11519778, 0, 0.914452, 18.314, 0, -1.705)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_25" unique_id=1149640388 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_26" type="Node3D" parent="LookPolish" unique_id=1061522026]
-transform = Transform3D(-1.1117802, 0, 0.46963418, 0, 1.2069016, 0, -0.46963418, 0, -1.1117802, -14.542, 0, 7.109)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_26" unique_id=336387030 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_27" type="Node3D" parent="LookPolish" unique_id=869582249]
-transform = Transform3D(0.30435574, 0, 1.2590175, 0, 1.2952827, 0, -1.2590175, 0, 0.30435574, -4.282, 0, 4.18)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_27" unique_id=526922300 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_28" type="Node3D" parent="LookPolish" unique_id=1977981752]
-transform = Transform3D(0.553182, 0, 1.0412608, 0, 1.179082, 0, -1.0412608, 0, 0.553182, 8.328, 0, 16.066)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_28" unique_id=56056919 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_29" type="Node3D" parent="LookPolish" unique_id=1310972191]
-transform = Transform3D(1.3610935, 0, 0.3270209, 0, 1.399828, 0, -0.3270209, 0, 1.3610935, 4.868, 0, 5.565)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_29" unique_id=1044224511 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_30" type="Node3D" parent="LookPolish" unique_id=1542398228]
-transform = Transform3D(-0.96717066, 0, -0.16636394, 0, 0.98137456, 0, 0.16636394, 0, -0.96717066, -4.369, 0, 7.769)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_30" unique_id=20855839 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_31" type="Node3D" parent="LookPolish" unique_id=169840284]
-transform = Transform3D(0.5757497, 0, 0.6553621, 0, 0.8723458, 0, -0.6553621, 0, 0.5757497, 7.477, 0, -4.474)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_31" unique_id=1235165077 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_32" type="Node3D" parent="LookPolish" unique_id=354921046]
-transform = Transform3D(-0.13887143, 0, 1.3059242, 0, 1.3132871, 0, -1.3059242, 0, -0.13887143, 18.507, 0, 16.286)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_32" unique_id=602906099 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_33" type="Node3D" parent="LookPolish" unique_id=605086609]
-transform = Transform3D(0.013596317, 0, 1.3666484, 0, 1.366716, 0, -1.3666484, 0, 0.013596317, 20.795, 0, 7.304)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_33" unique_id=267427470 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_34" type="Node3D" parent="LookPolish" unique_id=97759213]
-transform = Transform3D(1.1644164, 0, -0.055931248, 0, 1.165759, 0, 0.055931248, 0, 1.1644164, 14.57, 0, 13.821)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_34" unique_id=1536581566 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_35" type="Node3D" parent="LookPolish" unique_id=1845954410]
-transform = Transform3D(0.77050763, 0, 0.69449896, 0, 1.0373094, 0, -0.69449896, 0, 0.77050763, 5.785, 0, 13.964)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_35" unique_id=61743638 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_36" type="Node3D" parent="LookPolish" unique_id=852071872]
-transform = Transform3D(-0.3012901, 0, -1.0113015, 0, 1.0552282, 0, 1.0113015, 0, -0.3012901, 0.9430001, 0, -6.107)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_36" unique_id=1385533131 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_37" type="Node3D" parent="LookPolish" unique_id=1293546295]
-transform = Transform3D(-0.72105724, 0, -0.9961018, 0, 1.229692, 0, 0.9961018, 0, -0.72105724, -0.2579999, 0, -11.345)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_37" unique_id=940313350 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_38" type="Node3D" parent="LookPolish" unique_id=1834726522]
-transform = Transform3D(0.49131584, 0, 0.8845359, 0, 1.0118276, 0, -0.8845359, 0, 0.49131584, 19.943, 0, -9.843)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_38" unique_id=1314565251 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_39" type="Node3D" parent="LookPolish" unique_id=1639256718]
-transform = Transform3D(-0.6283869, 0, -0.94044703, 0, 1.1310662, 0, 0.94044703, 0, -0.6283869, -4.349, 0, -10.998)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_39" unique_id=1401491677 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_40" type="Node3D" parent="LookPolish" unique_id=1525818509]
-transform = Transform3D(-0.9157487, 0, -0.034219157, 0, 0.91638786, 0, 0.034219157, 0, -0.9157487, 14.514, 0, 8.798)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_40" unique_id=1065150750 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_41" type="Node3D" parent="LookPolish" unique_id=396439669]
-transform = Transform3D(0.710907, 0, -0.49464536, 0, 0.8660617, 0, 0.49464536, 0, 0.710907, 15.126, 0, 14.54)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_41" unique_id=1199810181 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_42" type="Node3D" parent="LookPolish" unique_id=492827218]
-transform = Transform3D(0.0072309054, 0, -1.0104634, 0, 1.0104892, 0, 1.0104634, 0, 0.0072309054, 14.737, 0, 7.229)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_42" unique_id=1794951336 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_43" type="Node3D" parent="LookPolish" unique_id=1053970638]
-transform = Transform3D(0.12954701, 0, -1.0140812, 0, 1.0223225, 0, 1.0140812, 0, 0.12954701, 9.484, 0, 12.2)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_43" unique_id=2106215282 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_44" type="Node3D" parent="LookPolish" unique_id=289677498]
-transform = Transform3D(0.39758196, 0, -1.1221144, 0, 1.1904672, 0, 1.1221144, 0, 0.39758196, -10.951, 0, -7.637)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_44" unique_id=1724462929 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_45" type="Node3D" parent="LookPolish" unique_id=298825169]
-transform = Transform3D(1.2093081, 0, -0.28943637, 0, 1.2434627, 0, 0.28943637, 0, 1.2093081, 18.489, 0, -4.414)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_45" unique_id=1753628817 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_46" type="Node3D" parent="LookPolish" unique_id=250422756]
-transform = Transform3D(0.83371055, 0, -0.62801784, 0, 1.0437814, 0, 0.62801784, 0, 0.83371055, -14.385, 0, -5.875)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_46" unique_id=1679903602 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_47" type="Node3D" parent="LookPolish" unique_id=1734920447]
-transform = Transform3D(-0.36411807, 0, -1.172652, 0, 1.2278821, 0, 1.172652, 0, -0.36411807, -10.224, 0, -1.407)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_47" unique_id=1318397288 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_48" type="Node3D" parent="LookPolish" unique_id=1906606260]
-transform = Transform3D(0.34299982, 0, 1.2235389, 0, 1.270707, 0, -1.2235389, 0, 0.34299982, -12.976, 0, 4.907)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_48" unique_id=1230253274 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_49" type="Node3D" parent="LookPolish" unique_id=444139614]
-transform = Transform3D(-1.3039713, 0, -0.3660384, 0, 1.3543726, 0, 0.3660384, 0, -1.3039713, 16.724, 0, 16.628)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_49" unique_id=573166021 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_50" type="Node3D" parent="LookPolish" unique_id=524675210]
-transform = Transform3D(-1.3248855, 0, -0.08869573, 0, 1.327851, 0, 0.08869573, 0, -1.3248855, 9.041, 0, -11.58)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_50" unique_id=1293073907 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_51" type="Node3D" parent="LookPolish" unique_id=310240645]
-transform = Transform3D(-0.3830845, 0, 0.9710255, 0, 1.0438603, 0, -0.9710255, 0, -0.3830845, -2.22, 0, -11.105)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_51" unique_id=1628491232 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_52" type="Node3D" parent="LookPolish" unique_id=1246698445]
-transform = Transform3D(-0.8340547, 0, -0.307699, 0, 0.88900274, 0, 0.307699, 0, -0.8340547, -3.816, 0, 13.644)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_52" unique_id=509804759 instance=ExtResource("34_42hhd")]
-
-[node name="tuft_53" type="Node3D" parent="LookPolish" unique_id=466254998]
-transform = Transform3D(-1.2375734, 0, 0.5151524, 0, 1.3405111, 0, -0.5151524, 0, -1.2375734, -15.442, 0, -13.346)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_53" unique_id=2060209612 instance=ExtResource("35_5liw8")]
-
-[node name="tuft_54" type="Node3D" parent="LookPolish" unique_id=722536676]
-transform = Transform3D(-0.74484485, 0, -1.1430258, 0, 1.3642954, 0, 1.1430258, 0, -0.74484485, 9.509, 0, 11.528)
-
-[node name="glb" type="Node3D" parent="LookPolish/tuft_54" unique_id=1702874086 instance=ExtResource("34_42hhd")]
