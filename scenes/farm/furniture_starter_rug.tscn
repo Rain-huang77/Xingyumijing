@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/art/buildings/modular_cottage/interior/starter_rug.glb" id="1"]
+
+[node name="StarterRug" type="Node3D" groups=["interior_furniture"]]
+metadata/furniture_id = "starter_rug"
+metadata/footprint = Vector2(0.60, 1.30)
+metadata/blocking = false
+metadata/movable = true
+
+[node name="Visual" parent="." instance=ExtResource("1")]

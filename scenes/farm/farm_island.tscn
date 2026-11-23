@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/art/hd2d/farm/mesh/farm_mesh_island_f757/farm_island.glb" id="1"]
+[ext_resource type="Shape3D" path="res://assets/art/hd2d/farm/mesh/farm_mesh_island_f757/farm_island_collision.res" id="2"]
+
+[node name="Terrain" type="Node3D"]
+
+[node name="IslandModel" parent="." instance=ExtResource("1")]
+
+[node name="IslandCollision" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IslandCollision"]
+shape = ExtResource("2")

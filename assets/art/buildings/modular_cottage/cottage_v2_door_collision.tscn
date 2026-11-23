@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jijde"]
+size = Vector3(1.0178014, 2.07, 0.065)
+
+[node name="DoorCollision" type="AnimatableBody3D" unique_id=1805647750]
+sync_to_physics = false
+
+[node name="DoorLeafShape" type="CollisionShape3D" parent="." unique_id=1226334103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47145778, 1.035, 0)
+shape = SubResource("BoxShape3D_jijde")

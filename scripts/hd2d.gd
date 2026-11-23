@@ -35,7 +35,7 @@ const PATH_UI_ICON_SICKLE := ART + "/ui/ui_icon_sickle.png"
 const HD2D_FARM := "res://assets/art/hd2d/farm"
 const MESH := HD2D_FARM + "/mesh"
 const MESH_ROAD := MESH + "/farm_mesh_road_to_town_lod0_a.glb"
-const MESH_CABIN := MESH + "/farm_mesh_cabin_lod0_a.glb"
+const MESH_CABIN := MESH + "/farm_mesh_cabin_tripo.glb"
 const MESH_GATE := MESH + "/farm_mesh_gate_town_lod0_a.glb"
 
 ## 地图瓦片（2026-11-13，秘境素材/地图素材）：0.85m 方块，中心原点，缩放到 1m 网格铺贴
@@ -52,3 +52,26 @@ const TEX_TILE_GRASS_NORMAL := "res://assets/art/tiles/tile_grass_texture_pbr_20
 const TEX_TILE_DIRT_ALBEDO := "res://assets/art/tiles/tile_dirt_texture_pbr_20250901.png"
 const TEX_TILE_DIRT_MR := "res://assets/art/tiles/tile_dirt_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png"
 const TEX_TILE_DIRT_NORMAL := "res://assets/art/tiles/tile_dirt_texture_pbr_20250901_normal.png"
+
+## 入门图郊区资源。保留这些路径常量，供 extraction/entry_map.gd 使用。
+const HD2D_EXTRACT := "res://assets/art/hd2d/extract_entry"
+const EXTRACT_MESH := HD2D_EXTRACT + "/mesh"
+const EXTRACT_TEX := HD2D_EXTRACT + "/tex"
+const TEX_EXTRACT_GROUND_OUTER := EXTRACT_TEX + "/extract_tex_ground_outer_albedo_1024.png"
+const TEX_EXTRACT_GROUND_MID := EXTRACT_TEX + "/extract_tex_ground_mid_albedo_1024.png"
+const TEX_EXTRACT_GROUND_CORE := EXTRACT_TEX + "/extract_tex_ground_core_albedo_1024.png"
+const TEX_EXTRACT_CRATE := EXTRACT_TEX + "/extract_tex_crate_albedo_512.png"
+const TEX_EXTRACT_PAD := EXTRACT_TEX + "/extract_tex_pad_albedo_512.png"
+const TEX_EXTRACT_PIN := EXTRACT_TEX + "/extract_tex_pin_albedo_256.png"
+const TEX_EXTRACT_COVER := EXTRACT_TEX + "/extract_tex_cover_albedo_512.png"
+const TEX_EXTRACT_PATH := EXTRACT_TEX + "/extract_tex_path_albedo_512.png"
+const MESH_EXTRACT_CRATE := EXTRACT_MESH + "/extract_mesh_crate_lod0_a.glb"
+const MESH_EXTRACT_PAD := EXTRACT_MESH + "/extract_mesh_pad_lod0_a.glb"
+const MESH_EXTRACT_PIN := EXTRACT_MESH + "/extract_mesh_pin_lod0_a.glb"
+const MESH_EXTRACT_ROCKPILE := EXTRACT_MESH + "/extract_mesh_rockpile_lod0_a.glb"
+const MESH_EXTRACT_FENCE := EXTRACT_MESH + "/extract_mesh_fence_broken_lod0_a.glb"
+const MESH_EXTRACT_SHED := EXTRACT_MESH + "/extract_mesh_shed_lod0_a.glb"
+const MESH_EXTRACT_PATH := EXTRACT_MESH + "/extract_mesh_path_lod0_a.glb"
+const EXTRACT_GROUND_TILE_M := 16.0
+const EXTRACT_PAD_ART_SIDE_M := 5.0
+const EXTRACT_PAD_LIVE_SIDE_M := 3.2

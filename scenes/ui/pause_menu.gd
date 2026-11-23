@@ -6,12 +6,22 @@ extends CanvasLayer
 signal resumed
 signal title_requested
 
-@onready var resume_btn: Button = %ResumeButton
-@onready var title_btn: Button = %TitleButton
-@onready var quit_btn: Button = %QuitButton
+const U := preload("res://scenes/ui/warm_ui.gd")
+var resume_btn: Button
+var title_btn: Button
+var quit_btn: Button
+var _view: Control
 
 
 func _ready() -> void:
+	for child in get_children(): child.free()
+	U.dim(self)
+	_view = U.canvas(self)
+	U.panel(_view, Rect2(663, 268, 594, 545))
+	U.label(_view, "已暂停", Rect2(713, 315, 494, 66), 42, false, true)
+	resume_btn = U.button(_view, "继续游戏（Esc）", Rect2(733, 427, 454, 76), Callable(), false, true)
+	title_btn = U.button(_view, "返回标题", Rect2(733, 532, 454, 76), Callable())
+	quit_btn = U.button(_view, "退出游戏", Rect2(733, 637, 454, 76), Callable())
 	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	visible = false
 	resume_btn.pressed.connect(_on_resume)
@@ -24,6 +34,7 @@ func open() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = true
 	resume_btn.grab_focus()
+	U.animate_open(_view)
 
 
 func _on_resume() -> void:

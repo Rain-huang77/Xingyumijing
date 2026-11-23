@@ -1,52 +1,36 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://kb48wpgqe477"]
 
-[ext_resource type="Script" path="res://scenes/player/player.gd" id="1"]
+[ext_resource type="Script" uid="uid://0qpb6d5pma7s" path="res://scenes/player/player.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://rjou88h3831d" path="res://assets/art/characters/tripo_player/character_world.gltf" id="2_world"]
+[ext_resource type="PackedScene" uid="uid://bdsl7c0g6ca5s" path="res://assets/art/characters/tripo_player/character_fp_arms.gltf" id="3_fp"]
 
 [sub_resource type="CapsuleShape3D" id="Cap"]
 radius = 0.3
 height = 1.6
 
-[sub_resource type="StandardMaterial3D" id="BodyMat"]
-albedo_color = Color(0.3, 0.55, 0.75, 1)
-roughness = 0.7
-
-[sub_resource type="CapsuleMesh" id="BodyMesh"]
-material = SubResource("BodyMat")
-radius = 0.3
-height = 1.6
-
-[sub_resource type="StandardMaterial3D" id="NoseMat"]
-albedo_color = Color(0.95, 0.8, 0.3, 1)
-
-[sub_resource type="BoxMesh" id="NoseMesh"]
-material = SubResource("NoseMat")
-size = Vector3(0.12, 0.12, 0.16)
-
-[node name="Player" type="CharacterBody3D"]
-collision_layer = 1
-collision_mask = 1
+[node name="Player" type="CharacterBody3D" unique_id=257766852]
 script = ExtResource("1")
+floor_snap_length = 0.25
+floor_max_angle = 0.785398
+safe_margin = 0.03
+floor_stop_on_slope = true
 
-[node name="Collision" type="CollisionShape3D" parent="."]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1877538419]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("Cap")
 
-[node name="Body" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
-mesh = SubResource("BodyMesh")
+[node name="WorldModel" parent="." unique_id=1299368487 instance=ExtResource("2_world")]
 
-[node name="Nose" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.28)
-mesh = SubResource("NoseMesh")
-
-[node name="Head" type="Node3D" parent="."]
+[node name="Head" type="Node3D" parent="." unique_id=1227426283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
-[node name="FPCamera" type="Camera3D" parent="Head"]
-fov = 75.0
-near = 0.05
-far = 200.0
-current = false
+[node name="FPCamera" type="Camera3D" parent="Head" unique_id=405929336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.039848566, -0.12493861, -0.103847116)
+far = 1500.0
 
-[node name="farm_socket_player_hand" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.9, 0.15)
+[node name="FPView" parent="Head/FPCamera" unique_id=1888608060 instance=ExtResource("3_fp")]
+transform = Transform3D(-0.9730441, 0, -9.955945e-08, 0, 0.97370535, 0, 8.506621e-08, 0, -1.1388274, 0, -1.2902868, 0.11298019)
+visible = false
+
+[node name="farm_socket_player_hand" type="Marker3D" parent="." unique_id=217528584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.9, -0.112607986)

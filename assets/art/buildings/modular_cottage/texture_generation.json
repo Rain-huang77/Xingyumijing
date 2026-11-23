@@ -1,0 +1,35 @@
+{
+  "wood": {
+    "model": "qwen-image-2.0-pro",
+    "ai_normal_color_valid": true,
+    "normal_processing": "80% spatially matched albedo-derived normal + 20% validated low-amplitude model normal",
+    "resolution": [
+      1024,
+      1024
+    ],
+    "periodic": true,
+    "normal_convention": "OpenGL +Y"
+  },
+  "plaster": {
+    "model": "qwen-image-2.0-pro",
+    "ai_normal_color_valid": true,
+    "normal_processing": "80% spatially matched albedo-derived normal + 20% validated low-amplitude model normal",
+    "resolution": [
+      1024,
+      1024
+    ],
+    "periodic": true,
+    "normal_convention": "OpenGL +Y"
+  },
+  "stone": {
+    "model": "qwen-image-2.0-pro",
+    "ai_normal_color_valid": true,
+    "normal_processing": "80% spatially matched albedo-derived normal + 20% validated low-amplitude model normal",
+    "resolution": [
+      1024,
+      1024
+    ],
+    "periodic": true,
+    "normal_convention": "OpenGL +Y"
+  }
+}

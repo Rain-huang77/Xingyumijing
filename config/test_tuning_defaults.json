@@ -1,0 +1,12 @@
+{
+	"time_scale": 1.0,
+	"time_hour": 6.0,
+	"walk_speed": 4.0,
+	"run_speed": 6.0,
+	"jump_height": 0.98,
+	"gravity": 16.0,
+	"ground_accel": 22.0,
+	"ground_decel": 26.0,
+	"air_accel": 7.0,
+	"air_turn_rate": 8.0
+}

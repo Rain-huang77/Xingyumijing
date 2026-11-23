@@ -1,0 +1,23 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://scenes/farm/farm_ocean.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/hd2d/farm/mesh/farm_mesh_island_f757/farm_island_shore_distance.png" id="2"]
+[ext_resource type="Script" path="res://scenes/farm/farm_ocean_mesh.gd" id="3_mesh"]
+
+[sub_resource type="ShaderMaterial" id="OceanMaterial"]
+shader = ExtResource("1")
+shader_parameter/shore_distance = ExtResource("2")
+
+[sub_resource type="PlaneMesh" id="OceanMesh"]
+material = SubResource("OceanMaterial")
+size = Vector2(4000, 4000)
+subdivide_width = 128
+subdivide_depth = 128
+
+[node name="Ocean" type="MeshInstance3D"]
+position = Vector3(0, -4.80, 0)
+cast_shadow = 0
+mesh = SubResource("OceanMesh")
+extra_cull_margin = 1.2
+material_override = SubResource("OceanMaterial")
+script = ExtResource("3_mesh")

@@ -9,3 +9,25 @@ __pycache__/
 # 系统垃圾
 Thumbs.db
 desktop.ini
+
+# Local secrets and machine-specific credentials
+.env
+.env.*
+!.env.example
+export_credentials.cfg
+*.p12
+*.pfx
+*.pem
+*.key
+
+# Generated deliveries, captures and local tool output
+/output/
+/build/
+/dist/
+/docs/build/qa/
+/.docbuild/toc_pages/
+*.log
+*.tmp
+*.blend1
+*.blend2
+*.blend@

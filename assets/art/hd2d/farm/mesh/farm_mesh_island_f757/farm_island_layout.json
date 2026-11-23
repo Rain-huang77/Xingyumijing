@@ -1,0 +1,110 @@
+{
+  "scale": 64.0,
+  "height_offset": -5.58,
+  "cabin_y": 0.12088200000000002,
+  "cabin_ground_range": [
+    -0.161003,
+    0.145882
+  ],
+  "player_y": 0.349146,
+  "gate_y": -0.02096,
+  "trees": [
+    {
+      "name": "Tree1",
+      "height": -0.00592
+    },
+    {
+      "name": "Tree2",
+      "height": -0.016539
+    },
+    {
+      "name": "Tree3",
+      "height": -0.422955
+    },
+    {
+      "name": "Tree4",
+      "height": -0.357517
+    },
+    {
+      "name": "Tree5",
+      "height": 0.025858
+    }
+  ],
+  "plots": [
+    {
+      "index": 0,
+      "height": 0.338562
+    },
+    {
+      "index": 1,
+      "height": 0.382576
+    },
+    {
+      "index": 2,
+      "height": 0.419167
+    },
+    {
+      "index": 3,
+      "height": 0.405497
+    },
+    {
+      "index": 4,
+      "height": 0.375875
+    },
+    {
+      "index": 5,
+      "height": 0.301277
+    },
+    {
+      "index": 6,
+      "height": 0.318243
+    },
+    {
+      "index": 7,
+      "height": 0.348919
+    },
+    {
+      "index": 8,
+      "height": 0.387152
+    },
+    {
+      "index": 9,
+      "height": 0.392214
+    },
+    {
+      "index": 10,
+      "height": 0.369381
+    },
+    {
+      "index": 11,
+      "height": 0.313013
+    },
+    {
+      "index": 12,
+      "height": 0.294428
+    },
+    {
+      "index": 13,
+      "height": 0.323606
+    },
+    {
+      "index": 14,
+      "height": 0.352276
+    },
+    {
+      "index": 15,
+      "height": 0.368101
+    },
+    {
+      "index": 16,
+      "height": 0.341125
+    },
+    {
+      "index": 17,
+      "height": 0.294619
+    }
+  ],
+  "sea_level": -4.8
+}
+
+

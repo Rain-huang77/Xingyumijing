@@ -2,6 +2,14 @@ extends CanvasLayer
 ## 搜刮箱 5×5 + 正式 UI：遮罩 → 放大镜转圈 → 物品短名 + 品质框。
 
 signal closed
+const U := preload("res://scenes/ui/warm_ui.gd")
+var _view: Control
+var _transfer_bp: Button
+var _transfer_safe: Button
+var _close_btn: Button
+var _bp_title: Label
+var _safe_title: Label
+var _clock: Label
 
 var _grid_host: Control
 var _bp_host: Control
@@ -35,6 +43,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not visible:
 		return
+	_clock.text = "撤离倒计时  " + RaidSession.format_remaining()
 	if _identifying < 0:
 		return
 	_ident_left = maxf(0.0, _ident_left - delta)
@@ -69,6 +78,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func open_ui() -> void:
 	visible = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	U.animate_open(_view)
 	_selected = RaidSession.first_unidentified_index()
 	if _selected < 0:
 		_selected = RaidSession.first_occupied_index()
@@ -89,6 +100,8 @@ func is_busy() -> bool:
 
 
 func refresh() -> void:
+	_bp_title.text = "背包 · %d / 20" % RaidSession.backpack.size()
+	_safe_title.text = "保险箱 · %d / 4" % RaidSession.safe.size()
 	_rebuild_grid()
 	_rebuild_backpack()
 	_rebuild_safe()
@@ -124,137 +137,74 @@ func _load_mags() -> void:
 
 
 func _build() -> void:
-	var dim := ColorRect.new()
-	dim.color = Color(0.04, 0.03, 0.05, 0.74)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(dim)
-
-	var root := CenterContainer.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(root)
-
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 18)
-	col.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	root.add_child(col)
-
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 22)
-	h.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	h.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	col.add_child(h)
-
-	var left := VBoxContainer.new()
-	left.add_theme_constant_override("separation", 8)
-	left.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	left.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	h.add_child(left)
-	var lt := Label.new()
-	lt.text = "搜刮箱 · 5×5 · 点击未鉴定物"
-	_style_title(lt)
-	left.add_child(lt)
-	_grid_host = _make_panel_host(ExtractUi.PANEL_5X5, ExtractUi.panel_px(5, 5, true))
-	left.add_child(_grid_host)
-	_info = Label.new()
-	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_info.custom_minimum_size = Vector2(352, 48)
-	_style_body(_info)
-	left.add_child(_info)
-
-	var mid := VBoxContainer.new()
-	mid.add_theme_constant_override("separation", 8)
-	mid.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	mid.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	h.add_child(mid)
-	var mt := Label.new()
-	mt.text = "背包（局内）"
-	_style_title(mt)
-	mid.add_child(mt)
-	_bp_host = _make_panel_host(ExtractUi.PANEL_4X6, ExtractUi.panel_px(4, 6, true))
-	mid.add_child(_bp_host)
-
-	var right := VBoxContainer.new()
-	right.add_theme_constant_override("separation", 8)
-	right.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	right.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	h.add_child(right)
-	var rt := Label.new()
-	rt.text = "保险箱 · 4 格（失败仅留箱内）"
-	_style_title(rt)
-	right.add_child(rt)
-	_safe_host = _make_panel_host(ExtractUi.SAFE_OPEN, ExtractUi.panel_px(2, 2, true))
-	right.add_child(_safe_host)
-	var et := Label.new()
-	et.text = "随身装备（撤离才带回）"
-	_style_title(et)
-	right.add_child(et)
-	_eq = Label.new()
+	U.dim(self)
+	_view = U.canvas(self)
+	U.panel(_view, Rect2(690, 24, 540, 94), true)
+	_clock = U.label(_view, "", Rect2(710, 43, 500, 56), 31, true, true)
+	_grid_host = _make_panel_host("", Vector2(542, 714))
+	_grid_host.position = Vector2(86, 163)
+	_view.add_child(_grid_host)
+	U.label(_grid_host, "搜刮箱", Rect2(24, 22, 494, 54), 34, true, true)
+	_bp_host = _make_panel_host("", Vector2(448, 714))
+	_bp_host.position = Vector2(649, 163)
+	_view.add_child(_bp_host)
+	_bp_title = U.label(_bp_host, "背包", Rect2(24, 22, 400, 54), 31, true, true)
+	_safe_host = _make_panel_host("", Vector2(714, 714))
+	_safe_host.position = Vector2(1118, 163)
+	_view.add_child(_safe_host)
+	_safe_title = U.label(_safe_host, "保险箱", Rect2(24, 22, 666, 54), 31, true, true)
+	U.label(_view, "失败保留", Rect2(1156, 465, 350, 44), 25, true)
+	U.label(_view, "随身装备", Rect2(1480, 263, 310, 44), 26, true)
+	_eq = U.label(_view, "", Rect2(1480, 320, 310, 150), 24, true)
 	_eq.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_style_body(_eq)
-	right.add_child(_eq)
-
-	# 提示条放在三栏下方，避免压到背包格；不再双发 toast
-	_hint = Label.new()
-	_hint.text = "Q 放入背包 · F 放入保险箱 · Esc 关闭（鉴定中不可关）"
-	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hint.custom_minimum_size = Vector2(760, 32)
-	_style_body(_hint)
-	col.add_child(_hint)
-
-	_lens = ExtractUi.nearest_rect(null, ExtractUi.slot_px())
+	_info = U.label(_view, "", Rect2(1156, 545, 620, 165), 28, true)
+	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	U.label(_view, "搜刮期间计时继续", Rect2(1156, 782, 620, 48), 25, true)
+	_hint = U.label(_view, "", Rect2(160, 969, 1600, 56), 25, true, true)
+	_transfer_bp = U.button(_view, "Q 放入背包", Rect2(360, 897, 360, 62), _try_to_backpack, true)
+	_transfer_safe = U.button(_view, "F 放入保险箱", Rect2(760, 897, 400, 62), _try_to_safe, true)
+	_close_btn = U.button(_view, "Esc 关闭", Rect2(1200, 897, 360, 62), close_ui, true)
+	_lens = ExtractUi.nearest_rect(null, Vector2(86, 86))
 	_lens.visible = false
 	_lens.z_index = 20
-	add_child(_lens)
+	_view.add_child(_lens)
 	_sfx = AudioStreamPlayer.new()
-	_sfx.name = "IdentifySfx"
-	_sfx.bus = "Master"
 	add_child(_sfx)
 
 
-func _make_panel_host(tex_path: String, px: Vector2) -> Control:
+func _make_panel_host(_path: String, px: Vector2) -> Control:
 	var host := Control.new()
-	host.custom_minimum_size = px
 	host.size = px
-	host.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	host.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	host.clip_contents = true
-	var bg: TextureRect = ExtractUi.nearest_rect(ExtractUi.tex(tex_path), px)
-	bg.position = Vector2.ZERO
-	bg.size = px
-	host.add_child(bg)
+	host.custom_minimum_size = px
+	host.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	U.panel(host, Rect2(Vector2.ZERO, px), true)
 	return host
 
 
 func _clear_overlays(host: Control) -> void:
-	for i in range(host.get_child_count() - 1, 0, -1):
-		var n: Node = host.get_child(i)
-		host.remove_child(n)
-		n.free()
+	for child in host.get_children():
+		if child is GridContainer:
+			host.remove_child(child)
+			child.free()
 
 
 func _make_slot() -> Control:
-	var c := Control.new()
-	c.custom_minimum_size = ExtractUi.slot_px()
-	c.size = ExtractUi.slot_px()
-	c.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	c.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	c.mouse_filter = Control.MOUSE_FILTER_STOP
-	return c
+	var cell := Panel.new()
+	cell.size = Vector2(94, 94)
+	cell.custom_minimum_size = Vector2(94, 94)
+	cell.mouse_filter = Control.MOUSE_FILTER_STOP
+	cell.add_theme_stylebox_override("panel", U.flat(Color("352f2a"), Color("786348")))
+	return cell
 
 
 func _make_grid(cols: int) -> GridContainer:
-	var g := GridContainer.new()
-	g.columns = cols
-	g.add_theme_constant_override("h_separation", 0)
-	g.add_theme_constant_override("v_separation", 0)
-	g.position = ExtractUi.grid_origin()
-	g.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	g.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return g
+	var grid := GridContainer.new()
+	grid.columns = cols
+	grid.add_theme_constant_override("h_separation", 5)
+	grid.add_theme_constant_override("v_separation", 5)
+	grid.position = Vector2(24, 112)
+	grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return grid
 
 
 func _rebuild_grid() -> void:
@@ -326,41 +276,26 @@ func _paint_container_cell(b: Control, i: int, slot: Variant) -> void:
 		_add_overlay(b, ExtractUi.SLOT_SELECT)
 
 
-func _paint_known(b: Control, item: Dictionary) -> void:
-	var q: int = int(item.get("quality", 0))
-	var nm: String = str(item.get("name", "?"))
-	var iid: String = str(item.get("item_id", ""))
-	var icon_tex: Texture2D = ExtractUi.tex(ExtractUi.item_icon_path(iid))
-	if icon_tex != null:
-		var icon: TextureRect = ExtractUi.nearest_rect(icon_tex, ExtractUi.slot_px())
-		icon.position = Vector2.ZERO
-		icon.size = ExtractUi.slot_px()
-		b.add_child(icon)
-	else:
-		var name_lb := Label.new()
-		name_lb.text = _short(nm)
-		name_lb.position = Vector2(2, 8)
-		name_lb.size = Vector2(60, 22)
-		name_lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		name_lb.add_theme_font_size_override("font_size", 12)
-		name_lb.add_theme_color_override("font_color", Color(0.98, 0.96, 0.90))
-		name_lb.add_theme_color_override("font_outline_color", Color(0.06, 0.05, 0.04, 0.95))
-		name_lb.add_theme_constant_override("outline_size", 4)
-		name_lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(name_lb)
-	var bar: TextureRect = ExtractUi.nearest_rect(ExtractUi.tex(ExtractUi.quality_bar_path(q)), Vector2(32, 8))
-	bar.position = Vector2(16, 40)
-	b.add_child(bar)
-	_add_overlay(b, ExtractUi.quality_frame_path(q))
+func _paint_known(cell: Control, item: Dictionary) -> void:
+	var quality := int(item.get("quality", 0))
+	cell.add_theme_stylebox_override("panel", U.flat(Color("352f2a"), RaidSession.quality_color(quality)))
+	var id := str(item.get("item_id", ""))
+	var image := U.icon(cell, id, Rect2(9, 7, 76, 76))
+	if image.texture == null:
+		U.label(cell, str(item.get("name", "物品")).left(3), Rect2(5, 20, 84, 45), 22, true, true)
+	cell.tooltip_text = "%s · %s品质" % [item.get("name", "物品"), RaidSession.quality_name(quality)]
 
 
-func _add_overlay(b: Control, path: String) -> TextureRect:
-	var tr: TextureRect = ExtractUi.nearest_rect(ExtractUi.tex(path), ExtractUi.slot_px())
-	tr.position = Vector2.ZERO
-	tr.size = ExtractUi.slot_px()
-	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(tr)
-	return tr
+func _add_overlay(cell: Control, path: String) -> TextureRect:
+	if path == ExtractUi.SLOT_MASK:
+		U.label(cell, "?", Rect2(0, 0, 94, 94), 42, true, true)
+	elif path == ExtractUi.SLOT_SELECT:
+		var border := Panel.new()
+		border.add_theme_stylebox_override("panel", U.flat(Color(0, 0, 0, 0), U.CYAN))
+		border.size = Vector2(94, 94)
+		border.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cell.add_child(border)
+	return null
 
 
 func _short(nm: String) -> String:
@@ -409,7 +344,7 @@ func _start_identify() -> void:
 	_set_lens_frame()
 	_lens.visible = true
 	_play_identify_sfx(q)
-	_flash_msg("鉴定中… %s品质 %d 圈 · 11fps" % [RaidSession.quality_name(q), _ident_spins])
+	_flash_msg("正在鉴定 · 完成后可转移物品")
 	refresh()
 
 
@@ -422,12 +357,9 @@ func _set_lens_frame() -> void:
 
 
 func _place_lens() -> void:
-	if _identifying < 0 or _grid_host == null:
-		return
-	var col: int = _identifying % RaidSession.CONTAINER_W
-	var row: int = int(_identifying / RaidSession.CONTAINER_W)
-	_lens.global_position = _grid_host.global_position + ExtractUi.slot_origin(col, row)
-	_lens.size = ExtractUi.slot_px()
+	if _identifying < 0 or _identifying >= _cells.size(): return
+	_lens.global_position = (_cells[_identifying] as Control).global_position + Vector2(4, 4) * _view.scale
+	_lens.size = Vector2(86, 86)
 	_lens.visible = true
 
 
@@ -479,6 +411,10 @@ func _try_to_safe() -> void:
 
 
 func _update_info() -> void:
+	_transfer_bp.disabled = _identifying >= 0
+	_transfer_safe.disabled = _identifying >= 0
+	_close_btn.disabled = _identifying >= 0
+	_close_btn.text = "鉴定完成后可关闭" if _identifying >= 0 else "Esc 关闭"
 	var slot: Variant = RaidSession.container_item(_selected)
 	if slot == null or typeof(slot) != TYPE_DICTIONARY:
 		_info.text = "选中空格"
@@ -486,9 +422,9 @@ func _update_info() -> void:
 	var item: Dictionary = slot
 	if not bool(item.get("identified", false)):
 		if _identifying == _selected:
-			_info.text = "正在鉴定… 剩余 %.1f 秒（共 %d 圈）" % [_ident_left, _ident_spins]
+			_info.text = "正在鉴定\n剩余 %.1f 秒" % _ident_left
 		else:
-			_info.text = "未鉴定（点击开始；白1/绿2/蓝3/紫4/金5/红6 圈）"
+			_info.text = "未鉴定物品 · 点击开始鉴定"
 		return
 	var q: int = int(item.get("quality", 0))
 	_info.text = "%s · 品质 %s" % [str(item.get("name", "?")), RaidSession.quality_name(q)]

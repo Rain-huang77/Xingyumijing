@@ -1,0 +1,25 @@
+{
+  "height_m": 1.6,
+  "scale": 1.5973606046308457,
+  "world_vertices": 8140,
+  "arm_vertices": 1830,
+  "bones": 65,
+  "clips": {
+    "Idle": {
+      "source": "Happy Idle.fbx",
+      "seconds": 2.816666666666667
+    },
+    "Walk": {
+      "source": "Standard Walk (1).fbx",
+      "seconds": 1.35
+    },
+    "Run": {
+      "source": "Running.fbx",
+      "seconds": 1.45
+    },
+    "Jump": {
+      "source": "Jumping.fbx",
+      "seconds": 2.4833333333333334
+    }
+  }
+}

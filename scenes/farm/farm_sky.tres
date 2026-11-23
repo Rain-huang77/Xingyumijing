@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://scenes/farm/farm_sky.gdshader" id="1"]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+seed = 8317
+noise_type = 3
+frequency = 0.045
+fractal_octaves = 3
+fractal_gain = 0.45
+
+[sub_resource type="NoiseTexture3D" id="CloudNoise"]
+width = 64
+height = 64
+depth = 64
+seamless = true
+noise = SubResource("Noise")
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/cloud_noise = SubResource("CloudNoise")

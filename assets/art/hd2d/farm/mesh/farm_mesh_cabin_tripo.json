@@ -1,0 +1,21 @@
+{
+  "source": "C:\\Users\\Admin（无密码）\\Desktop\\秘境素材\\建筑素材\\农场木屋\\tripo_convert_190a83b1-ba74-4839-9122-683fe7a7693b.fbx",
+  "output": "E:\\godot\\星屿秘境\\assets\\art\\hd2d\\farm\\mesh\\farm_mesh_cabin_tripo.glb",
+  "scale": 4.8,
+  "bounds_m": [
+    [
+      -2.3988282680511475,
+      -2.3167970180511475,
+      0.0
+    ],
+    [
+      2.3988282680511475,
+      2.3167970180511475,
+      4.25390625
+    ]
+  ],
+  "vertices": 8063,
+  "materials": [
+    "FarmCabinMaterial"
+  ]
+}

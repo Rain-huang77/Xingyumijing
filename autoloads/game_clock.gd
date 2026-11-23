@@ -18,9 +18,24 @@ var paused := false
 func _process(delta: float) -> void:
 	if paused:
 		return
-	minute += MINUTES_PER_SECOND * delta
+	var scale := 1.0
+	var tuning := get_node_or_null("/root/TestTuning")
+	if tuning != null:
+		scale = float(tuning.get_value("time_scale", 1.0))
+	minute += MINUTES_PER_SECOND * delta * scale
 	if minute >= PASS_OUT:
 		go_to_next_day()
+
+
+func set_debug_hour(value: float) -> void:
+	minute = clampf(value * 60.0, float(DAY_START), float(PASS_OUT) - 0.01)
+
+
+func get_debug_state() -> Dictionary:
+	var tuning := get_node_or_null("/root/TestTuning")
+	return {"day": day, "season": season, "minute": minute, "hour": hour(),
+		"clock": clock_text(), "time_scale": tuning.get_value("time_scale", 1.0) if tuning != null else 1.0,
+		"paused": paused}
 
 
 func go_to_next_day() -> void:

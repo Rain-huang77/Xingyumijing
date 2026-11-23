@@ -24,14 +24,6 @@ func _run() -> void:
 	root.add_child(farm)
 	for i in range(90):
 		await process_frame
-	## QA：露出五态贴图；sprout 只靠贴图里的苗，不叠 3D 苗块
-	if farm.plots.size() >= 15:
-		farm.plots[12]["state"] = "tilled"
-		farm.plots[13]["state"] = "wet"
-		farm.plots[14]["state"] = "sprout"
-		farm._refresh_plot(farm.plots[12])
-		farm._refresh_plot(farm.plots[13])
-		farm._refresh_plot(farm.plots[14])
 	var cam := farm.get_node("Camera3D") as Camera3D
 	var player := farm.get_node_or_null("Player") as Node3D
 	var abs_out := ProjectSettings.globalize_path(OUT_REL)
